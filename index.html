@@ -447,14 +447,69 @@ input[type=checkbox]{flex-shrink:0;width:1.4rem;height:1.4rem;margin:0}
 #vAccount{color:#e0d1ef}
 #vBack{min-height:2.35rem}
 </style>
-</head>
+<style>#spaces{display:grid;grid-template-columns:repeat(4,1fr);margin:0 auto 1rem;background:#231b30;border-radius:1.15rem;border:1px solid #493859;padding:.28rem;gap:.12rem}
+#spaces button{font-size:clamp(.72rem,3.3vw,.93rem);padding:.55rem .06rem;flex-direction:column;gap:.3rem;min-width:0}
+#spaces .ic{width:1.32rem;height:1.32rem;color:var(--gold)}
+#spaces button:hover,#spaces button:focus-visible{background:var(--btn)}
+#vlOpen{display:none}
+#open.light{width:100%;margin-top:.65rem}
+#wPlain button.wide,#wReview button.wide,#manuscripts details,#oneCustom,#oneUpload,#wStudio,#wOld,#sendMix{margin-top:.65rem}
+.wFields{display:grid;grid-template-columns:4.7rem 1fr;gap:.65rem}
+.wFields>*{min-width:0}
+#wNum,#one select{font:inherit;color:var(--ink);width:100%;max-width:100%;display:block;padding:.72rem .6rem;border-radius:.64rem;border:1px solid #655570;background:#171221}
+#one,#wPast,#manuscripts details{background:#191426;border:1px solid #584566;border-radius:1rem;padding:0 .9rem;overflow-wrap:anywhere}
+#one,#wPast{margin:.8rem 0}
+#one[open],#wPast[open],#manuscripts details[open]{padding-bottom:.8rem}
+#one summary,#wPast summary,#manuscripts summary{padding:.86rem 0;color:var(--gold);font-weight:bold;cursor:pointer}
+#manuscripts small,#wCount,#wState{color:var(--mute)}
+#manuscripts summary small{display:block;font-weight:400;margin:.25rem 0 0 1.08rem}
+#wText,#wPreview{resize:vertical;min-height:26dvh;line-height:1.55}
+.wName{display:flex;align-items:center;gap:.35rem;color:var(--gold)}
+.wName input{min-width:0;color:var(--ink)}
+#onePath{padding:.8rem;background:#32263e;color:#ffe1a3;border-radius:.64rem}
+#oneStatus,#wState,#wDetected{white-space:pre-line;overflow-wrap:anywhere}
+#oneStatus:empty{display:none}
+#oneStatus.bad,#wState.bad{color:#ffb5a8}
+#vRememberBox{font-size:.92rem;display:flex;align-items:center;gap:.55rem;font-weight:400}
+#vForget{overflow-wrap:anywhere}
+#vlread,#vltakes,#vlLink{overflow-wrap:anywhere}
+#vlLink{color:var(--gold);font-size:.86rem;max-height:2.8em;overflow:auto}
+#vltakes>div{border-top:1px solid var(--edge);margin-top:.75rem}
+#vltakes a{display:block;color:var(--gold);padding:.75rem}
+#vlrec #vlread{touch-action:pan-y}
+@media(min-width:650px){#panel:has(#writing:not([hidden])){width:min(46rem,95vw)}#wText{min-height:35dvh}}
+#manuscripts summary{display:block;position:relative;padding-right:1.55rem}
+#manuscripts summary small{margin-left:0}
+#manuscripts summary::after,#one summary::after,#wPast summary::after{content:"⌄";font-size:1.3rem;position:absolute;right:.1rem;top:.62rem}
+#manuscripts details[open] summary::after,#one[open] summary::after,#wPast[open] summary::after{transform:rotate(180deg)}
+#vault #one summary,#wPast summary{position:relative;display:block;padding-right:1.35rem}
+#vault #one{padding:0 .9rem}
+#vault #one[open]{padding-bottom:.8rem}
+#writing .row{gap:.4rem;flex-wrap:wrap}
+#writing #wImport{font-size:.875rem}
+#writing #wState{margin:.5rem 0}
+#writing #wText{font-size:1.04rem}
+.wName b{white-space:nowrap;flex-shrink:0;font-size:.95rem}
+#wPlain .row{column-gap:.7rem}
+#wPlain .row .text{font-size:.875rem}
+#one .wName input{flex:1}
+#vlscrollbar button{line-height:1.15}
+#vlrec[hidden]{display:none}
+body:has(#vlrec:not([hidden])){overflow:hidden}
+</style></head>
 <body>
 <svg aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden"><defs><symbol id="i-repeat" viewBox="0 0 24 24"><path d="M3 12V9a5 5 0 0 1 5-5h11m-3.5-3L19 4l-3.5 3.5M21 12v3a5 5 0 0 1-5 5H5m3.5-3.5L5 20l3.5 3M8 11v2m4-4v6m4-4v2"/></symbol><symbol id="i-check" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></symbol><symbol id="i-next" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol><symbol id="i-headphones" viewBox="0 0 24 24"><path d="M3 17v-5a9 9 0 0 1 18 0v5M3 14h4v6H5a2 2 0 0 1-2-2v-4zm18 0h-4v6h2a2 2 0 0 0 2-2v-4z"/></symbol><symbol id="i-books" viewBox="0 0 24 24"><path d="M4 5h4v15H4z M11.5 4v16 M15 5l3-.8 4 15-3.1.8z"/></symbol><symbol id="i-open" viewBox="0 0 24 24"><path d="M3 9V5.8A1.8 1.8 0 0 1 4.8 4H10l2 2h7a2 2 0 0 1 2 2v1 M4 10h16.6a1.4 1.4 0 0 1 1.35 1.8l-1.6 6.7a2 2 0 0 1-2 1.5H5.6a2 2 0 0 1-2-1.5L2 11.8A1.5 1.5 0 0 1 4 10Z"/></symbol><symbol id="i-lock" viewBox="0 0 24 24"><path d="M8 10V7a4 4 0 1 1 8 0v3 M7 10h10a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2z M12 14v3"/></symbol><symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M6 18 18 6"/></symbol><symbol id="i-file" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z M14 2v6h6 M8 14v2m2.7-5v8m2.6-7v6m2.7-4v2"/></symbol><symbol id="i-wave" viewBox="0 0 24 24"><path d="M2 11v2m4-6v10M10 3v18m4-14v10m4-8v6m4-4v2"/></symbol><symbol id="i-spark" viewBox="0 0 24 24"><path d="M10.1 3.9C11 10 12.2 11.3 18 12.3c-5.8 1-7 2.2-7.9 8.6C9 14.5 8 13.3 2 12.3c6-1 7-2.3 8.1-8.4z M19 2v5M16.5 4.5h5M19.5 17v4M17.5 19h4"/></symbol><symbol id="i-play" viewBox="0 0 24 24"><path d="M6.5 4.5a1 1 0 0 1 1.5-.85l12 7.5a1 1 0 0 1 0 1.7l-12 7.5a1 1 0 0 1-1.5-.85z" fill="currentColor" stroke="none"/></symbol><symbol id="i-pause" viewBox="0 0 24 24"><path d="M6 4h3.5v16H6z M14.5 4H18v16h-3.5z" fill="currentColor" stroke="none"/></symbol><symbol id="i-rew" viewBox="0 0 24 24"><path d="M4.6 8a8.6 8.6 0 1 1-1.1 6 M4.5 3.8v4.4h4.4 M14.2 8.9h-3.6l-.45 3.3c5.8-1.8 5.2 5.8-.2 3.5" stroke-width="1.45"/></symbol><symbol id="i-fwd" viewBox="0 0 24 24"><path d="M19.4 8a8.6 8.6 0 1 0 1.1 6 M19.5 3.8v4.4h-4.4 M14.2 8.9h-3.6l-.45 3.3c5.8-1.8 5.2 5.8-.2 3.5" stroke-width="1.45"/></symbol><symbol id="i-rain" viewBox="0 0 24 24"><path d="M5 15a4.4 4.4 0 0 1 1.4-8.6 6.1 6.1 0 0 1 11.6 1A4 4 0 0 1 19 15 M9 13l-2 5 M13 16l-2 5m6-8-2 5"/></symbol><symbol id="i-cut" viewBox="0 0 24 24"><path d="M8.2 8.3 20 20M8.2 15.7 20 4 M9 6A3 3 0 1 1 3 6a3 3 0 1 1 6 0M9 18a3 3 0 1 1-6 0a3 3 0 1 1 6 0"/></symbol><symbol id="i-sliders" viewBox="0 0 24 24"><path d="M3 7h3m4 0h11M3 17h11m4 0h3M10 7a2.2 2.2 0 1 1-4.4 0A2.2 2.2 0 1 1 10 7zm8.3 10a2.2 2.2 0 1 1-4.4 0 2.2 2.2 0 1 1 4.4 0z"/></symbol><symbol id="i-save" viewBox="0 0 24 24"><path d="M12 3v11m-4-4 4 4 4-4 M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></symbol><symbol id="i-share" viewBox="0 0 24 24"><path d="M18 7a2.5 2.5 0 1 0 0-5 2.5 2.5 0 1 0 0 5z M6 14.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 1 0 0 5z M18 22a2.5 2.5 0 1 0 0-5 2.5 2.5 0 1 0 0 5z M8.1 10.6l7.8-4.8m-7.8 7.6 7.8 4.8"/></symbol><symbol id="i-bookmark" viewBox="0 0 24 24"><path d="M6 3h12v18l-6-4-6 4z"/></symbol><symbol id="i-help" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0zM9.3 9a2.8 2.8 0 1 1 4.7 2.3C12.8 12.4 12 12 12 14m0 3v.1"/></symbol><symbol id="i-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol><symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 2c-2.3 1.7-6 2.8-8 3v6q0 7 8 11 8-4 8-11V5c-2-.2-5.7-1.3-8-3z M9 12l2 2 4-4"/></symbol><symbol id="i-mute" viewBox="0 0 24 24"><path d="M7 8l5-4v16l-5-4H3V8zM16 10l5 5m0-5-5 5"/></symbol><symbol id="i-sea" viewBox="0 0 24 24"><path d="M2 7q2 2 5 0t5 0 5 0 5 0M2 12q2 2 5 0t5 0 5 0 5 0M2 17q2 2 5 0t5 0 5 0 5 0"/></symbol><symbol id="i-wind" viewBox="0 0 24 24"><path d="M3 8h9a3 3 0 1 0-3-3M2 12h17a2.5 2.5 0 1 0-2.5-2.5M4 16h10a2.5 2.5 0 1 1-2.5 2.5"/></symbol><symbol id="i-reset" viewBox="0 0 24 24"><path d="M3 5v6h6M3.3 11a9 9 0 1 1 2.3 7.3"/></symbol><symbol id="i-trim" viewBox="0 0 24 24"><path d="M5 2v14a3 3 0 0 0 3 3h14M2 5h14a3 3 0 0 1 3 3v14"/></symbol><symbol id="i-plus" viewBox="0 0 24 24"><path d="M5 12h14 M12 5v14"/></symbol></defs></svg>
 <main>
 <header>
   <div class="brand"><svg class="logo" aria-hidden="true" viewBox="0 0 64 68" fill="none" stroke="#f8d399" stroke-width="2.6" stroke-linecap="round"><path stroke-width="1.25" opacity=".8" d="M37 5A29 29 0 1 1 25 5"/><path d="M16 32a16 16 0 0 0 32 0m-16 16v8m-8 0h16"/><rect x="22.7" y="12" width="18.6" height="29" rx="9.3" fill="#ffdb9d" stroke="none"/><path d="M23 22h5m8 0h5m-18 6h5m8 0h5" stroke="#282134" stroke-width="1.6"/><path d="M32 0Q33 5 38 6Q33 7 32 12Q31 7 26 6Q31 5 32 0M51 12Q52 19 58 20Q52 21 51 27Q50 21 44 20Q50 19 51 12" fill="#fff1bc" stroke="none"/></svg><div><h1>Voz de Luz</h1><p>Tu voz. Tu historia. Tu magia.</p></div></div>
   <button class="light" id="books"><svg class="ic" aria-hidden="true"><use href="#i-books"/></svg> <span>Mi biblioteca</span></button>
-</header>
+</header><nav id="spaces" aria-label="Espacios">
+<button id="goLib"><svg class="ic" aria-hidden="true"><use href="#i-books"/></svg>Biblioteca</button>
+<button id="goWrite"><svg class="ic" aria-hidden="true"><path d="M4 20l4-1L21 6l-3-3L5 16zM14 7l3 3M12 20h9"/></svg>Escribir</button>
+<button id="goStudio"><svg class="ic" aria-hidden="true"><use href="#i-wave"/></svg>Estudio</button>
+<button id="goDrive"><svg class="ic" aria-hidden="true"><path d="M6 19a5 5 0 0 1-1-9.9 7 7 0 0 1 13.7 1A4.5 4.5 0 0 1 18 19M12 21V10m-4 4 4-4 4 4"/></svg>Drive</button>
+</nav>
+
 <input hidden id="file" type="file" accept="audio/*,.luz,.wav,.mp3,.ogg,.opus,.aac,.m4a,.mp4,.webm,.flac,.3gp,.amr">
 <input hidden id="anyFile" type="file">
 <input hidden id="fxFile" type="file" accept="audio/*,.mp3,.m4a,.wav,.ogg,.opus,.mp4,.3gp,.webm,.flac,.aac">
@@ -475,8 +530,8 @@ input[type=checkbox]{flex-shrink:0;width:1.4rem;height:1.4rem;margin:0}
  <g opacity=".4" stroke="#ffe8b6" fill="none"><circle cx="520" cy="139" r="76" stroke-width="1.1"/><circle cx="520" cy="139" r="85" stroke-dasharray="1 9"/></g><path d="M396 243q132 -10 211 0l-211 1z" fill="#ffcdba" opacity="0.20"/><path d="M396 214q194 -9 310 0l-310 1z" fill="#ffcdba" opacity="0.15"/><path d="M371 251q245 -14 392 0l-392 1z" fill="#ffcdba" opacity="0.06"/><path d="M793 205q165 -7 265 0l-265 1z" fill="#ffcdba" opacity="0.19"/><path d="M655 168q167 -16 268 0l-268 1z" fill="#ffcdba" opacity="0.21"/><path d="M470 240q76 -7 121 0l-121 1z" fill="#ffcdba" opacity="0.10"/><path d="M530 235q187 -8 299 0l-299 1z" fill="#ffcdba" opacity="0.25"/><path d="M-228 197q293 -15 469 0l-469 1z" fill="#ffcdba" opacity="0.13"/><path d="M125 192q38 -15 60 0l-60 1z" fill="#ffcdba" opacity="0.14"/><path d="M608 233q189 -5 302 0l-302 1z" fill="#ffcdba" opacity="0.07"/><path d="M-99 200q170 -14 272 0l-272 1z" fill="#ffcdba" opacity="0.20"/><path d="M184 177q180 -10 288 0l-288 1z" fill="#ffcdba" opacity="0.26"/><path d="M547 178q140 -5 224 0l-224 1z" fill="#ffcdba" opacity="0.20"/><path d="M56 216q97 -11 156 0l-156 1z" fill="#ffcdba" opacity="0.07"/><path d="M-157 159q245 -8 392 0l-392 1z" fill="#ffcdba" opacity="0.26"/><path d="M782 179q42 -9 66 0l-66 1z" fill="#ffcdba" opacity="0.19"/><path d="M274 250q134 -10 215 0l-215 1z" fill="#ffcdba" opacity="0.14"/><path d="M160 247q140 -13 225 0l-225 1z" fill="#ffcdba" opacity="0.07"/><path d="M490 174q178 -6 285 0l-285 1z" fill="#ffcdba" opacity="0.26"/><path d="M-147 224q239 -14 383 0l-383 1z" fill="#ffcdba" opacity="0.25"/><path d="M196 163q46 -13 74 0l-74 1z" fill="#ffcdba" opacity="0.24"/><path d="M457 165q60 -10 97 0l-97 1z" fill="#ffcdba" opacity="0.23"/><path d="M734 237q134 -15 214 0l-214 1z" fill="#ffcdba" opacity="0.24"/><path d="M198 232q111 -12 178 0l-178 1z" fill="#ffcdba" opacity="0.09"/><path d="M670 211q223 -8 357 0l-357 1z" fill="#ffcdba" opacity="0.17"/><path d="M189 240q246 -5 393 0l-393 1z" fill="#ffcdba" opacity="0.23"/><path d="M728 166q68 -5 109 0l-109 1z" fill="#ffcdba" opacity="0.20"/><path d="M251 185q274 -7 438 0l-438 1z" fill="#ffcdba" opacity="0.10"/><path d="M182 168q51 -5 82 0l-82 1z" fill="#ffcdba" opacity="0.21"/><path d="M321 206q147 -9 235 0l-235 1z" fill="#ffcdba" opacity="0.06"/><path d="M842 204q42 -14 67 0l-67 1z" fill="#ffcdba" opacity="0.07"/><path d="M803 159q74 -10 118 0l-118 1z" fill="#ffcdba" opacity="0.17"/><path fill="#916394" d="M0,141 5,145 10,144 15,143 20,145 25,144 30,150 35,150 40,146 45,149 50,152 55,152 60,146 65,147 70,150 75,151 80,149 85,149 90,150 95,155 100,156 105,155 110,156 115,160 120,162 125,165 130,164 135,162 140,166 145,164 150,167 155,162 160,166 165,168 170,163 175,165 180,165 185,168 190,168 195,167 200,170 205,172 210,167 215,170 220,165 225,161 230,163 235,157 240,158 245,153 250,148 255,146 260,149 265,155 270,157 275,158 280,161 285,167 290,171 295,175 300,176 305,184 310,186 315,193 320,198 325,197 330,197 335,197 340,198 345,191 350,191 355,190 360,184 365,182 370,185 375,187 380,188 385,194 390,196 395,200 400,208 405,209 410,215 415,223 420,224 425,230 430,224 435,224 440,220 445,221 450,216 455,215 460,210 465,216 470,218 475,221 480,222 485,224 490,227 495,229 500,233 505,237 510,236 515,243 520,245 525,247 530,242 535,241 540,242 545,238 550,239 555,234 560,232 565,233 570,225 575,224 580,226 585,225 590,227 595,226 600,227 605,223 610,227 615,222 620,221 625,215 630,211 635,212 640,208 645,205 650,196 655,197 660,191 665,184 670,182 675,180 680,171 685,172 690,177 695,177 700,180 705,183 710,183 715,189 720,190 725,195 730,194 735,192 740,191 745,185 750,183 755,179 760,176 765,177 770,170 775,167 780,166 785,162 790,159 795,155 800,148 805,148 810,146 815,145 820,146 825,142 830,148 835,147 840,151 845,152 850,154 855,154 860,154 865,153 870,156 875,152 880,156 885,158 890,157 895,158 900,156 905,158 910,159 915,159 920,158 925,162 930,159 935,160 940,163 945,167 950,164 955,166 960,170 965,169 970,171 975,172 980,174 985,169 990,170 995,175 1000,171 1005,172 1010,174 1015,176 1020,174 1025,176 1030,174 1035,180 1040,178 L1040 460H0Z"/><path fill="#654682" d="M0,172 5,170 10,167 15,169 20,171 25,166 30,166 35,167 40,166 45,165 50,162 55,163 60,160 65,158 70,159 75,156 80,159 85,155 90,156 95,157 100,156 105,156 110,156 115,156 120,156 125,151 130,151 135,154 140,153 145,151 150,152 155,156 160,153 165,158 170,160 175,160 180,167 185,168 190,169 195,171 200,174 205,180 210,185 215,184 220,189 225,194 230,195 235,201 240,202 245,202 250,205 255,200 260,199 265,196 270,195 275,191 280,188 285,185 290,191 295,190 300,192 305,195 310,198 315,205 320,210 325,213 330,214 335,216 340,218 345,225 350,227 355,225 360,229 365,234 370,234 375,239 380,240 385,240 390,242 395,244 400,241 405,244 410,248 415,244 420,246 425,246 430,250 435,253 440,251 445,253 450,255 455,258 460,254 465,257 470,259 475,258 480,255 485,260 490,259 495,263 500,259 505,264 510,266 515,268 520,266 525,270 530,274 535,274 540,274 545,277 550,269 555,267 560,263 565,264 570,256 575,253 580,249 585,249 590,242 595,238 600,237 605,234 610,229 615,229 620,225 625,224 630,227 635,230 640,229 645,229 650,228 655,229 660,231 665,232 670,233 675,225 680,226 685,226 690,223 695,219 700,219 705,215 710,215 715,212 720,209 725,211 730,211 735,207 740,208 745,208 750,208 755,207 760,203 765,203 770,202 775,200 780,201 785,198 790,195 795,194 800,195 805,190 810,191 815,190 820,189 825,189 830,186 835,188 840,186 845,189 850,189 855,192 860,187 865,191 870,187 875,187 880,191 885,190 890,185 895,185 900,185 905,182 910,183 915,185 920,185 925,187 930,184 935,184 940,185 945,183 950,183 955,185 960,184 965,189 970,186 975,185 980,185 985,185 990,186 995,185 1000,181 1005,180 1010,179 1015,180 1020,179 1025,180 1030,181 1035,182 1040,181 L1040 460H0Z"/><path fill="#433466" d="M0,171 5,169 10,173 15,173 20,171 25,174 30,171 35,175 40,172 45,170 50,169 55,173 60,168 65,172 70,171 75,172 80,168 85,168 90,174 95,172 100,171 105,173 110,176 115,176 120,179 125,173 130,175 135,179 140,176 145,175 150,175 155,174 160,172 165,172 170,173 175,177 180,176 185,173 190,175 195,176 200,177 205,182 210,184 215,190 220,191 225,193 230,199 235,200 240,204 245,206 250,208 255,211 260,215 265,216 270,213 275,217 280,217 285,220 290,221 295,223 300,225 305,226 310,230 315,232 320,236 325,234 330,234 335,240 340,240 345,241 350,245 355,248 360,248 365,250 370,251 375,249 380,252 385,256 390,255 395,258 400,262 405,263 410,265 415,266 420,268 425,273 430,274 435,274 440,275 445,277 450,276 455,273 460,274 465,275 470,272 475,277 480,272 485,275 490,274 495,278 500,278 505,278 510,277 515,278 520,277 525,282 530,283 535,281 540,281 545,284 550,284 555,284 560,286 565,285 570,282 575,280 580,279 585,276 590,274 595,272 600,270 605,267 610,267 615,267 620,267 625,264 630,263 635,263 640,263 645,261 650,260 655,255 660,253 665,252 670,250 675,251 680,249 685,247 690,246 695,244 700,242 705,240 710,239 715,243 720,239 725,238 730,236 735,236 740,238 745,237 750,238 755,233 760,232 765,234 770,232 775,230 780,227 785,224 790,224 795,223 800,222 805,218 810,214 815,212 820,213 825,210 830,209 835,208 840,202 845,203 850,203 855,199 860,195 865,196 870,189 875,191 880,190 885,185 890,184 895,182 900,179 905,175 910,174 915,174 920,168 925,170 930,169 935,165 940,169 945,163 950,164 955,161 960,165 965,162 970,161 975,157 980,159 985,152 990,151 995,152 1000,149 1005,146 1010,147 1015,146 1020,145 1025,139 1030,141 1035,142 1040,139 L1040 460H0Z"/><g fill="#433466"><use href="#pine3" transform="translate(0 176) scale(0.07)"/><use href="#pine1" transform="translate(5 174) scale(0.14)"/><use href="#pine2" transform="translate(10 178) scale(0.08)"/><use href="#pine2" transform="translate(15 178) scale(0.08)"/><use href="#pine3" transform="translate(20 176) scale(0.11)"/><use href="#pine1" transform="translate(25 179) scale(0.08)"/><use href="#pine2" transform="translate(30 176) scale(0.07)"/><use href="#pine1" transform="translate(35 180) scale(0.11)"/><use href="#pine1" transform="translate(40 177) scale(0.11)"/><use href="#pine3" transform="translate(45 175) scale(0.08)"/><use href="#pine2" transform="translate(50 174) scale(0.10)"/><use href="#pine2" transform="translate(55 178) scale(0.05)"/><use href="#pine0" transform="translate(60 173) scale(0.09)"/><use href="#pine2" transform="translate(65 177) scale(0.11)"/><use href="#pine2" transform="translate(70 176) scale(0.07)"/><use href="#pine2" transform="translate(75 177) scale(0.12)"/><use href="#pine3" transform="translate(80 173) scale(0.13)"/><use href="#pine2" transform="translate(85 173) scale(0.04)"/><use href="#pine3" transform="translate(90 179) scale(0.09)"/><use href="#pine2" transform="translate(95 177) scale(0.11)"/><use href="#pine1" transform="translate(100 176) scale(0.06)"/><use href="#pine2" transform="translate(105 178) scale(0.08)"/><use href="#pine3" transform="translate(110 181) scale(0.11)"/><use href="#pine3" transform="translate(115 181) scale(0.10)"/><use href="#pine3" transform="translate(120 184) scale(0.07)"/><use href="#pine3" transform="translate(125 178) scale(0.06)"/><use href="#pine2" transform="translate(130 180) scale(0.08)"/><use href="#pine1" transform="translate(135 184) scale(0.06)"/><use href="#pine2" transform="translate(140 181) scale(0.05)"/><use href="#pine0" transform="translate(145 180) scale(0.05)"/><use href="#pine0" transform="translate(150 180) scale(0.07)"/><use href="#pine3" transform="translate(155 179) scale(0.07)"/><use href="#pine1" transform="translate(160 177) scale(0.11)"/><use href="#pine2" transform="translate(165 177) scale(0.05)"/><use href="#pine1" transform="translate(170 178) scale(0.12)"/><use href="#pine2" transform="translate(175 182) scale(0.06)"/><use href="#pine2" transform="translate(180 181) scale(0.04)"/><use href="#pine3" transform="translate(185 178) scale(0.12)"/><use href="#pine1" transform="translate(190 180) scale(0.04)"/><use href="#pine0" transform="translate(195 181) scale(0.10)"/><use href="#pine3" transform="translate(200 182) scale(0.08)"/><use href="#pine1" transform="translate(205 187) scale(0.06)"/><use href="#pine0" transform="translate(210 189) scale(0.11)"/><use href="#pine2" transform="translate(215 195) scale(0.05)"/><use href="#pine2" transform="translate(220 196) scale(0.09)"/><use href="#pine2" transform="translate(225 198) scale(0.08)"/><use href="#pine0" transform="translate(230 204) scale(0.06)"/><use href="#pine0" transform="translate(235 205) scale(0.09)"/><use href="#pine1" transform="translate(240 209) scale(0.03)"/><use href="#pine0" transform="translate(245 211) scale(0.05)"/><use href="#pine3" transform="translate(250 213) scale(0.09)"/><use href="#pine1" transform="translate(255 216) scale(0.10)"/><use href="#pine3" transform="translate(260 220) scale(0.08)"/><use href="#pine1" transform="translate(265 221) scale(0.10)"/><use href="#pine0" transform="translate(270 218) scale(0.06)"/><use href="#pine2" transform="translate(275 222) scale(0.10)"/><use href="#pine0" transform="translate(280 222) scale(0.04)"/><use href="#pine0" transform="translate(285 225) scale(0.09)"/><use href="#pine1" transform="translate(290 226) scale(0.07)"/><use href="#pine3" transform="translate(295 228) scale(0.08)"/><use href="#pine2" transform="translate(300 230) scale(0.05)"/><use href="#pine1" transform="translate(305 231) scale(0.08)"/><use href="#pine0" transform="translate(310 235) scale(0.06)"/><use href="#pine1" transform="translate(315 237) scale(0.08)"/><use href="#pine1" transform="translate(320 241) scale(0.08)"/><use href="#pine1" transform="translate(325 239) scale(0.05)"/><use href="#pine0" transform="translate(330 239) scale(0.05)"/><use href="#pine2" transform="translate(335 245) scale(0.07)"/><use href="#pine2" transform="translate(340 245) scale(0.06)"/><use href="#pine1" transform="translate(345 246) scale(0.05)"/><use href="#pine0" transform="translate(350 250) scale(0.05)"/><use href="#pine3" transform="translate(355 253) scale(0.03)"/><use href="#pine2" transform="translate(360 253) scale(0.07)"/><use href="#pine0" transform="translate(365 255) scale(0.04)"/><use href="#pine2" transform="translate(370 256) scale(0.03)"/><use href="#pine0" transform="translate(375 254) scale(0.07)"/><use href="#pine1" transform="translate(380 257) scale(0.05)"/><use href="#pine2" transform="translate(385 261) scale(0.06)"/><use href="#pine3" transform="translate(390 260) scale(0.05)"/><use href="#pine3" transform="translate(395 263) scale(0.04)"/><use href="#pine3" transform="translate(400 267) scale(0.04)"/><use href="#pine2" transform="translate(405 268) scale(0.03)"/><use href="#pine0" transform="translate(410 270) scale(0.07)"/><use href="#pine0" transform="translate(415 271) scale(0.03)"/><use href="#pine2" transform="translate(420 273) scale(0.05)"/><use href="#pine2" transform="translate(425 278) scale(0.06)"/><use href="#pine2" transform="translate(430 279) scale(0.05)"/><use href="#pine1" transform="translate(435 279) scale(0.05)"/><use href="#pine2" transform="translate(440 280) scale(0.03)"/><use href="#pine2" transform="translate(445 282) scale(0.02)"/><use href="#pine1" transform="translate(450 281) scale(0.04)"/><use href="#pine3" transform="translate(455 278) scale(0.03)"/><use href="#pine0" transform="translate(460 279) scale(0.02)"/><use href="#pine3" transform="translate(465 280) scale(0.03)"/><use href="#pine1" transform="translate(470 277) scale(0.04)"/><use href="#pine3" transform="translate(475 282) scale(0.04)"/><use href="#pine0" transform="translate(480 277) scale(0.03)"/><use href="#pine0" transform="translate(485 280) scale(0.03)"/><use href="#pine2" transform="translate(490 279) scale(0.03)"/><use href="#pine0" transform="translate(495 283) scale(0.02)"/><use href="#pine2" transform="translate(500 283) scale(0.05)"/><use href="#pine1" transform="translate(505 283) scale(0.03)"/><use href="#pine3" transform="translate(510 282) scale(0.01)"/><use href="#pine3" transform="translate(515 283) scale(0.02)"/><use href="#pine3" transform="translate(520 282) scale(0.03)"/><use href="#pine1" transform="translate(525 287) scale(0.04)"/><use href="#pine1" transform="translate(530 288) scale(0.01)"/><use href="#pine1" transform="translate(535 286) scale(0.04)"/><use href="#pine2" transform="translate(540 286) scale(0.03)"/><use href="#pine0" transform="translate(545 289) scale(0.02)"/><use href="#pine1" transform="translate(550 289) scale(0.03)"/><use href="#pine1" transform="translate(555 289) scale(0.04)"/><use href="#pine3" transform="translate(560 291) scale(0.02)"/><use href="#pine3" transform="translate(565 290) scale(0.02)"/><use href="#pine3" transform="translate(570 287) scale(0.03)"/><use href="#pine2" transform="translate(575 285) scale(0.04)"/><use href="#pine2" transform="translate(580 284) scale(0.05)"/><use href="#pine2" transform="translate(585 281) scale(0.04)"/><use href="#pine0" transform="translate(590 279) scale(0.03)"/><use href="#pine1" transform="translate(595 277) scale(0.04)"/><use href="#pine3" transform="translate(600 275) scale(0.04)"/><use href="#pine2" transform="translate(605 272) scale(0.05)"/><use href="#pine1" transform="translate(610 272) scale(0.05)"/><use href="#pine1" transform="translate(615 272) scale(0.05)"/><use href="#pine1" transform="translate(620 272) scale(0.03)"/><use href="#pine3" transform="translate(625 269) scale(0.06)"/><use href="#pine2" transform="translate(630 268) scale(0.03)"/><use href="#pine2" transform="translate(635 268) scale(0.03)"/><use href="#pine2" transform="translate(640 268) scale(0.02)"/><use href="#pine1" transform="translate(645 266) scale(0.05)"/><use href="#pine3" transform="translate(650 265) scale(0.05)"/><use href="#pine1" transform="translate(655 260) scale(0.03)"/><use href="#pine1" transform="translate(660 258) scale(0.02)"/><use href="#pine1" transform="translate(665 257) scale(0.06)"/><use href="#pine0" transform="translate(670 255) scale(0.07)"/><use href="#pine0" transform="translate(675 256) scale(0.07)"/><use href="#pine3" transform="translate(680 254) scale(0.07)"/><use href="#pine2" transform="translate(685 252) scale(0.08)"/><use href="#pine2" transform="translate(690 251) scale(0.03)"/><use href="#pine3" transform="translate(695 249) scale(0.07)"/><use href="#pine0" transform="translate(700 247) scale(0.06)"/><use href="#pine2" transform="translate(705 245) scale(0.03)"/><use href="#pine0" transform="translate(710 244) scale(0.07)"/><use href="#pine0" transform="translate(715 248) scale(0.03)"/><use href="#pine1" transform="translate(720 244) scale(0.04)"/><use href="#pine2" transform="translate(725 243) scale(0.08)"/><use href="#pine2" transform="translate(730 241) scale(0.05)"/><use href="#pine3" transform="translate(735 241) scale(0.06)"/><use href="#pine2" transform="translate(740 243) scale(0.08)"/><use href="#pine2" transform="translate(745 242) scale(0.06)"/><use href="#pine1" transform="translate(750 243) scale(0.03)"/><use href="#pine0" transform="translate(755 238) scale(0.08)"/><use href="#pine3" transform="translate(760 237) scale(0.03)"/><use href="#pine1" transform="translate(765 239) scale(0.10)"/><use href="#pine3" transform="translate(770 237) scale(0.10)"/><use href="#pine3" transform="translate(775 235) scale(0.10)"/><use href="#pine0" transform="translate(780 232) scale(0.09)"/><use href="#pine1" transform="translate(785 229) scale(0.03)"/><use href="#pine3" transform="translate(790 229) scale(0.03)"/><use href="#pine2" transform="translate(795 228) scale(0.07)"/><use href="#pine0" transform="translate(800 227) scale(0.09)"/><use href="#pine2" transform="translate(805 223) scale(0.08)"/><use href="#pine2" transform="translate(810 219) scale(0.05)"/><use href="#pine3" transform="translate(815 217) scale(0.06)"/><use href="#pine0" transform="translate(820 218) scale(0.07)"/><use href="#pine1" transform="translate(825 215) scale(0.09)"/><use href="#pine1" transform="translate(830 214) scale(0.08)"/><use href="#pine2" transform="translate(835 213) scale(0.04)"/><use href="#pine3" transform="translate(840 207) scale(0.08)"/><use href="#pine1" transform="translate(845 208) scale(0.09)"/><use href="#pine2" transform="translate(850 208) scale(0.10)"/><use href="#pine0" transform="translate(855 204) scale(0.05)"/><use href="#pine3" transform="translate(860 200) scale(0.07)"/><use href="#pine1" transform="translate(865 201) scale(0.11)"/><use href="#pine1" transform="translate(870 194) scale(0.10)"/><use href="#pine1" transform="translate(875 196) scale(0.08)"/><use href="#pine2" transform="translate(880 195) scale(0.07)"/><use href="#pine0" transform="translate(885 190) scale(0.06)"/><use href="#pine0" transform="translate(890 189) scale(0.10)"/><use href="#pine0" transform="translate(895 187) scale(0.10)"/><use href="#pine0" transform="translate(900 184) scale(0.07)"/><use href="#pine1" transform="translate(905 180) scale(0.05)"/><use href="#pine0" transform="translate(910 179) scale(0.05)"/><use href="#pine3" transform="translate(915 179) scale(0.13)"/><use href="#pine1" transform="translate(920 173) scale(0.05)"/><use href="#pine0" transform="translate(925 175) scale(0.11)"/><use href="#pine1" transform="translate(930 174) scale(0.05)"/><use href="#pine2" transform="translate(935 170) scale(0.05)"/><use href="#pine2" transform="translate(940 174) scale(0.10)"/><use href="#pine1" transform="translate(945 168) scale(0.05)"/><use href="#pine3" transform="translate(950 169) scale(0.05)"/><use href="#pine0" transform="translate(955 166) scale(0.14)"/><use href="#pine3" transform="translate(960 170) scale(0.14)"/><use href="#pine2" transform="translate(965 167) scale(0.09)"/><use href="#pine2" transform="translate(970 166) scale(0.07)"/><use href="#pine1" transform="translate(975 162) scale(0.05)"/><use href="#pine1" transform="translate(980 164) scale(0.09)"/><use href="#pine1" transform="translate(985 157) scale(0.06)"/><use href="#pine3" transform="translate(990 156) scale(0.08)"/><use href="#pine1" transform="translate(995 157) scale(0.05)"/><use href="#pine2" transform="translate(1000 154) scale(0.08)"/><use href="#pine0" transform="translate(1005 151) scale(0.09)"/><use href="#pine3" transform="translate(1010 152) scale(0.15)"/><use href="#pine1" transform="translate(1015 151) scale(0.13)"/><use href="#pine1" transform="translate(1020 150) scale(0.05)"/><use href="#pine1" transform="translate(1025 144) scale(0.15)"/><use href="#pine3" transform="translate(1030 146) scale(0.05)"/><use href="#pine2" transform="translate(1035 147) scale(0.08)"/><use href="#pine0" transform="translate(1040 144) scale(0.09)"/></g><path fill="#30234e" d="M0,196 5,201 10,198 15,201 20,201 25,203 30,202 35,203 40,205 45,202 50,205 55,202 60,205 65,202 70,201 75,206 80,207 85,206 90,208 95,207 100,206 105,211 110,209 115,214 120,209 125,215 130,212 135,212 140,215 145,216 150,212 155,216 160,215 165,213 170,210 175,211 180,215 185,210 190,212 195,212 200,213 205,217 210,216 215,219 220,218 225,220 230,224 235,224 240,224 245,230 250,228 255,231 260,233 265,237 270,235 275,239 280,241 285,245 290,248 295,248 300,249 305,253 310,258 315,261 320,264 325,266 330,268 335,270 340,274 345,274 350,278 355,283 360,278 365,282 370,282 375,279 380,281 385,280 390,280 395,285 400,281 405,286 410,287 415,285 420,286 425,291 430,287 435,294 440,294 445,293 450,296 455,297 460,297 465,296 470,295 475,292 480,297 485,294 490,298 495,297 500,299 505,296 510,297 515,297 520,300 525,300 530,305 535,305 540,304 545,303 550,303 555,300 560,300 565,297 570,294 575,297 580,294 585,290 590,293 595,292 600,286 605,285 610,286 615,286 620,287 625,289 630,286 635,284 640,283 645,285 650,286 655,282 660,283 665,284 670,279 675,281 680,278 685,279 690,275 695,277 700,270 705,270 710,269 715,268 720,263 725,260 730,261 735,259 740,255 745,257 750,251 755,250 760,248 765,247 770,245 775,238 780,235 785,234 790,227 795,224 800,224 805,220 810,217 815,217 820,214 825,209 830,211 835,208 840,206 845,206 850,204 855,206 860,201 865,200 870,203 875,200 880,199 885,196 890,197 895,195 900,193 905,191 910,188 915,190 920,189 925,186 930,190 935,186 940,188 945,185 950,185 955,183 960,182 965,182 970,181 975,184 980,179 985,178 990,178 995,174 1000,177 1005,173 1010,174 1015,169 1020,170 1025,171 1030,167 1035,166 1040,168 L1040 460H0Z"/><g fill="#30234e"><use href="#pine1" transform="translate(0 201) scale(0.21)"/><use href="#pine1" transform="translate(5 206) scale(0.07)"/><use href="#pine1" transform="translate(10 203) scale(0.16)"/><use href="#pine2" transform="translate(15 206) scale(0.16)"/><use href="#pine3" transform="translate(20 206) scale(0.14)"/><use href="#pine3" transform="translate(25 208) scale(0.18)"/><use href="#pine1" transform="translate(30 207) scale(0.20)"/><use href="#pine1" transform="translate(35 208) scale(0.08)"/><use href="#pine0" transform="translate(40 210) scale(0.07)"/><use href="#pine2" transform="translate(45 207) scale(0.14)"/><use href="#pine1" transform="translate(50 210) scale(0.15)"/><use href="#pine0" transform="translate(55 207) scale(0.07)"/><use href="#pine1" transform="translate(60 210) scale(0.06)"/><use href="#pine0" transform="translate(65 207) scale(0.18)"/><use href="#pine1" transform="translate(70 206) scale(0.19)"/><use href="#pine2" transform="translate(75 211) scale(0.13)"/><use href="#pine2" transform="translate(80 212) scale(0.19)"/><use href="#pine3" transform="translate(85 211) scale(0.18)"/><use href="#pine2" transform="translate(90 213) scale(0.09)"/><use href="#pine1" transform="translate(95 212) scale(0.08)"/><use href="#pine3" transform="translate(100 211) scale(0.09)"/><use href="#pine3" transform="translate(105 216) scale(0.07)"/><use href="#pine0" transform="translate(110 214) scale(0.09)"/><use href="#pine3" transform="translate(115 219) scale(0.16)"/><use href="#pine2" transform="translate(120 214) scale(0.07)"/><use href="#pine3" transform="translate(125 220) scale(0.15)"/><use href="#pine2" transform="translate(130 217) scale(0.15)"/><use href="#pine3" transform="translate(135 217) scale(0.17)"/><use href="#pine0" transform="translate(140 220) scale(0.14)"/><use href="#pine1" transform="translate(145 221) scale(0.14)"/><use href="#pine1" transform="translate(150 217) scale(0.08)"/><use href="#pine3" transform="translate(155 221) scale(0.08)"/><use href="#pine1" transform="translate(160 220) scale(0.09)"/><use href="#pine0" transform="translate(165 218) scale(0.12)"/><use href="#pine1" transform="translate(170 215) scale(0.13)"/><use href="#pine3" transform="translate(175 216) scale(0.12)"/><use href="#pine2" transform="translate(180 220) scale(0.10)"/><use href="#pine3" transform="translate(185 215) scale(0.11)"/><use href="#pine2" transform="translate(190 217) scale(0.05)"/><use href="#pine2" transform="translate(195 217) scale(0.11)"/><use href="#pine2" transform="translate(200 218) scale(0.14)"/><use href="#pine1" transform="translate(205 222) scale(0.09)"/><use href="#pine0" transform="translate(210 221) scale(0.16)"/><use href="#pine1" transform="translate(215 224) scale(0.11)"/><use href="#pine0" transform="translate(220 223) scale(0.13)"/><use href="#pine1" transform="translate(225 225) scale(0.09)"/><use href="#pine0" transform="translate(230 229) scale(0.08)"/><use href="#pine0" transform="translate(235 229) scale(0.12)"/><use href="#pine0" transform="translate(240 229) scale(0.12)"/><use href="#pine0" transform="translate(245 235) scale(0.07)"/><use href="#pine3" transform="translate(250 233) scale(0.10)"/><use href="#pine3" transform="translate(255 236) scale(0.14)"/><use href="#pine0" transform="translate(260 238) scale(0.14)"/><use href="#pine1" transform="translate(265 242) scale(0.08)"/><use href="#pine0" transform="translate(270 240) scale(0.09)"/><use href="#pine2" transform="translate(275 244) scale(0.10)"/><use href="#pine3" transform="translate(280 246) scale(0.13)"/><use href="#pine0" transform="translate(285 250) scale(0.10)"/><use href="#pine2" transform="translate(290 253) scale(0.10)"/><use href="#pine1" transform="translate(295 253) scale(0.06)"/><use href="#pine0" transform="translate(300 254) scale(0.13)"/><use href="#pine1" transform="translate(305 258) scale(0.09)"/><use href="#pine0" transform="translate(310 263) scale(0.13)"/><use href="#pine0" transform="translate(315 266) scale(0.11)"/><use href="#pine0" transform="translate(320 269) scale(0.09)"/><use href="#pine3" transform="translate(325 271) scale(0.08)"/><use href="#pine1" transform="translate(330 273) scale(0.08)"/><use href="#pine2" transform="translate(335 275) scale(0.09)"/><use href="#pine1" transform="translate(340 279) scale(0.11)"/><use href="#pine1" transform="translate(345 279) scale(0.04)"/><use href="#pine3" transform="translate(350 283) scale(0.07)"/><use href="#pine2" transform="translate(355 288) scale(0.07)"/><use href="#pine2" transform="translate(360 283) scale(0.08)"/><use href="#pine2" transform="translate(365 287) scale(0.04)"/><use href="#pine2" transform="translate(370 287) scale(0.03)"/><use href="#pine0" transform="translate(375 284) scale(0.10)"/><use href="#pine2" transform="translate(380 286) scale(0.10)"/><use href="#pine0" transform="translate(385 285) scale(0.06)"/><use href="#pine0" transform="translate(390 285) scale(0.05)"/><use href="#pine2" transform="translate(395 290) scale(0.05)"/><use href="#pine1" transform="translate(400 286) scale(0.08)"/><use href="#pine0" transform="translate(405 291) scale(0.04)"/><use href="#pine2" transform="translate(410 292) scale(0.05)"/><use href="#pine0" transform="translate(415 290) scale(0.06)"/><use href="#pine3" transform="translate(420 291) scale(0.03)"/><use href="#pine3" transform="translate(425 296) scale(0.06)"/><use href="#pine0" transform="translate(430 292) scale(0.05)"/><use href="#pine3" transform="translate(435 299) scale(0.04)"/><use href="#pine2" transform="translate(440 299) scale(0.03)"/><use href="#pine2" transform="translate(445 298) scale(0.04)"/><use href="#pine0" transform="translate(450 301) scale(0.05)"/><use href="#pine3" transform="translate(455 302) scale(0.08)"/><use href="#pine2" transform="translate(460 302) scale(0.07)"/><use href="#pine2" transform="translate(465 301) scale(0.06)"/><use href="#pine2" transform="translate(470 300) scale(0.08)"/><use href="#pine2" transform="translate(475 297) scale(0.08)"/><use href="#pine2" transform="translate(480 302) scale(0.05)"/><use href="#pine3" transform="translate(485 299) scale(0.06)"/><use href="#pine3" transform="translate(490 303) scale(0.05)"/><use href="#pine1" transform="translate(495 302) scale(0.04)"/><use href="#pine0" transform="translate(500 304) scale(0.04)"/><use href="#pine1" transform="translate(505 301) scale(0.03)"/><use href="#pine1" transform="translate(510 302) scale(0.03)"/><use href="#pine1" transform="translate(515 302) scale(0.05)"/><use href="#pine1" transform="translate(520 305) scale(0.05)"/><use href="#pine3" transform="translate(525 305) scale(0.05)"/><use href="#pine1" transform="translate(530 310) scale(0.06)"/><use href="#pine2" transform="translate(535 310) scale(0.04)"/><use href="#pine1" transform="translate(540 309) scale(0.06)"/><use href="#pine3" transform="translate(545 308) scale(0.04)"/><use href="#pine2" transform="translate(550 308) scale(0.04)"/><use href="#pine1" transform="translate(555 305) scale(0.07)"/><use href="#pine0" transform="translate(560 305) scale(0.06)"/><use href="#pine2" transform="translate(565 302) scale(0.07)"/><use href="#pine3" transform="translate(570 299) scale(0.04)"/><use href="#pine1" transform="translate(575 302) scale(0.08)"/><use href="#pine3" transform="translate(580 299) scale(0.03)"/><use href="#pine1" transform="translate(585 295) scale(0.04)"/><use href="#pine1" transform="translate(590 298) scale(0.04)"/><use href="#pine2" transform="translate(595 297) scale(0.08)"/><use href="#pine1" transform="translate(600 291) scale(0.08)"/><use href="#pine0" transform="translate(605 290) scale(0.03)"/><use href="#pine1" transform="translate(610 291) scale(0.05)"/><use href="#pine3" transform="translate(615 291) scale(0.07)"/><use href="#pine0" transform="translate(620 292) scale(0.08)"/><use href="#pine0" transform="translate(625 294) scale(0.10)"/><use href="#pine3" transform="translate(630 291) scale(0.04)"/><use href="#pine1" transform="translate(635 289) scale(0.06)"/><use href="#pine1" transform="translate(640 288) scale(0.07)"/><use href="#pine0" transform="translate(645 290) scale(0.09)"/><use href="#pine1" transform="translate(650 291) scale(0.04)"/><use href="#pine0" transform="translate(655 287) scale(0.09)"/><use href="#pine3" transform="translate(660 288) scale(0.09)"/><use href="#pine1" transform="translate(665 289) scale(0.04)"/><use href="#pine2" transform="translate(670 284) scale(0.09)"/><use href="#pine0" transform="translate(675 286) scale(0.06)"/><use href="#pine1" transform="translate(680 283) scale(0.11)"/><use href="#pine0" transform="translate(685 284) scale(0.09)"/><use href="#pine0" transform="translate(690 280) scale(0.06)"/><use href="#pine0" transform="translate(695 282) scale(0.09)"/><use href="#pine2" transform="translate(700 275) scale(0.06)"/><use href="#pine3" transform="translate(705 275) scale(0.06)"/><use href="#pine1" transform="translate(710 274) scale(0.11)"/><use href="#pine2" transform="translate(715 273) scale(0.07)"/><use href="#pine2" transform="translate(720 268) scale(0.07)"/><use href="#pine1" transform="translate(725 265) scale(0.06)"/><use href="#pine0" transform="translate(730 266) scale(0.10)"/><use href="#pine3" transform="translate(735 264) scale(0.07)"/><use href="#pine3" transform="translate(740 260) scale(0.04)"/><use href="#pine3" transform="translate(745 262) scale(0.05)"/><use href="#pine3" transform="translate(750 256) scale(0.09)"/><use href="#pine2" transform="translate(755 255) scale(0.12)"/><use href="#pine0" transform="translate(760 253) scale(0.11)"/><use href="#pine1" transform="translate(765 252) scale(0.06)"/><use href="#pine3" transform="translate(770 250) scale(0.10)"/><use href="#pine0" transform="translate(775 243) scale(0.12)"/><use href="#pine0" transform="translate(780 240) scale(0.07)"/><use href="#pine1" transform="translate(785 239) scale(0.06)"/><use href="#pine3" transform="translate(790 232) scale(0.05)"/><use href="#pine0" transform="translate(795 229) scale(0.14)"/><use href="#pine1" transform="translate(800 229) scale(0.08)"/><use href="#pine0" transform="translate(805 225) scale(0.06)"/><use href="#pine3" transform="translate(810 222) scale(0.06)"/><use href="#pine2" transform="translate(815 222) scale(0.12)"/><use href="#pine1" transform="translate(820 219) scale(0.09)"/><use href="#pine1" transform="translate(825 214) scale(0.08)"/><use href="#pine0" transform="translate(830 216) scale(0.16)"/><use href="#pine2" transform="translate(835 213) scale(0.13)"/><use href="#pine2" transform="translate(840 211) scale(0.08)"/><use href="#pine1" transform="translate(845 211) scale(0.11)"/><use href="#pine1" transform="translate(850 209) scale(0.14)"/><use href="#pine0" transform="translate(855 211) scale(0.08)"/><use href="#pine0" transform="translate(860 206) scale(0.16)"/><use href="#pine2" transform="translate(865 205) scale(0.12)"/><use href="#pine3" transform="translate(870 208) scale(0.08)"/><use href="#pine0" transform="translate(875 205) scale(0.17)"/><use href="#pine0" transform="translate(880 204) scale(0.05)"/><use href="#pine0" transform="translate(885 201) scale(0.15)"/><use href="#pine1" transform="translate(890 202) scale(0.15)"/><use href="#pine0" transform="translate(895 200) scale(0.05)"/><use href="#pine3" transform="translate(900 198) scale(0.11)"/><use href="#pine3" transform="translate(905 196) scale(0.12)"/><use href="#pine3" transform="translate(910 193) scale(0.18)"/><use href="#pine2" transform="translate(915 195) scale(0.09)"/><use href="#pine0" transform="translate(920 194) scale(0.18)"/><use href="#pine1" transform="translate(925 191) scale(0.12)"/><use href="#pine3" transform="translate(930 195) scale(0.08)"/><use href="#pine1" transform="translate(935 191) scale(0.10)"/><use href="#pine3" transform="translate(940 193) scale(0.08)"/><use href="#pine2" transform="translate(945 190) scale(0.16)"/><use href="#pine3" transform="translate(950 190) scale(0.20)"/><use href="#pine0" transform="translate(955 188) scale(0.19)"/><use href="#pine1" transform="translate(960 187) scale(0.09)"/><use href="#pine2" transform="translate(965 187) scale(0.15)"/><use href="#pine1" transform="translate(970 186) scale(0.06)"/><use href="#pine1" transform="translate(975 189) scale(0.07)"/><use href="#pine1" transform="translate(980 184) scale(0.21)"/><use href="#pine1" transform="translate(985 183) scale(0.13)"/><use href="#pine1" transform="translate(990 183) scale(0.19)"/><use href="#pine2" transform="translate(995 179) scale(0.12)"/><use href="#pine0" transform="translate(1000 182) scale(0.13)"/><use href="#pine3" transform="translate(1005 178) scale(0.18)"/><use href="#pine0" transform="translate(1010 179) scale(0.09)"/><use href="#pine2" transform="translate(1015 174) scale(0.16)"/><use href="#pine2" transform="translate(1020 175) scale(0.21)"/><use href="#pine0" transform="translate(1025 176) scale(0.16)"/><use href="#pine0" transform="translate(1030 172) scale(0.15)"/><use href="#pine1" transform="translate(1035 171) scale(0.21)"/><use href="#pine3" transform="translate(1040 173) scale(0.11)"/></g><path d="M0 297H1040V450H0z" fill="url(#water)"/><ellipse cx="520" cy="316" rx="174" ry="100" fill="url(#aura)"/><path d="M523 406.1h37" stroke="#ffdaa3" opacity="0.01" stroke-width="1.9"/><path d="M488 347.7h48" stroke="#ffdaa3" opacity="0.44" stroke-width="1.9"/><path d="M519 301.9h30" stroke="#ffdaa3" opacity="0.36" stroke-width="1.6"/><path d="M543 336.5h46" stroke="#ffdaa3" opacity="0.25" stroke-width="1.2"/><path d="M545 340.5h47" stroke="#ffdaa3" opacity="0.23" stroke-width="1.0"/><path d="M434 404.7h45" stroke="#ffdaa3" opacity="0.01" stroke-width="1.9"/><path d="M518 325.5h18" stroke="#ffdaa3" opacity="0.28" stroke-width="1.7"/><path d="M536 338.1h8" stroke="#ffdaa3" opacity="0.20" stroke-width="2.0"/><path d="M507 319.0h22" stroke="#ffdaa3" opacity="0.61" stroke-width="2.1"/><path d="M608 371.6h38" stroke="#ffdaa3" opacity="0.24" stroke-width="2.3"/><path d="M467 337.4h55" stroke="#ffdaa3" opacity="0.44" stroke-width="1.9"/><path d="M595 402.9h45" stroke="#ffdaa3" opacity="0.02" stroke-width="1.8"/><path d="M540 403.3h19" stroke="#ffdaa3" opacity="0.02" stroke-width="1.5"/><path d="M573 325.7h8" stroke="#ffdaa3" opacity="0.20" stroke-width="1.5"/><path d="M502 327.8h21" stroke="#ffdaa3" opacity="0.34" stroke-width="1.0"/><path d="M522 306.5h50" stroke="#ffdaa3" opacity="0.33" stroke-width="0.9"/><path d="M510 391.4h42" stroke="#ffdaa3" opacity="0.03" stroke-width="2.3"/><path d="M521 301.9h52" stroke="#ffdaa3" opacity="0.43" stroke-width="2.0"/><path d="M456 335.7h17" stroke="#ffdaa3" opacity="0.44" stroke-width="2.1"/><path d="M569 382.8h16" stroke="#ffdaa3" opacity="0.15" stroke-width="1.9"/><path d="M574 355.7h47" stroke="#ffdaa3" opacity="0.28" stroke-width="0.9"/><path d="M526 377.7h54" stroke="#ffdaa3" opacity="0.19" stroke-width="1.1"/><path d="M463 333.4h30" stroke="#ffdaa3" opacity="0.20" stroke-width="2.1"/><path d="M542 354.7h35" stroke="#ffdaa3" opacity="0.33" stroke-width="1.5"/><path d="M587 391.0h10" stroke="#ffdaa3" opacity="0.07" stroke-width="1.1"/><path d="M508 343.2h25" stroke="#ffdaa3" opacity="0.47" stroke-width="1.1"/><path d="M522 310.9h27" stroke="#ffdaa3" opacity="0.38" stroke-width="2.0"/><path d="M451 404.4h12" stroke="#ffdaa3" opacity="0.03" stroke-width="1.7"/><path d="M532 358.2h2" stroke="#ffdaa3" opacity="0.24" stroke-width="1.2"/><path d="M505 364.5h42" stroke="#ffdaa3" opacity="0.26" stroke-width="1.1"/><path d="M593 385.2h40" stroke="#ffdaa3" opacity="0.08" stroke-width="1.9"/><path d="M591 321.9h12" stroke="#ffdaa3" opacity="0.30" stroke-width="0.7"/><path d="M464 402.0h32" stroke="#ffdaa3" opacity="0.04" stroke-width="1.1"/><path d="M542 352.4h14" stroke="#ffdaa3" opacity="0.28" stroke-width="2.1"/><path d="M447 338.5h11" stroke="#ffdaa3" opacity="0.13" stroke-width="1.9"/><path d="M539 304.9h34" stroke="#ffdaa3" opacity="0.70" stroke-width="1.7"/><path d="M564 319.5h15" stroke="#ffdaa3" opacity="0.19" stroke-width="0.7"/><path d="M522 372.1h28" stroke="#ffdaa3" opacity="0.14" stroke-width="2.2"/><path d="M601 397.5h22" stroke="#ffdaa3" opacity="0.02" stroke-width="2.1"/><path d="M526 304.6h38" stroke="#ffdaa3" opacity="0.49" stroke-width="2.3"/><path d="M595 342.5h26" stroke="#ffdaa3" opacity="0.26" stroke-width="1.6"/><path d="M505 401.9h16" stroke="#ffdaa3" opacity="0.04" stroke-width="1.4"/><path d="M486 328.5h21" stroke="#ffdaa3" opacity="0.45" stroke-width="1.7"/><path d="M489 407.9h48" stroke="#ffdaa3" opacity="0.00" stroke-width="1.8"/><path d="M456 368.5h44" stroke="#ffdaa3" opacity="0.15" stroke-width="1.4"/><path d="M475 382.8h22" stroke="#ffdaa3" opacity="0.12" stroke-width="1.8"/><path d="M438 373.8h39" stroke="#ffdaa3" opacity="0.20" stroke-width="2.2"/><path d="M519 313.7h28" stroke="#ffdaa3" opacity="0.57" stroke-width="2.1"/><path d="M530 306.2h34" stroke="#ffdaa3" opacity="0.71" stroke-width="1.5"/><path d="M438 348.5h24" stroke="#ffdaa3" opacity="0.31" stroke-width="1.6"/><path d="M519 300.8h6" stroke="#ffdaa3" opacity="0.77" stroke-width="1.8"/><path d="M636 405.0h6" stroke="#ffdaa3" opacity="0.02" stroke-width="1.7"/><path d="M493 387.9h19" stroke="#ffdaa3" opacity="0.12" stroke-width="1.1"/><path d="M628 395.4h31" stroke="#ffdaa3" opacity="0.04" stroke-width="2.0"/><path d="M556 337.7h54" stroke="#ffdaa3" opacity="0.38" stroke-width="0.8"/><path d="M514 303.8h29" stroke="#ffdaa3" opacity="0.20" stroke-width="1.6"/><path d="M596 387.0h18" stroke="#ffdaa3" opacity="0.13" stroke-width="1.6"/><path d="M539 331.7h12" stroke="#ffdaa3" opacity="0.44" stroke-width="1.5"/><path d="M467 338.2h36" stroke="#ffdaa3" opacity="0.20" stroke-width="2.0"/><path d="M507 336.0h28" stroke="#ffdaa3" opacity="0.52" stroke-width="0.8"/><path d="M564 399.1h29" stroke="#ffdaa3" opacity="0.02" stroke-width="2.3"/><path d="M501 299.2h19" stroke="#ffdaa3" opacity="0.66" stroke-width="1.2"/><path d="M500 339.9h25" stroke="#ffdaa3" opacity="0.45" stroke-width="1.0"/><path d="M547 300.2h39" stroke="#ffdaa3" opacity="0.36" stroke-width="1.0"/><path d="M519 366.2h12" stroke="#ffdaa3" opacity="0.15" stroke-width="0.8"/><path d="M515 363.9h5" stroke="#ffdaa3" opacity="0.16" stroke-width="1.0"/><path d="M559 392.9h46" stroke="#ffdaa3" opacity="0.07" stroke-width="1.7"/><path d="M484 363.4h56" stroke="#ffdaa3" opacity="0.10" stroke-width="1.2"/><path d="M406 352.0h24" stroke="#ffdaa3" opacity="0.16" stroke-width="2.0"/><path d="M540 345.3h37" stroke="#ffdaa3" opacity="0.16" stroke-width="1.8"/><path d="M538 314.0h53" stroke="#ffdaa3" opacity="0.43" stroke-width="2.2"/><path d="M488 348.9h34" stroke="#ffdaa3" opacity="0.13" stroke-width="1.3"/><path d="M463 324.5h3" stroke="#ffdaa3" opacity="0.21" stroke-width="0.9"/><path d="M703 392.0h7" stroke="#ffdaa3" opacity="0.12" stroke-width="1.6"/><path d="M558 312.6h43" stroke="#ffdaa3" opacity="0.70" stroke-width="2.3"/><path d="M570 389.6h39" stroke="#ffdaa3" opacity="0.07" stroke-width="1.1"/><path d="M563 369.8h50" stroke="#ffdaa3" opacity="0.25" stroke-width="0.9"/><path d="M471 324.0h9" stroke="#ffdaa3" opacity="0.52" stroke-width="2.2"/><path d="M563 333.9h39" stroke="#ffdaa3" opacity="0.54" stroke-width="2.1"/><path d="M554 300.6h2" stroke="#ffdaa3" opacity="0.55" stroke-width="2.0"/><path d="M434 316.2h10" stroke="#ffdaa3" opacity="0.39" stroke-width="1.2"/><path d="M528 372.5h47" stroke="#ffdaa3" opacity="0.23" stroke-width="1.8"/><path d="M577 356.7h30" stroke="#ffdaa3" opacity="0.24" stroke-width="2.4"/><path d="M528 326.1h52" stroke="#ffdaa3" opacity="0.56" stroke-width="2.0"/><path d="M525 348.4h33" stroke="#ffdaa3" opacity="0.28" stroke-width="1.3"/><path d="M487 344.0h55" stroke="#ffdaa3" opacity="0.29" stroke-width="1.3"/><path d="M586 317.8h53" stroke="#ffdaa3" opacity="0.18" stroke-width="1.3"/><path d="M525 344.0h10" stroke="#ffdaa3" opacity="0.33" stroke-width="1.3"/><path d="M551 355.2h13" stroke="#ffdaa3" opacity="0.15" stroke-width="0.9"/><path d="M566 383.8h31" stroke="#ffdaa3" opacity="0.11" stroke-width="1.3"/><path d="M530 316.6h26" stroke="#ffdaa3" opacity="0.47" stroke-width="1.4"/><path d="M608 394.2h23" stroke="#ffdaa3" opacity="0.06" stroke-width="2.0"/><path d="M517 341.9h5" stroke="#ffdaa3" opacity="0.39" stroke-width="0.8"/><path d="M379 372.2h2" stroke="#ffdaa3" opacity="0.09" stroke-width="2.0"/><path d="M495 309.6h7" stroke="#ffdaa3" opacity="0.20" stroke-width="1.8"/><path d="M531 328.9h32" stroke="#ffdaa3" opacity="0.38" stroke-width="1.9"/><path d="M581 382.9h7" stroke="#ffdaa3" opacity="0.09" stroke-width="1.3"/><path d="M458 382.2h40" stroke="#ffdaa3" opacity="0.19" stroke-width="1.0"/><path d="M510 311.2h2" stroke="#ffdaa3" opacity="0.65" stroke-width="2.1"/><path d="M643 367.8h48" stroke="#ffdaa3" opacity="0.10" stroke-width="2.3"/><path d="M450 390.1h48" stroke="#ffdaa3" opacity="0.10" stroke-width="1.8"/><path d="M495 304.6h35" stroke="#ffdaa3" opacity="0.68" stroke-width="1.4"/><path d="M533 395.0h27" stroke="#ffdaa3" opacity="0.06" stroke-width="1.5"/><path d="M415 368.4h55" stroke="#ffdaa3" opacity="0.24" stroke-width="1.6"/><path d="M548 315.6h49" stroke="#ffdaa3" opacity="0.33" stroke-width="1.3"/><path d="M511 305.7h20" stroke="#ffdaa3" opacity="0.46" stroke-width="1.4"/><path d="M608 367.9h26" stroke="#ffdaa3" opacity="0.20" stroke-width="0.9"/><path d="M556 356.7h12" stroke="#ffdaa3" opacity="0.15" stroke-width="2.1"/><path d="M343 389.2h15" stroke="#ffdaa3" opacity="0.07" stroke-width="1.0"/><path d="M551 338.4h51" stroke="#ffdaa3" opacity="0.33" stroke-width="2.1"/><path d="M493 338.8h27" stroke="#ffdaa3" opacity="0.46" stroke-width="1.0"/><path d="M572 315.5h50" stroke="#ffdaa3" opacity="0.18" stroke-width="1.7"/><path d="M562 405.3h48" stroke="#ffdaa3" opacity="0.02" stroke-width="1.3"/><path d="M555 309.4h21" stroke="#ffdaa3" opacity="0.24" stroke-width="0.8"/><path d="M550 352.0h17" stroke="#ffdaa3" opacity="0.40" stroke-width="1.3"/><path d="M527 336.6h56" stroke="#ffdaa3" opacity="0.46" stroke-width="1.6"/><path d="M463 320.0h42" stroke="#ffdaa3" opacity="0.35" stroke-width="1.0"/><path d="M470 312.2h47" stroke="#ffdaa3" opacity="0.44" stroke-width="2.0"/><path d="M514 315.4h46" stroke="#ffdaa3" opacity="0.61" stroke-width="1.6"/><path d="M404 352.6h34" stroke="#ffdaa3" opacity="0.17" stroke-width="0.9"/><path d="M526 374.3h53" stroke="#ffdaa3" opacity="0.24" stroke-width="2.3"/><path d="M512 338.3h38" stroke="#ffdaa3" opacity="0.37" stroke-width="1.3"/><path d="M457 319.2h37" stroke="#ffdaa3" opacity="0.61" stroke-width="1.6"/><path d="M531 369.5h23" stroke="#ffdaa3" opacity="0.07" stroke-width="1.9"/><path d="M700 400.8h20" stroke="#ffdaa3" opacity="0.05" stroke-width="0.9"/><path d="M519 371.5h33" stroke="#ffdaa3" opacity="0.14" stroke-width="2.0"/><path d="M541 300.9h30" stroke="#ffdaa3" opacity="0.72" stroke-width="1.3"/><path d="M408 369.3h37" stroke="#ffdaa3" opacity="0.27" stroke-width="1.3"/><path d="M484 405.4h21" stroke="#ffdaa3" opacity="0.01" stroke-width="1.1"/><path d="M485 385.5h6" stroke="#ffdaa3" opacity="0.16" stroke-width="1.6"/><path d="M450 368.2h44" stroke="#ffdaa3" opacity="0.17" stroke-width="1.9"/><path d="M574 400.3h37" stroke="#ffdaa3" opacity="0.03" stroke-width="1.9"/><path d="M551 303.7h51" stroke="#ffdaa3" opacity="0.72" stroke-width="1.5"/><path d="M506 360.0h47" stroke="#ffdaa3" opacity="0.13" stroke-width="1.1"/><path d="M499 321.6h12" stroke="#ffdaa3" opacity="0.54" stroke-width="0.8"/><path d="M612 377.4h6" stroke="#ffdaa3" opacity="0.11" stroke-width="0.9"/><path d="M504 355.7h47" stroke="#ffdaa3" opacity="0.24" stroke-width="0.8"/><path d="M558 391.9h26" stroke="#ffdaa3" opacity="0.04" stroke-width="0.9"/><path d="M519 336.2h3" stroke="#ffdaa3" opacity="0.25" stroke-width="1.6"/><path d="M550 403.5h9" stroke="#ffdaa3" opacity="0.03" stroke-width="2.1"/><path d="M544 349.3h33" stroke="#ffdaa3" opacity="0.31" stroke-width="2.0"/><path d="M498 348.7h25" stroke="#ffdaa3" opacity="0.22" stroke-width="1.0"/><path d="M616 406.8h16" stroke="#ffdaa3" opacity="0.01" stroke-width="1.1"/><path d="M451 328.9h31" stroke="#ffdaa3" opacity="0.36" stroke-width="1.4"/><path d="M447 380.9h22" stroke="#ffdaa3" opacity="0.15" stroke-width="2.2"/><path d="M560 342.6h27" stroke="#ffdaa3" opacity="0.36" stroke-width="1.1"/><path d="M485 406.3h54" stroke="#ffdaa3" opacity="0.00" stroke-width="0.8"/><path d="M416 364.4h3" stroke="#ffdaa3" opacity="0.13" stroke-width="1.1"/><path d="M547 364.9h22" stroke="#ffdaa3" opacity="0.28" stroke-width="0.8"/><path d="M518 392.3h31" stroke="#ffdaa3" opacity="0.04" stroke-width="0.7"/><path d="M529 329.9h14" stroke="#ffdaa3" opacity="0.24" stroke-width="2.3"/><path d="M492 370.2h40" stroke="#ffdaa3" opacity="0.19" stroke-width="1.0"/><path d="M563 329.4h42" stroke="#ffdaa3" opacity="0.45" stroke-width="1.4"/><path d="M539 364.2h55" stroke="#ffdaa3" opacity="0.29" stroke-width="1.3"/><path d="M560 328.8h50" stroke="#ffdaa3" opacity="0.25" stroke-width="1.1"/><path d="M565 363.2h49" stroke="#ffdaa3" opacity="0.19" stroke-width="1.3"/><path d="M432 387.9h25" stroke="#ffdaa3" opacity="0.12" stroke-width="1.6"/><g fill="url(#trees)" transform="translate(0 0)"><path d="M0 207Q190 283 337 319L383 334 311 339 370 350 437 387 521 406V447H0Z"/><use href="#pine2" transform="translate(-12 297) scale(1.47)"/><use href="#pine2" transform="translate(318 341) scale(0.33)"/><use href="#pine2" transform="translate(99 312) scale(1.00)"/><use href="#pine1" transform="translate(107 313) scale(0.42)"/><use href="#pine1" transform="translate(93 311) scale(0.67)"/><use href="#pine1" transform="translate(309 340) scale(0.38)"/><use href="#pine1" transform="translate(133 316) scale(0.58)"/><use href="#pine3" transform="translate(276 336) scale(0.60)"/><use href="#pine0" transform="translate(314 341) scale(0.31)"/><use href="#pine3" transform="translate(367 348) scale(0.22)"/><use href="#pine0" transform="translate(58 306) scale(0.53)"/><use href="#pine0" transform="translate(65 307) scale(0.52)"/><use href="#pine2" transform="translate(293 338) scale(0.26)"/><use href="#pine1" transform="translate(153 319) scale(1.01)"/><use href="#pine2" transform="translate(150 319) scale(0.64)"/><use href="#pine0" transform="translate(328 343) scale(0.27)"/><use href="#pine2" transform="translate(8 299) scale(1.02)"/><use href="#pine0" transform="translate(80 309) scale(1.12)"/><use href="#pine1" transform="translate(66 307) scale(0.93)"/><use href="#pine3" transform="translate(7 299) scale(0.47)"/><use href="#pine3" transform="translate(9 300) scale(1.46)"/><use href="#pine3" transform="translate(244 331) scale(0.74)"/><use href="#pine3" transform="translate(-23 295) scale(1.22)"/><use href="#pine0" transform="translate(352 346) scale(0.30)"/><use href="#pine3" transform="translate(367 348) scale(0.21)"/><use href="#pine1" transform="translate(-13 297) scale(1.58)"/><use href="#pine3" transform="translate(325 342) scale(0.13)"/><use href="#pine1" transform="translate(275 336) scale(0.18)"/><use href="#pine0" transform="translate(340 344) scale(0.25)"/><use href="#pine0" transform="translate(153 319) scale(0.36)"/><use href="#pine1" transform="translate(45 305) scale(0.68)"/><use href="#pine1" transform="translate(358 347) scale(0.31)"/><use href="#pine3" transform="translate(174 322) scale(0.30)"/><use href="#pine1" transform="translate(188 324) scale(0.23)"/><use href="#pine0" transform="translate(37 303) scale(0.73)"/><use href="#pine3" transform="translate(145 318) scale(0.82)"/><use href="#pine2" transform="translate(125 315) scale(0.27)"/><use href="#pine0" transform="translate(167 321) scale(0.71)"/><use href="#pine2" transform="translate(311 340) scale(0.44)"/><use href="#pine0" transform="translate(64 307) scale(0.68)"/><use href="#pine2" transform="translate(80 309) scale(1.35)"/><use href="#pine1" transform="translate(54 306) scale(0.75)"/><use href="#pine0" transform="translate(163 320) scale(0.46)"/><use href="#pine0" transform="translate(169 321) scale(0.44)"/><use href="#pine2" transform="translate(96 311) scale(0.91)"/><use href="#pine2" transform="translate(306 340) scale(0.16)"/><use href="#pine3" transform="translate(228 329) scale(0.54)"/><use href="#pine3" transform="translate(169 321) scale(0.94)"/><use href="#pine0" transform="translate(176 322) scale(0.86)"/><use href="#pine2" transform="translate(282 337) scale(0.29)"/><use href="#pine1" transform="translate(365 348) scale(0.28)"/><use href="#pine1" transform="translate(345 345) scale(0.24)"/><use href="#pine0" transform="translate(107 313) scale(0.83)"/><use href="#pine1" transform="translate(83 310) scale(1.15)"/><use href="#pine3" transform="translate(125 315) scale(0.98)"/><use href="#pine1" transform="translate(366 348) scale(0.22)"/><use href="#pine1" transform="translate(158 320) scale(1.06)"/><use href="#pine3" transform="translate(301 339) scale(0.15)"/><use href="#pine2" transform="translate(344 345) scale(0.22)"/><use href="#pine1" transform="translate(118 314) scale(0.68)"/><use href="#pine1" transform="translate(118 314) scale(0.78)"/><use href="#pine0" transform="translate(38 304) scale(0.74)"/><use href="#pine2" transform="translate(70 308) scale(0.90)"/><use href="#pine3" transform="translate(344 345) scale(0.35)"/><use href="#pine1" transform="translate(82 310) scale(1.16)"/><use href="#pine1" transform="translate(152 319) scale(0.63)"/><use href="#pine2" transform="translate(292 338) scale(0.50)"/><use href="#pine0" transform="translate(113 314) scale(1.19)"/><use href="#pine2" transform="translate(58 334) scale(2.77)"/><use href="#pine2" transform="translate(127 334) scale(2.30)"/><use href="#pine2" transform="translate(194 334) scale(1.55)"/><use href="#pine2" transform="translate(245 334) scale(1.38)"/><use href="#pine2" transform="translate(278 334) scale(0.81)"/><use href="#pine2" transform="translate(325 334) scale(0.50)"/><use href="#pine2" transform="translate(365 334) scale(0.36)"/></g><g fill="url(#trees)" transform="translate(1040 0) scale(-1 1)"><path d="M0 207Q190 283 337 319L383 334 311 339 370 350 437 387 521 406V447H0Z"/><use href="#pine1" transform="translate(290 338) scale(0.38)"/><use href="#pine3" transform="translate(176 322) scale(0.86)"/><use href="#pine0" transform="translate(307 340) scale(0.48)"/><use href="#pine3" transform="translate(111 313) scale(0.46)"/><use href="#pine3" transform="translate(155 319) scale(0.72)"/><use href="#pine3" transform="translate(308 340) scale(0.15)"/><use href="#pine3" transform="translate(357 347) scale(0.13)"/><use href="#pine1" transform="translate(251 332) scale(0.27)"/><use href="#pine1" transform="translate(248 332) scale(0.43)"/><use href="#pine3" transform="translate(167 321) scale(0.49)"/><use href="#pine0" transform="translate(94 311) scale(0.35)"/><use href="#pine0" transform="translate(306 340) scale(0.35)"/><use href="#pine0" transform="translate(52 306) scale(1.28)"/><use href="#pine1" transform="translate(-2 298) scale(0.77)"/><use href="#pine2" transform="translate(333 343) scale(0.30)"/><use href="#pine2" transform="translate(173 322) scale(0.36)"/><use href="#pine3" transform="translate(178 322) scale(0.66)"/><use href="#pine3" transform="translate(-3 298) scale(0.60)"/><use href="#pine2" transform="translate(214 327) scale(0.53)"/><use href="#pine2" transform="translate(359 347) scale(0.24)"/><use href="#pine0" transform="translate(230 330) scale(0.42)"/><use href="#pine0" transform="translate(150 319) scale(0.47)"/><use href="#pine2" transform="translate(165 321) scale(0.92)"/><use href="#pine2" transform="translate(143 318) scale(0.74)"/><use href="#pine3" transform="translate(278 336) scale(0.18)"/><use href="#pine1" transform="translate(201 326) scale(0.86)"/><use href="#pine2" transform="translate(213 327) scale(0.66)"/><use href="#pine2" transform="translate(305 340) scale(0.39)"/><use href="#pine2" transform="translate(286 337) scale(0.16)"/><use href="#pine1" transform="translate(19 301) scale(1.22)"/><use href="#pine0" transform="translate(25 302) scale(1.47)"/><use href="#pine1" transform="translate(364 348) scale(0.31)"/><use href="#pine1" transform="translate(268 335) scale(0.53)"/><use href="#pine3" transform="translate(30 303) scale(0.41)"/><use href="#pine1" transform="translate(11 300) scale(0.59)"/><use href="#pine1" transform="translate(322 342) scale(0.43)"/><use href="#pine1" transform="translate(135 317) scale(0.51)"/><use href="#pine1" transform="translate(49 305) scale(1.20)"/><use href="#pine2" transform="translate(-4 298) scale(0.52)"/><use href="#pine3" transform="translate(198 325) scale(0.24)"/><use href="#pine1" transform="translate(110 313) scale(0.40)"/><use href="#pine0" transform="translate(55 306) scale(1.21)"/><use href="#pine0" transform="translate(285 337) scale(0.28)"/><use href="#pine2" transform="translate(23 302) scale(1.44)"/><use href="#pine3" transform="translate(26 302) scale(1.23)"/><use href="#pine2" transform="translate(357 347) scale(0.19)"/><use href="#pine1" transform="translate(-1 298) scale(1.32)"/><use href="#pine0" transform="translate(354 346) scale(0.32)"/><use href="#pine2" transform="translate(41 304) scale(0.34)"/><use href="#pine1" transform="translate(66 307) scale(0.76)"/><use href="#pine2" transform="translate(221 328) scale(0.60)"/><use href="#pine1" transform="translate(83 310) scale(1.15)"/><use href="#pine1" transform="translate(145 318) scale(0.99)"/><use href="#pine1" transform="translate(46 305) scale(1.07)"/><use href="#pine3" transform="translate(141 318) scale(0.70)"/><use href="#pine1" transform="translate(93 311) scale(0.52)"/><use href="#pine1" transform="translate(196 325) scale(0.60)"/><use href="#pine1" transform="translate(-20 296) scale(1.07)"/><use href="#pine1" transform="translate(109 313) scale(0.92)"/><use href="#pine2" transform="translate(52 306) scale(1.01)"/><use href="#pine0" transform="translate(144 318) scale(0.59)"/><use href="#pine1" transform="translate(23 302) scale(1.44)"/><use href="#pine2" transform="translate(294 338) scale(0.42)"/><use href="#pine3" transform="translate(56 306) scale(1.18)"/><use href="#pine2" transform="translate(240 331) scale(0.24)"/><use href="#pine2" transform="translate(126 315) scale(0.68)"/><use href="#pine0" transform="translate(-21 296) scale(0.93)"/><use href="#pine2" transform="translate(153 319) scale(0.58)"/><use href="#pine2" transform="translate(58 334) scale(2.94)"/><use href="#pine2" transform="translate(127 334) scale(2.22)"/><use href="#pine2" transform="translate(194 334) scale(1.75)"/><use href="#pine2" transform="translate(245 334) scale(1.42)"/><use href="#pine2" transform="translate(278 334) scale(0.95)"/><use href="#pine2" transform="translate(325 334) scale(0.52)"/><use href="#pine2" transform="translate(365 334) scale(0.34)"/></g><g stroke-linecap="round"><path d="M100 266H940" stroke="url(#wline)" stroke-width="1.3"/><path d="M168 266.0v0.0" stroke="#fff1bc" opacity="0.00" stroke-width="3.1"/><path d="M175 265.6v0.9" stroke="#fff1bc" opacity="0.25" stroke-width="3.1"/><path d="M182 264.7v2.7" stroke="#fff1bc" opacity="0.32" stroke-width="3.1"/><path d="M189 264.3v3.4" stroke="#fff1bc" opacity="0.37" stroke-width="3.1"/><path d="M196 264.2v3.7" stroke="#fff1bc" opacity="0.41" stroke-width="3.1"/><path d="M203 264.0v3.9" stroke="#fff1bc" opacity="0.45" stroke-width="3.1"/><path d="M210 263.8v4.4" stroke="#fff1bc" opacity="0.48" stroke-width="3.1"/><path d="M217 263.7v4.6" stroke="#fff1bc" opacity="0.50" stroke-width="3.1"/><path d="M224 264.5v2.9" stroke="#fff1bc" opacity="0.53" stroke-width="3.1"/><path d="M231 263.5v5.0" stroke="#fff1bc" opacity="0.55" stroke-width="3.1"/><path d="M238 265.1v1.9" stroke="#fff1bc" opacity="0.57" stroke-width="3.1"/><path d="M245 265.1v1.8" stroke="#fff1bc" opacity="0.59" stroke-width="3.1"/><path d="M252 263.4v5.1" stroke="#fff1bc" opacity="0.61" stroke-width="3.1"/><path d="M259 264.3v3.4" stroke="#fff1bc" opacity="0.62" stroke-width="3.1"/><path d="M266 263.1v5.7" stroke="#fff1bc" opacity="0.64" stroke-width="3.1"/><path d="M273 265.0v1.9" stroke="#fff1bc" opacity="0.65" stroke-width="3.1"/><path d="M280 263.0v6.0" stroke="#fff1bc" opacity="0.67" stroke-width="3.1"/><path d="M287 262.7v6.6" stroke="#fff1bc" opacity="0.68" stroke-width="3.1"/><path d="M294 261.3v9.4" stroke="#fff1bc" opacity="0.70" stroke-width="3.1"/><path d="M301 258.3v15.4" stroke="#fff1bc" opacity="0.71" stroke-width="3.1"/><path d="M308 257.4v17.2" stroke="#fff1bc" opacity="0.72" stroke-width="3.1"/><path d="M315 254.3v23.4" stroke="#fff1bc" opacity="0.74" stroke-width="3.1"/><path d="M322 250.0v32.0" stroke="#fff1bc" opacity="0.75" stroke-width="3.1"/><path d="M329 262.2v7.7" stroke="#fff1bc" opacity="0.76" stroke-width="3.1"/><path d="M336 261.0v10.0" stroke="#fff1bc" opacity="0.77" stroke-width="3.1"/><path d="M343 261.9v8.2" stroke="#fff1bc" opacity="0.78" stroke-width="3.1"/><path d="M350 261.8v8.3" stroke="#fff1bc" opacity="0.79" stroke-width="3.1"/><path d="M357 262.3v7.5" stroke="#fff1bc" opacity="0.80" stroke-width="3.1"/><path d="M364 262.4v7.3" stroke="#fff1bc" opacity="0.81" stroke-width="3.1"/><path d="M371 254.0v23.9" stroke="#fff1bc" opacity="0.82" stroke-width="3.1"/><path d="M378 257.3v17.3" stroke="#fff1bc" opacity="0.83" stroke-width="3.1"/><path d="M385 243.0v46.1" stroke="#fff1bc" opacity="0.84" stroke-width="3.1"/><path d="M392 253.0v26.0" stroke="#fff1bc" opacity="0.85" stroke-width="3.1"/><path d="M399 249.7v32.5" stroke="#fff1bc" opacity="0.86" stroke-width="3.1"/><path d="M406 240.4v51.3" stroke="#fff1bc" opacity="0.87" stroke-width="3.1"/><path d="M413 245.2v41.6" stroke="#fff1bc" opacity="0.88" stroke-width="3.1"/><path d="M420 260.1v11.7" stroke="#fff1bc" opacity="0.89" stroke-width="3.1"/><path d="M427 261.8v8.4" stroke="#fff1bc" opacity="0.90" stroke-width="3.1"/><path d="M434 258.6v14.9" stroke="#fff1bc" opacity="0.91" stroke-width="3.1"/><path d="M441 261.4v9.1" stroke="#fff1bc" opacity="0.91" stroke-width="3.1"/><path d="M448 262.0v8.1" stroke="#fff1bc" opacity="0.92" stroke-width="3.1"/><path d="M455 248.9v34.2" stroke="#fff1bc" opacity="0.93" stroke-width="3.1"/><path d="M462 244.1v43.8" stroke="#fff1bc" opacity="0.94" stroke-width="3.1"/><path d="M469 246.8v38.4" stroke="#fff1bc" opacity="0.95" stroke-width="3.1"/><path d="M476 249.4v33.2" stroke="#fff1bc" opacity="0.95" stroke-width="3.1"/><path d="M483 232.4v67.1" stroke="#fff1bc" opacity="0.96" stroke-width="3.1"/><path d="M490 225.1v81.8" stroke="#fff1bc" opacity="0.97" stroke-width="3.1"/><path d="M497 234.8v62.4" stroke="#fff1bc" opacity="0.98" stroke-width="3.1"/><path d="M504 245.7v40.5" stroke="#fff1bc" opacity="0.98" stroke-width="3.1"/><path d="M511 241.4v49.3" stroke="#fff1bc" opacity="0.99" stroke-width="3.1"/><path d="M518 227.5v77.0" stroke="#fff1bc" opacity="1.00" stroke-width="3.1"/><path d="M525 235.5v61.0" stroke="#fff1bc" opacity="1.00" stroke-width="3.1"/><path d="M532 248.5v35.0" stroke="#fff1bc" opacity="0.99" stroke-width="3.1"/><path d="M539 232.9v66.3" stroke="#fff1bc" opacity="0.98" stroke-width="3.1"/><path d="M546 250.2v31.5" stroke="#fff1bc" opacity="0.97" stroke-width="3.1"/><path d="M553 245.8v40.5" stroke="#fff1bc" opacity="0.97" stroke-width="3.1"/><path d="M560 240.1v51.8" stroke="#fff1bc" opacity="0.96" stroke-width="3.1"/><path d="M567 222.4v87.1" stroke="#fff1bc" opacity="0.95" stroke-width="3.1"/><path d="M574 221.0v90.0" stroke="#fff1bc" opacity="0.94" stroke-width="3.1"/><path d="M581 241.1v49.8" stroke="#fff1bc" opacity="0.94" stroke-width="3.1"/><path d="M588 235.3v61.4" stroke="#fff1bc" opacity="0.93" stroke-width="3.1"/><path d="M595 255.4v21.1" stroke="#fff1bc" opacity="0.92" stroke-width="3.1"/><path d="M602 247.0v38.0" stroke="#fff1bc" opacity="0.91" stroke-width="3.1"/><path d="M609 255.5v21.0" stroke="#fff1bc" opacity="0.90" stroke-width="3.1"/><path d="M616 255.5v20.9" stroke="#fff1bc" opacity="0.89" stroke-width="3.1"/><path d="M623 260.3v11.3" stroke="#fff1bc" opacity="0.89" stroke-width="3.1"/><path d="M630 261.6v8.8" stroke="#fff1bc" opacity="0.88" stroke-width="3.1"/><path d="M637 256.0v20.1" stroke="#fff1bc" opacity="0.87" stroke-width="3.1"/><path d="M644 260.2v11.6" stroke="#fff1bc" opacity="0.86" stroke-width="3.1"/><path d="M651 248.4v35.3" stroke="#fff1bc" opacity="0.85" stroke-width="3.1"/><path d="M658 256.8v18.4" stroke="#fff1bc" opacity="0.84" stroke-width="3.1"/><path d="M665 247.4v37.1" stroke="#fff1bc" opacity="0.83" stroke-width="3.1"/><path d="M672 252.0v28.1" stroke="#fff1bc" opacity="0.82" stroke-width="3.1"/><path d="M679 244.1v43.7" stroke="#fff1bc" opacity="0.81" stroke-width="3.1"/><path d="M686 249.1v33.7" stroke="#fff1bc" opacity="0.80" stroke-width="3.1"/><path d="M693 260.1v11.9" stroke="#fff1bc" opacity="0.79" stroke-width="3.1"/><path d="M700 258.2v15.5" stroke="#fff1bc" opacity="0.78" stroke-width="3.1"/><path d="M707 261.6v8.7" stroke="#fff1bc" opacity="0.77" stroke-width="3.1"/><path d="M714 254.9v22.2" stroke="#fff1bc" opacity="0.76" stroke-width="3.1"/><path d="M721 251.4v29.2" stroke="#fff1bc" opacity="0.74" stroke-width="3.1"/><path d="M728 257.9v16.2" stroke="#fff1bc" opacity="0.73" stroke-width="3.1"/><path d="M735 257.4v17.1" stroke="#fff1bc" opacity="0.72" stroke-width="3.1"/><path d="M742 263.2v5.5" stroke="#fff1bc" opacity="0.71" stroke-width="3.1"/><path d="M749 262.3v7.5" stroke="#fff1bc" opacity="0.69" stroke-width="3.1"/><path d="M756 264.7v2.7" stroke="#fff1bc" opacity="0.68" stroke-width="3.1"/><path d="M763 263.9v4.2" stroke="#fff1bc" opacity="0.66" stroke-width="3.1"/><path d="M770 264.2v3.5" stroke="#fff1bc" opacity="0.65" stroke-width="3.1"/><path d="M777 264.2v3.7" stroke="#fff1bc" opacity="0.63" stroke-width="3.1"/><path d="M784 264.5v3.1" stroke="#fff1bc" opacity="0.62" stroke-width="3.1"/><path d="M791 264.6v2.9" stroke="#fff1bc" opacity="0.60" stroke-width="3.1"/><path d="M798 263.3v5.4" stroke="#fff1bc" opacity="0.58" stroke-width="3.1"/><path d="M805 264.0v4.0" stroke="#fff1bc" opacity="0.56" stroke-width="3.1"/><path d="M812 263.5v5.0" stroke="#fff1bc" opacity="0.54" stroke-width="3.1"/><path d="M819 265.2v1.6" stroke="#fff1bc" opacity="0.52" stroke-width="3.1"/><path d="M826 264.0v4.0" stroke="#fff1bc" opacity="0.49" stroke-width="3.1"/><path d="M833 264.0v4.0" stroke="#fff1bc" opacity="0.46" stroke-width="3.1"/><path d="M840 264.4v3.3" stroke="#fff1bc" opacity="0.43" stroke-width="3.1"/><path d="M847 264.5v3.0" stroke="#fff1bc" opacity="0.40" stroke-width="3.1"/><path d="M854 264.4v3.1" stroke="#fff1bc" opacity="0.35" stroke-width="3.1"/><path d="M861 265.3v1.3" stroke="#fff1bc" opacity="0.30" stroke-width="3.1"/><path d="M868 265.3v1.4" stroke="#fff1bc" opacity="0.21" stroke-width="3.1"/></g></svg></div>
   <div class="welcome">
     <h2>Tu estudio de narración</h2>
-    <p>Abre tu grabación con <b>Voz luminosa</b>. Escucha tu voz con un toque de brillo, sin eco añadido.</p>
-    <button id="open" class="primary large"><svg class="ic" aria-hidden="true"><use href="#i-open"/></svg> Abrir grabación</button>
+    <p>Elige un capítulo para leer en voz alta o empieza una grabación libre.</p>
+    <button id="mainRec" class="primary large"><svg class="ic" aria-hidden="true"><use href="#i-wave"/></svg> Estudio de grabación</button><button id="open" class="light"><svg class="ic" aria-hidden="true"><use href="#i-open"/></svg> Abrir grabación</button>
     <button class="text" id="loadLuz"><svg class="ic" aria-hidden="true"><use href="#i-books"/></svg> Abrir capítulo .luz</button>
     <p class="meta"><svg class="ic" aria-hidden="true"><use href="#i-lock"/></svg> Solo se edita una copia</p>
   </div>
@@ -517,7 +572,7 @@ input[type=checkbox]{flex-shrink:0;width:1.4rem;height:1.4rem;margin:0}
     </div>
     <button id="save" class="primary large"><svg class="ic" aria-hidden="true"><use href="#i-save"/></svg> Guardar copia WAV</button>
     <div id="ready" hidden>
-      <p class="meta" id="savedName"></p>
+      <button id="sendMix" class="light wide">Guardar WAV editado en Drive</button><p class="meta" id="savedName"></p>
       <div class="inline"><a class="text" id="again"><svg class="ic" aria-hidden="true"><use href="#i-save"/></svg> Descargar otra vez</a><button class="text" id="share" hidden><svg class="ic" aria-hidden="true"><use href="#i-share"/></svg> Compartir</button></div>
     </div>
     <div class="inline footnote"><span class="meta"><svg class="ic" aria-hidden="true"><use href="#i-lock"/></svg> Original protegido</span><button class="text" id="archive"><svg class="ic" aria-hidden="true"><use href="#i-bookmark"/></svg> Guardar capítulo</button></div>
@@ -526,6 +581,10 @@ input[type=checkbox]{flex-shrink:0;width:1.4rem;height:1.4rem;margin:0}
 <details id="help">
   <summary><svg class="ic" aria-hidden="true"><use href="#i-help"/></svg> Cómo usar Voz de Luz <span class="push"><svg class="ic" aria-hidden="true"><use href="#i-down"/></svg></span></summary>
   <div>
+    <p><b>Escribir.</b> Abre un Word o TXT con «Importar Word / TXT», revisa los capítulos y guarda la obra. Se extrae el texto y se conserva el documento completo. Si escribes a mano, el borrador se guarda en este navegador. «Guardar versión» te permite volver a una revisión anterior.</p>
+    <p><b>Leer y grabar.</b> Abre el capítulo en la biblioteca y toca «Leer y grabar». Ajusta la letra con A− y A+. Para grabar sin guion, elige «Lectura libre» en los ajustes del estudio. Mantén la aplicación abierta y la pantalla encendida. Cada toma dura hasta 10 minutos.</p>
+    <p><b>Guardar en Drive.</b> En «Tomas guardadas» puedes poner nombre a un WAV y elegir la carpeta. Para guardar el audio editado, crea la copia WAV en el editor y toca «Guardar WAV editado en Drive».</p>
+    <p><b>Copias completas.</b> En «Mi biblioteca» entra en «Copias de seguridad». Pulsa «Guardar biblioteca en Drive» después de cada sesión. La copia incluye las tomas originales, los textos, los documentos importados y las versiones .luz guardadas. Se reutilizan los archivos que ya están en la copia. Conserva junta la carpeta «Voz de Luz · Copias». También puedes descargar un .luzbib y guardarlo en privado.</p>
     <p><b>Abre tu audio</b> desde la carpeta de la grabadora. Si no aparece, <button class="link" id="browse">búscalo en Archivos</button>. Los formatos disponibles dependen del navegador.</p>
     <p><b>Pulsa ▶ para escuchar.</b> Al abrir una grabación se aplican la limpieza y «Voz luminosa». Puedes desactivar el filtro en Ajustes para esa toma. Al guardar el capítulo se conserva tu elección. «Original» recupera el principio sin limpiar y «Mejorada» vuelve al montaje. Al cambiar, el contador puede variar para seguir en la misma frase. Mueve el dedo por la onda para ir a otra frase.</p>
     <p><b>Revisar repeticiones</b> busca palabras y frases cercanas que suenan parecidas. Escucha «Ambos intentos» y «Así quedaría». Solo «Quitar el primer intento» corta la copia. «Conservar ambos» y cerrar mantienen el audio. Puedes deshacer los cortes en Recortar.</p>
@@ -536,7 +595,7 @@ input[type=checkbox]{flex-shrink:0;width:1.4rem;height:1.4rem;margin:0}
     <p>El editor reduce ruidos constantes y suaviza las pausas. Los sonidos que coinciden con la voz pueden seguir oyéndose. Para quitar una frase, marca sus dos extremos en Recortar.</p>
   </div>
 </details>
-<footer><span><svg class="ic" aria-hidden="true"><use href="#i-shield"/></svg> Procesamiento en tu dispositivo</span><span>Versión 0.6.3 · prueba</span></footer>
+<footer><span><svg class="ic" aria-hidden="true"><use href="#i-shield"/></svg> Procesamiento en tu dispositivo</span><span>Versión 0.7</span></footer>
 </main>
 <dialog id="panel" aria-labelledby="heading">
   <div class="dhead"><h2 id="heading"></h2><button class="bare" id="close" aria-label="Cerrar"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg></button></div>
@@ -616,10 +675,33 @@ input[type=checkbox]{flex-shrink:0;width:1.4rem;height:1.4rem;margin:0}
       <button id="undo" class="text"><svg class="ic" aria-hidden="true"><use href="#i-reset"/></svg> Deshacer último corte</button>
       <p class="meta"><svg class="ic" aria-hidden="true"><use href="#i-lock"/></svg> Los cortes solo afectan a la copia.</p>
     </section>
-    <section id="library" hidden>
-      <div class="row"><button id="newStory" class="light"><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg> Nueva historia</button><button class="text" id="restore"><svg class="ic" aria-hidden="true"><use href="#i-open"/></svg> Abrir .luz</button></div>
+    <section id="writing" hidden>
+ <div class="row"><button id="wBack" class="text">‹ Biblioteca</button><button id="wImport" class="light">Importar Word / TXT</button></div>
+ <input id="wFile" type="file" accept=".docx,.txt" hidden>
+ <label for="wBook">Título de la obra</label><input id="wBook" type="text" list="wTitles" maxlength="140" placeholder="Nombre de tu historia"><datalist id="wTitles"></datalist>
+ <div id="wPlain">
+  <div class="wFields"><div><label for="wNum">N.º</label><input id="wNum" type="number" min="1" max="99999" inputmode="numeric"></div><div><label for="wTitle">Título del capítulo</label><input id="wTitle" type="text" maxlength="140" placeholder="Ej. El miedo"></div></div>
+  <div class="row"><label for="wText">Manuscrito</label><small id="wCount"></small></div>
+  <textarea id="wText" maxlength="2500000" rows="8" placeholder="Escribe aquí tu historia o importa un archivo…"></textarea>
+  <p id="wState" role="status" class="desc"></p>
+  <button id="wRead" class="primary wide">Leer y grabar</button>
+  <button id="wSave" class="light wide">Guardar versión</button>
+  <div class="row"><button id="wNew" class="text">+ Obra</button><button class="text" id="wNext">+ Capítulo</button><button class="text" id="wSend">Guardar texto en Drive</button></div>
+  <details id="wPast"><summary>Versiones del texto</summary><div id="wLog"></div></details>
+ </div>
+ <div id="wReview" hidden>
+  <label for="wPreview">Revisa la separación</label>
+  <p class="desc">Cada línea que empieza por ## abre un capítulo. Añade o quita esas marcas para dividir o unir. Puedes cambiar los títulos aquí.</p>
+  <textarea id="wPreview" rows="10" spellcheck="false"></textarea>
+  <p id="wDetected" class="desc" role="status"></p>
+  <button class="primary wide" id="wAccept">Guardar en mi biblioteca</button>
+  <button class="text wide" id="wQuit">Cancelar importación</button>
+ </div>
+</section>
+<section id="library" hidden>
+      <div class="row"><button id="newStory" class="light"><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg> Escribir</button><button class="text" id="restore"><svg class="ic" aria-hidden="true"><use href="#i-open"/></svg> Abrir .luz</button></div>
       <button id="vEnter" class="light wide"><svg class="ic" aria-hidden="true"><use href="#i-shield"/></svg>Copias de seguridad<svg class="ic" aria-hidden="true"><use href="#i-down"/></svg></button>
-      <div id="list"></div>
+      <div id="manuscripts"></div><button id="wStudio" class="light wide">Escuchar mis tomas</button><h3>Capítulos .luz</h3><button class="text" id="wOld">+ Crear capítulo .luz</button><div id="list"></div>
       <p id="dbNote" class="desc"></p>
     </section>
         <section id="vault" hidden>
@@ -633,8 +715,8 @@ input[type=checkbox]{flex-shrink:0;width:1.4rem;height:1.4rem;margin:0}
       <div id="vPreview" hidden>
         <h3 id="vOrigin">Revisar copia</h3>
         <div id="vSummary"></div>
-        <p class="desc">Se añaden solo las versiones que faltan. Se conservan las que ya tienes.</p>
-        <button id="vConfirm" class="primary wide">Restaurar versiones</button>
+        <p class="desc">Solo se añaden los elementos que faltan. Se conserva lo que ya tienes.</p>
+        <button id="vConfirm" class="primary wide">Restaurar lo que falta</button>
         <button id="vDismiss" class="text wide">Cancelar</button>
       </div>
       <div id="vOptions">
@@ -646,7 +728,7 @@ input[type=checkbox]{flex-shrink:0;width:1.4rem;height:1.4rem;margin:0}
         <div id="vReady" hidden><button class="light wide" id="vShare">Compartir copia…</button></div>
         <h3>Google Drive</h3>
         <p class="desc" id="vAccount">Sin conectar. La copia local funciona sin Internet.</p>
-        <div id="vSetup">
+        <label id="vRememberBox"><input id="vRemember" type="checkbox">Recordar mi correo en este dispositivo</label><button class="text" id="vForget" hidden></button><div id="vSetup">
           <details id="vConfig"><summary>Configurar Google Drive<svg class="ic push" aria-hidden="true"><use href="#i-down"/></svg></summary>
             <p class="desc">Usa el ID de cliente web de tu propio proyecto de Google. Solo se recuerda en este navegador. Nunca pegues contraseñas ni secretos.</p>
             <label for="vClient">ID de cliente de Google</label>
@@ -657,7 +739,21 @@ input[type=checkbox]{flex-shrink:0;width:1.4rem;height:1.4rem;margin:0}
           <button id="vConnect" class="light wide" hidden>Conectar con Google</button>
           <p class="desc">Al conectar, Google te pedirá acceso a los archivos que esta aplicación cree o que compartas con ella.</p>
         </div>
-        <div id="vCloud" hidden>
+        <details id="one">
+ <summary>Guardar un archivo en Drive</summary>
+ <p class="desc">Elige un archivo para guardarlo por separado. Tus copias de seguridad siguen en su propia carpeta.</p>
+ <label for="onePick">Archivo</label><select id="onePick"></select><p class="desc" id="oneFull"></p>
+ <button id="oneLocal" class="text wide">Elegir otro archivo del móvil</button><input id="oneFile" type="file" hidden>
+ <label for="oneBook">Obra</label><input type="text" id="oneBook" list="wTitles" maxlength="140">
+ <label for="oneChapter">Capítulo</label><input type="text" id="oneChapter" list="oneTitles" maxlength="160"><datalist id="oneTitles"></datalist>
+ <label for="oneFolder">Carpeta</label><select id="oneFolder"></select>
+ <input type="text" aria-label="Nombre de la nueva carpeta" id="oneCustom" placeholder="Nombre de la nueva carpeta" maxlength="90" hidden>
+ <label for="oneName">Nombre del archivo</label><div class="wName"><input type="text" id="oneName" maxlength="150"><b id="oneExt"></b></div>
+ <p class="desc" id="onePath"></p>
+ <button class="primary wide" id="oneUpload">Guardar archivo en Drive</button>
+ <p id="oneStatus" role="status" class="desc"></p>
+</details>
+<div id="vCloud" hidden>
           <p class="desc">En «Voz de Luz · Copias» se guardan las versiones nuevas y un índice por copia. Conserva juntos todos los archivos de la carpeta.</p>
           <button id="vUpload" class="primary wide">Guardar biblioteca en Drive</button>
           <button id="vBrowse" class="light wide">Restaurar desde Drive</button>
@@ -1416,6 +1512,7 @@ function error(msg=''){
   if(msg)$('error').scrollIntoView({block:'nearest'});
   return false
 }
+let taller,recorder,preferred=null;
 function mostrar(id,titulo){
   actual=id;error();
   for(const s of document.querySelectorAll('.dbody>section'))s.hidden=s.id!==id;
@@ -1429,7 +1526,7 @@ function mostrar(id,titulo){
 function cerrar(){if(ocupado)return; if(actual==='sounds'&&!ponerInicio())return;
   if(actual==='trim'){parar();limiteEscucha=null}
   if(actual==='takes')pararPrueba();
-  actual='';panel.close()
+if(actual==='writing')return taller.leave(()=>{actual='';panel.close()});actual='';panel.close()
 }
 $('close').onclick=$('done').onclick=cerrar;
 panel.oncancel=e=>{e.preventDefault();if(ocupado){if(!$('cancel').hidden)abortar=true}else cerrar()};
@@ -1908,7 +2005,7 @@ function texto(tag,str,clase=''){
   const el=document.createElement(tag);el.className=clase;el.textContent=str;return el
 }
 async function biblioteca(){
-  parar();mostrar('library','Mi biblioteca');$('list').textContent='Buscando capítulos…';
+  parar();mostrar('library','Mi biblioteca');taller.library();$('list').textContent='Buscando capítulos…';
   const regs=await inventario();
   if(actual!=='library')return;
   $('list').replaceChildren();$('titles').replaceChildren();
@@ -1944,7 +2041,7 @@ function editorTexto(reg,conVoz){
   mostrar('chapter',reg?'Texto y grabación':conVoz?'Guardar capítulo':'Nueva historia')
 }
 $('books').onclick=biblioteca;
-$('archive').onclick=()=>editorTexto(capitulo,true);
+$('archive').onclick=()=>editorTexto(capitulo||(toma?.f.vl?{historia:toma.f.vl.book,capitulo:toma.f.vl.chapter,texto:toma.f.vl.text}:null),true);
 $('newStory').onclick=()=>editorTexto(null,false);
 function entrada(){
   const historia=$('story').value.trim(),cap=$('chapterName').value.trim(),texto=$('words').value;
@@ -2299,7 +2396,7 @@ const msg=(s='',bad=false)=>{
 };
 class Notice extends Error{}
 const fail=s=>{throw new Notice(s)},guard=(test,s='La copia está incompleta o dañada. Elige otra copia.')=>{if(!test)fail(s)};
-const version=n=>n===1?'1 versión':n+' versiones';
+const version=n=>n===1?'1 elemento':n+' elementos';
 const bytes=n=>n<MB?Math.ceil(n/1024)+' KB':(n/MB).toLocaleString('es',{maximumFractionDigits:1})+' MB';
 let prepared=null,download=null,running=false,ctrl;
 function refresh(){
@@ -2309,11 +2406,11 @@ function refresh(){
 async function run(job){
   if(running)return;
   running=ocupado=true;ctrl=new AbortController();
-  $('close').hidden=true;$('vault').querySelectorAll('button,input').forEach(b=>b.disabled=true);
+  $('close').hidden=true;$('vault').querySelectorAll('button,input,select').forEach(b=>b.disabled=true);
   try{await job()}catch(e){
-    msg(e instanceof Notice?e.message:e?.name==='QuotaExceededError'?'No hay espacio suficiente. Se ha cancelado la restauración.':e?.name==='AbortError'?'Operación interrumpida. Vuelve a intentarlo.':'No se pudo completar la operación. Comprueba el espacio, el archivo y la conexión si usas Drive.',true)
+    msg(e instanceof Notice?e.message:e?.name==='QuotaExceededError'?'Falta espacio. Comprueba lo que se guardó antes de reintentar.':e?.name==='AbortError'?'Operación interrumpida. Vuelve a intentarlo.':'No se pudo completar la operación. Comprueba el espacio, el archivo y la conexión si usas Drive.',true)
   }finally{
-    running=ocupado=false;$('close').hidden=false;$('vault').querySelectorAll('button,input').forEach(b=>b.disabled=false);ctrl=null
+    running=ocupado=false;$('close').hidden=false;$('vault').querySelectorAll('button,input,select').forEach(b=>b.disabled=false);ctrl=null
   }
 }
 function action(id,job){$(id).onclick=()=>run(job)}
@@ -2323,18 +2420,18 @@ async function records(){
   return list.concat(memoria)
 }
 async function stats(){
-  const rows=await records(),n=rows.reduce((s,r)=>s+capBlob(r).size,0);
-  $('vCount').textContent=version(rows.length);
-  $('vSize').textContent=rows.filter(r=>r.audio).length+' con audio · '+bytes(n);
-  $('vInfo').textContent=rows.length?'Incluye todas las versiones guardadas. Guarda antes los cambios del editor.':'Guarda un capítulo o recupera una copia anterior.';
+  const rows=await records(),more=await extras(),n=rows.reduce((s,r)=>s+capBlob(r).size,0)+more.reduce((s,r)=>s+pack(r).size,0);
+  $('vCount').textContent=(rows.length+more.length)+' elementos';
+  $('vSize').textContent=more.filter(d=>d.kind==='take').length+(more.filter(d=>d.kind==='take').length===1?' toma WAV · ':' tomas WAV · ')+bytes(n);
+  $('vInfo').textContent=rows.length+' versiones .luz · '+more.filter(d=>d.kind==='chapter').length+' textos y borradores · '+more.filter(d=>d.kind==='source').length+' documentos originales. Guarda antes los cambios del editor.';
 }
 const hex=b=>Array.from(new Uint8Array(b),n=>n.toString(16).padStart(2,'0')).join('');
 async function hash(blob){return hex(await crypto.subtle.digest('SHA-256',await blob.arrayBuffer()))}
 const nowName=()=>new Date().toISOString().replaceAll(':','-').split('.')[0]+'Z';
 async function scan(){
-  const rows=await records(),items=[];
-  guard(rows.length,'Aún no hay versiones guardadas.');
-  guard(rows.length<=10000,'Esta biblioteca supera las 10 000 versiones por copia.');
+  const rows=await records(),more=await extras(),items=[];
+  guard(rows.length+more.length,'Aún no hay versiones guardadas.');
+  guard(rows.length+more.length<=10000,'Esta biblioteca supera las 10 000 versiones por copia.');
   for(let i=0;i<rows.length;i++){
     msg('Preparando versión '+(i+1)+' de '+rows.length+'…');
     const blob=capBlob(rows[i]);
@@ -2342,6 +2439,11 @@ async function scan(){
     const sha=await hash(blob);
     guard(await hash(capBlob(roundtrip))===sha,'Una versión no se pudo comprobar. Descarga su .luz por separado.');
     items.push({blob,size:blob.size,sha})
+  }
+  for(const d of more){
+    msg('Comprobando archivo '+(items.length+1)+' de '+(rows.length+more.length)+'…');
+    const blob=pack(d);await unpack(blob);
+    items.push({blob,size:blob.size,sha:await hash(blob),extra:true})
   }
   return items
 }
@@ -2373,10 +2475,10 @@ async function parseChapter(blob){
 }
 const signature='VozDeLuz/1';
 function indexData(items){
-  return {format:signature,date:Date.now(),items:items.map(({size,sha,id})=>({size,sha,id}))}
+  return {format:items.some(t=>t.extra)?'VozDeLuz/2':signature,date:Date.now(),items:items.map(({size,sha,id})=>({size,sha,id}))}
 }
 function checkIndex(index,remote=false){
-  guard(index?.format===signature&&Array.isArray(index.items)&&index.items.length>0&&index.items.length<=10000);
+  guard([signature,'VozDeLuz/2'].includes(index?.format)&&Array.isArray(index.items)&&index.items.length>0&&index.items.length<=10000);
   guard(Number.isSafeInteger(index.date)&&index.date>0&&index.date<8640000000000000);
   for(const item of index.items){
     guard(item&&Number.isSafeInteger(item.size)&&item.size>8&&item.size<=MAX&&typeof item.sha==='string'&&/^[0-9a-f]{64}$/.test(item.sha));
@@ -2416,6 +2518,11 @@ async function preview(index,getBlob,from){
   for(const item of index.items){
     msg('Comprobando versión '+(entries.length+1)+' de '+index.items.length+'…');
     const blob=await getBlob(item);guard(blob.size===item.size&&await hash(blob)===item.sha);
+    const extra=await unpack(blob,true);
+    if(extra){
+      const name=extra.kind==='take'?'Tomas originales WAV':extra.kind==='source'?'Documentos originales':'Manuscritos y versiones';
+      entries.push({extra,sha:item.sha});stories.set(name,(stories.get(name)||0)+1);continue
+    }
     const reg=await parseChapter(blob);
     // Compare canonical .luz bytes, including the original save date.
     guard(await hash(capBlob(reg))===item.sha);
@@ -2428,7 +2535,7 @@ async function preview(index,getBlob,from){
   $('vOrigin').textContent=from;
   $('vSummary').replaceChildren(...Array.from(stories,([s,n])=>texto('p',s+' · '+version(n))));
   $('vOptions').hidden=true;$('vPreview').hidden=false;
-  msg('Copia comprobada · '+new Date(index.date).toLocaleString('es-ES')+'\n'+version(entries.length)+' · '+entries.filter(x=>x.reg.audio).length+' con audio.')
+  msg('Copia comprobada · '+new Date(index.date).toLocaleString('es-ES')+'\n'+version(entries.length)+' · '+entries.filter(x=>x.reg?.audio||x.extra?.kind==="take").length+' con audio.')
 }
 $('vDismiss').onclick=refresh;
 async function merge(items){
@@ -2455,8 +2562,8 @@ async function merge(items){
 action('vConfirm',async()=>{
   if(!prepared)return;
   msg('Comparando con tu biblioteca…');
-  const total=prepared.length,n=await merge(prepared);refresh();
-  await stats();msg(n?'Restauración completa. Nuevas: '+n+'. Ya guardadas: '+(total-n)+'.':'Todas las versiones ya estaban guardadas. No se han duplicado.')
+  const total=prepared.length,n=await mergeAll(prepared);refresh();
+  await stats();msg(n?'Restauración completa. '+(n===1?'Se añadió 1 elemento':'Se añadieron '+n)+'. Ya tenías '+(total-n)+'.':'Todos los elementos ya estaban guardados. No se han duplicado.')
 });
 $('vBack').onclick=()=>{refresh();biblioteca()};
 panel.addEventListener('close',()=>{if(!running)refresh()});
@@ -2464,7 +2571,8 @@ action('vEnter',async()=>{
   refresh();mostrar('vault','Copias de seguridad');$('close').hidden=true;
   $('vHost').textContent=location.origin;$('vClient').value=clientID;$('vConfig').open=false;
   if(token&&Date.now()>=expires)endSession();
-  renderAccount();await stats()
+  renderAccount();const k=preferred;await stats();await fillSingle(k);
+  if(k!==null){$('heading').textContent='Google Drive';$('vAccount').previousElementSibling.scrollIntoView({block:'start'})}
 });
 // Google Identity Services is loaded only after an explicit request.
 const KEY='voz-de-luz.oauth.web',SCOPE='https://www.googleapis.com/auth/drive.file';
@@ -2501,13 +2609,13 @@ function authorize(){
     const reject=()=>{clearTimeout(wait);err(new Notice('Sin autorización. Comprueba tu ID, el origen web y las ventanas emergentes. Puedes seguir usando la copia local.'))};
     try{
       const oauth=google.accounts.oauth2;
-      const client=oauth.initTokenClient({client_id:clientID,scope:SCOPE,include_granted_scopes:false,error_callback:reject,
+      const client=oauth.initTokenClient({client_id:clientID,scope:SCOPE,...(hint()?{login_hint:hint()}:{}),include_granted_scopes:false,error_callback:reject,
         callback:r=>{
           clearTimeout(wait);
           if(!r||r.error||!r.access_token||!oauth.hasGrantedAllScopes(r,SCOPE)||!(Number(r.expires_in)>60))return reject();
           ok(r)
         }});
-      client.requestAccessToken({prompt:'select_account'})
+      client.requestAccessToken({prompt:hint()?'':'select_account'})
     }catch{reject()}
   })
 }
@@ -2523,8 +2631,8 @@ action('vConnect',async()=>{
   timer=setTimeout(()=>{endSession();if(actual==='vault')msg('Sesión caducada. Conecta de nuevo para usar Drive.')},expires-Date.now());
   try{
     const about=await json('about?fields=user(emailAddress)');
-    guard(about.user?.emailAddress,'No se pudo identificar la cuenta.');account=about.user.emailAddress;
-    renderAccount();msg('Comprueba tu cuenta. Solo se subirá la biblioteca cuando pulses Guardar biblioteca en Drive.')
+    guard(about.user?.emailAddress,'No se pudo identificar la cuenta.');account=about.user.emailAddress;if(remember.checked)taller.write(rememberKey,account);accountUI();
+    renderAccount();msg('Cuenta conectada. Baja hasta Google Drive para guardar un archivo o toda la biblioteca.')
   }catch(e){endSession();throw e}
 });
 const API='https://www.googleapis.com/drive/v3/',UP='https://www.googleapis.com/upload/drive/v3/files';
@@ -2578,8 +2686,8 @@ async function getFolder(){
   const f=all[0]||await json('files?fields='+cols,post({name:'Voz de Luz · Copias',mimeType:folderMime,appProperties:{vozLuz:'folder1'}}));
   privateFile(f);return f.id
 }
-async function upload(parent,name,blob,sha,kind){
-  const meta={name,parents:[parent],mimeType:'application/octet-stream',appProperties:{vozLuz:kind,sha}};
+async function upload(parent,name,blob,sha,kind,mimeType='application/octet-stream'){
+  const meta={name,parents:[parent],mimeType,appProperties:{vozLuz:kind,sha}};
   const init=post(meta);init.headers['X-Upload-Content-Type']=meta.mimeType;init.headers['X-Upload-Content-Length']=String(blob.size);
   const started=await request(UP+'?uploadType=resumable&fields='+cols,init);
   const locationHeader=started.headers.get('Location');
@@ -2619,7 +2727,7 @@ action('vUpload',async()=>{
     const t=items[i],seen=files.get(t.sha);
     if(seen&&Number(seen.size)===t.size){t.id=seen.id;continue}
     msg('Guardando versión '+(i+1)+' de '+items.length+' en Drive…');
-    t.id=await upload(folder,'Version_'+t.sha.slice(0,16)+'.luz',t.blob,t.sha,'item1');added++;
+    t.id=await upload(folder,(t.extra?'Archivo_':'Version_')+t.sha.slice(0,16)+(t.extra?'.vlx':'.luz'),t.blob,t.sha,'item1');added++;
     files.set(t.sha,{id:t.id,size:t.size})
   }
   const last=prev.find(f=>f.appProperties.vozLuz==='index1'&&f.appProperties.sha===f.sha256Checksum);
@@ -2631,7 +2739,7 @@ action('vUpload',async()=>{
   const blob=new Blob([JSON.stringify(index)],{type:'application/octet-stream'});
   const meta=await json('files/'+folder+'?fields='+cols);privateFile(meta);
   await upload(folder,'Biblioteca_'+nowName()+'.json',blob,await hash(blob),'index1');
-  msg('Copia guardada en Drive · '+version(items.length)+'. Archivos de capítulo nuevos: '+added+'. Conserva la carpeta completa.')
+  msg('Copia guardada en Drive · '+version(items.length)+'. Archivos nuevos: '+added+'. Conserva la carpeta completa.')
 });
 action('vBrowse',async()=>{
   refresh();msg('Buscando copias en Drive…');
@@ -2658,6 +2766,384 @@ action('vBrowse',async()=>{
   }
   msg('Elige la fecha de la copia que quieres comprobar.');box.scrollIntoView({block:'nearest'})
 });
+taller=(()=>{
+ const uid=()=>crypto.randomUUID(), docDB=new Promise((yes,no)=>{
+  const req=indexedDB.open('voz-luz-escritura-07',1);
+  req.onupgradeneeded=()=>req.result.createObjectStore('docs',{keyPath:'key'});
+  req.onsuccess=()=>yes(req.result);req.onerror=()=>no(req.error)
+ });docDB.catch(()=>{});
+ async function docs(add=null,replace=false){
+  const db=await docDB;
+  return new Promise((ok,no)=>{
+   const tx=db.transaction('docs',add?'readwrite':'readonly'),store=tx.objectStore('docs');
+   let query;tx.oncomplete=()=>ok(query?.result);tx.onabort=()=>no(tx.error);
+   try{if(add)for(const d of add)replace?store.put(d):store.add(d);else query=store.getAll()}
+   catch(e){tx.abort();no(e)}
+  })
+ }
+ function read(k){try{return localStorage.getItem('vl7.'+k)||''}catch{return ''}}
+ function write(k,v){try{if(v)localStorage.setItem('vl7.'+k,v);else localStorage.removeItem('vl7.'+k)}catch{}}
+ const label=d=>String(d.num).padStart(2,'0')+' · '+(d.title||'Sin título'),book=d=>d.book||'Sin título';
+ const newest=(a,b)=>b.updated-a.updated||Number(b.draft)-Number(a.draft);
+ function current(rows){
+  const ids=new Map();
+  for(const d of rows.filter(r=>r.kind==='chapter').sort(newest))if(!ids.has(d.cid)||d.key==='d-'+d.cid)ids.set(d.cid,d);
+  return [...ids.values()].sort(newest)
+ }
+ const titles=rows=>$('wTitles').replaceChildren(...Array.from(new Set(rows.map(r=>r.book).filter(Boolean)),s=>new Option(s,s)));
+ const next=(rows,b)=>Math.min(99999,1+rows.reduce((n,r)=>r.book===b&&r.kind==='chapter'?Math.max(n,r.num):n,0));
+ const when=n=>new Date(n).toLocaleString('es-ES',{dateStyle:'short',timeStyle:'short'});
+ async function library(){
+  const root=$('manuscripts');root.replaceChildren();
+  try{
+   const rows=await docs(),all=current(rows),takes=await recorder.list();titles(rows);
+   if(actual!=='library')return;
+   root.replaceChildren();for(const name of new Set(all.map(book).concat(rows.filter(r=>r.kind==='source').map(book)))){
+    const parts=all.filter(d=>book(d)===name).sort((a,b)=>a.num-b.num);
+    const wrap=texto('details',''),title=texto('summary',name);
+    title.append(texto('small',parts.length+(parts.length===1?' capítulo':' capítulos')));
+    wrap.append(title);wrap.open=!root.children.length;
+    for(const d of parts){
+     const row=texto('div','','entry'),btn=texto('button',label(d)),sound=texto('button','','bare');
+     const n=takes.filter(t=>t.link?.cid===d.cid).length;
+     btn.append(texto('small',(d.draft?'Borrador':'Versión')+' · '+when(d.updated)+(n?' · '+n+(n===1?' toma':' tomas'):'')));
+     btn.onclick=()=>load(d,rows);sound.innerHTML=icono('play');sound.setAttribute('aria-label','Leer y grabar '+label(d));sound.onclick=()=>studio(d);
+     row.append(btn,sound);wrap.append(row)
+    }
+    const add=texto('button','+ Nuevo capítulo','text wide');add.onclick=()=>load(null,rows,parts[0]?.book||name);wrap.append(add);
+    for(const r of rows.filter(d=>d.kind==='source'&&book(d)===name)){
+     const b=texto('button','Descargar original · '+r.name,'light wide');b.onclick=()=>{const u=URL.createObjectURL(r.blob);descargar(u,r.name);setTimeout(()=>URL.revokeObjectURL(u),60000)};wrap.append(b)
+    }
+    root.append(wrap)
+   }
+  }catch{root.textContent='No se pudieron leer los manuscritos o las tomas de este navegador.'}
+ }
+ let cid='',dirty=false,tick,rowsNow=[],queued=Promise.resolve(true),pendingFile=null,change=0,autoNum=false;
+ const state=(s,bad=false)=>{$('wState').textContent=s;$('wState').classList.toggle('bad',bad)};
+ function values(){return {kind:'chapter',cid,book:$('wBook').value.trim().slice(0,140),num:Math.min(99999,Math.max(1,Math.trunc(+$('wNum').value||1))),title:$('wTitle').value.trim(),text:$('wText').value,updated:Date.now()}}
+ function count(){const n=$('wText').value.match(/\S+/gu)?.length||0;$('wCount').textContent=n+(n===1?' palabra':' palabras')}
+ function history(){
+  const log=$('wLog');log.replaceChildren();
+  for(const d of rowsNow.filter(d=>d.cid===cid&&d.key!=='d-'+cid).sort(newest)){
+   const btn=texto('button',label(d)+' · '+when(d.updated)+' · '+d.text.trim().slice(0,42)+(d.text.length>42?'…':''),'light wide');
+   btn.onclick=async()=>{if(!confirm('¿Abrir esta versión como borrador? Se conservará también el texto actual.'))return;
+    if(!await save(true))return;
+    load(d,rowsNow);changed();await save(false)
+   };log.append(btn)
+  }
+  if(!log.children.length)log.textContent='Pulsa Guardar versión para conservar una revisión de este texto.'
+ }
+ function load(d,rows,b=''){
+  rowsNow=rows;titles(rows);cid=d?.cid||uid();autoNum=!d;dirty=false;change++;clearTimeout(tick);
+  $('wBook').value=d?.book||b;$('wNum').value=d?.num||next(rows,b);$('wTitle').value=d?.title||'';$('wText').value=d?.text||'';
+  pendingFile=null;$('wReview').hidden=true;$('wPlain').hidden=$('wImport').hidden=false;$('wPast').open=false;
+  count();history();state(d?'Guardado en este dispositivo · '+when(d.updated):'El borrador se guarda mientras escribes.');
+  mostrar('writing',d?'Tu capítulo':'Escribir');$('wText').scrollTop=0
+ }
+ function changed(){
+  dirty=true;change++;state('Guardando borrador…');count();clearTimeout(tick);tick=setTimeout(()=>save(false),530)
+ }
+ function save(explicit=false){
+  clearTimeout(tick);
+  if(!dirty&&!explicit)return queued;
+  const d=values(),ver=change;
+  if(explicit&&(!d.book||!d.text.trim())){state('Escribe el título de la obra y el texto del capítulo.',true);return Promise.resolve(false)}
+  const draft={...d,key:'d-'+cid,draft:true};
+  const items=explicit?[draft,{...d,key:uid(),draft:false}]:[draft];
+  queued=queued.then(async()=>{
+   try{
+    await docs(items,true);
+    if(cid===d.cid){
+     rowsNow=rowsNow.filter(r=>r.key!==draft.key).concat(items);
+     if(ver===change){dirty=false;write('recent',d.cid);state(explicit?'Versión guardada. Puedes volver a ella más abajo.':'Borrador guardado en este dispositivo.')}
+     if(explicit)history()
+    }
+    return true
+   }catch{dirty=true;state('No se pudo guardar. Conserva el texto y comprueba el espacio disponible.',true);return false}
+  });return queued
+ }
+ function leave(callback){
+  if(actual==='writing'&&pendingFile&&!confirm('¿Salir de la revisión sin importar el archivo?'))return;
+  if(actual==='writing'&&dirty){save().then(ok=>{if(ok&&!dirty)callback()});return}
+  callback()
+ }
+ async function start(resume){
+  parar();
+  try{const rows=await docs();load(resume?current(rows).find(d=>d.cid===read('recent')):null,rows)}
+  catch{aviso('No se pudo abrir la biblioteca de manuscritos. Comprueba el espacio del navegador.')}
+ }
+ for(const id of ['wBook','wNum','wTitle','wText'])$(id).oninput=()=>{
+  if(pendingFile)return;
+  if(id==='wNum')autoNum=false;
+  if(id==='wBook'&&autoNum)$('wNum').value=next(rowsNow,$('wBook').value.trim());
+  changed()
+ };
+ document.addEventListener('visibilitychange',()=>{if(document.hidden&&dirty)save()});
+ window.addEventListener('beforeunload',e=>{if(dirty){save();e.preventDefault();e.returnValue=''}});
+ $('wBack').onclick=()=>leave(biblioteca);
+ $('wNew').onclick=async()=>{if(await save()&&!dirty)load(null,rowsNow)};
+ $('wNext').onclick=async()=>{if(await save()&&!dirty)load(null,rowsNow,values().book)};
+ $('wSave').onclick=()=>save(true);
+ $('wRead').onclick=async()=>{if(!values().text.trim())return state('Escribe o importa un texto para leer.',true);if(await save()&&!dirty)studio(values())};
+ $('wSend').onclick=async()=>{if(!values().text.trim())return state('Añade primero el texto.',true);if(await save()&&!dirty)drive('chapter:'+cid)};
+ $('goLib').onclick=biblioteca;$('goWrite').onclick=()=>start(true);$('newStory').onclick=()=>start(false);
+ $('wOld').onclick=()=>editorTexto(null,false);
+ $('goStudio').onclick=$('mainRec').onclick=()=>studio();$('wStudio').onclick=async()=>{await studio();$('vlsaved').open=true;$('vlsettings').open=false};
+ $('goDrive').onclick=()=>drive('');$('sendMix').onclick=()=>drive('mix');
+ async function studio(d){
+  parar();
+  if(d&&!d.text.trim()){load(d,await docs());state('Escribe el texto para leerlo.',true);return}
+  if(panel.open)cerrar();
+  if(!d&&read('reading'))try{d=current(await docs()).find(r=>r.cid===read('reading'))}catch{}
+  recorder.open(d)
+ }
+ function drive(key){parar();preferred=key;$('vEnter').click()}
+ // Extract only word/document.xml. Limit both the archive and the inflated XML.
+ async function word(file){
+  const dat=new Uint8Array(await file.arrayBuffer()),view=new DataView(dat.buffer),u=i=>view.getUint16(i,true),v=i=>view.getUint32(i,true);
+  let p=dat.length-22;
+  while(p>=0&&p>=dat.length-65557&&v(p)!==0x06054b50)p--;
+  guard(p>=0&&v(p)===0x06054b50&&u(p+10)<5000,'No se reconoce el Word. Usa un .docx sin contraseña.');
+  let at=v(p+16);
+  for(let i=0;i<u(p+10);i++){
+   guard(v(at)===0x02014b50);
+   const name=utf.decode(dat.subarray(at+46,at+46+u(at+28)));
+   if(name==='word/document.xml'){
+    const loc=v(at+42),method=u(at+10),len=v(at+20),size=v(at+24),start=loc+30+u(loc+26)+u(loc+28);
+    guard(!(u(at+8)&1)&&v(loc)===0x04034b50&&start+len<=dat.length&&size<=18*MB&&[0,8].includes(method),'El documento es muy grande o está protegido. Prueba con un TXT.');
+    let stream=file.slice(start,start+len).stream();
+    if(method)stream=stream.pipeThrough(new DecompressionStream('deflate-raw'));
+    const reader=stream.getReader(),out=new Uint8Array(size);let offset=0;
+    for(;;){const {value,done}=await reader.read();if(done)break;if(offset+value.length>size){reader.cancel();fail('Word dañado.')}out.set(value,offset);offset+=value.length}
+    guard(offset===size);
+    const xml=new DOMParser().parseFromString(utf.decode(out),'application/xml');
+    guard(!xml.doctype&&!xml.querySelector('parsererror'),'No se pudo leer el texto del documento.');
+    const lines=[];
+    for(const par of xml.getElementsByTagNameNS('*','p')){
+     let s='';
+     for(const el of par.getElementsByTagNameNS('*','*')){
+      if(el.localName==='t')s+=el.textContent;
+      if(el.localName==='tab')s+='\t';
+      if(el.localName==='br'||el.localName==='cr')s+='\n'
+     }
+     if(par.getElementsByTagNameNS('*','hyperlink').length&&/^(índice|\d{1,4}|epílogo|prólogo)$/iu.test(s.trim()))continue;
+     lines.push(s)
+    }
+    return lines.join('\n')
+   }
+   at+=46+u(at+28)+u(at+30)+u(at+32)
+  }
+  fail('No se encontró el texto del documento Word.')
+ }
+ function mark(raw){
+  const lines=raw.replace(/\r\n?/g,'\n').split('\n'),out=[];let n=0;
+  for(let i=0;i<lines.length;i++){
+   const s=lines[i].trim(),m=s.match(/^c\s*a\s*p\s*[íi]\s*t\s*u\s*l\s*o\s+(\d{1,5}|[ivxlcdm]+|uno|dos|tres|cuatro|cinco|seis|siete|ocho|nueve|diez)\b\s*[.:·–—-]?\s*(.{0,140})$/iu);
+   if(m||/^(ep[ií]logo|pr[oó]logo)$/iu.test(s)){
+    if(!n&&out.some(x=>/^\s*Í\s*N\s*D\s*I\s*C\s*E\s*$/iu.test(x))&&out.some(x=>/^\d{1,3}\s{2,}/.test(x))){out.length=0}
+    let t=m?m[2]:s;
+    if(m&&!t&&lines[i+1]?.trim()&&lines[i+1].trim().length<95&&!/[.!?…]$/u.test(lines[i+1].trim())&&!/^cap[ií]tulo/i.test(lines[i+1].trim()))t=lines[++i].trim();
+    n++;out.push('## '+(Number(m?.[1])||n)+' · '+(t||'Capítulo '+(m?.[1]||n)))
+   }else out.push(lines[i])
+  }
+  return (n?'':'## 1 · Capítulo 1\n')+out.join('\n').trim()
+ }
+ function parts(){
+  const result=[];let d=null;
+  for(const s of $('wPreview').value.split('\n')){
+   const m=s.match(/^##\s*(?:(\d{1,5})\s*[.:·–—-]\s*)?(.*)$/);
+   if(m){d={num:+m[1]||result.length+1,title:m[2].trim(),text:''};result.push(d)}
+   else{if(!d&&!s.trim())continue;if(!d){d={num:1,title:'Inicio',text:''};result.push(d)}d.text+=s+'\n'}
+  }
+  for(const r of result)r.text=r.text.trim();
+  return result
+ }
+ let prior='';
+ $('wImport').onclick=async()=>{if(await save()&&!dirty){$('wFile').value='';$('wFile').click()}};
+ $('wFile').onchange=async()=>{
+  const f=$('wFile').files[0];if(!f)return;
+  try{
+   guard(/\.(txt|docx)$/i.test(f.name)&&f.size<=25*MB,'Elige un Word .docx o TXT de hasta 25 MB.');
+   state('Leyendo en tu dispositivo…');$('wImport').disabled=true;
+   const raw=/\.docx$/i.test(f.name)?await word(f):utf.decode(await f.arrayBuffer());
+   guard(raw.trim()&&raw.length<=2500000,'Usa un documento con texto de hasta 2,5 millones de caracteres.');
+   const blob=new Blob([await f.arrayBuffer()],{type:f.type});
+   if(actual!=='writing'||dirty)return;
+   pendingFile={blob,name:f.name};prior=$('wBook').value;
+   $('wBook').value=((!$('wText').value.trim()?prior:'')||nombre(f).replace(/_lectura(?:\(\d+\))?$/i,'').replaceAll('_',' ')).slice(0,140);
+   $('wPreview').value=mark(raw);$('wPreview').oninput();$('wPlain').hidden=$('wImport').hidden=true;$('wReview').hidden=false
+  }catch(e){state(e instanceof Notice?e.message:'No pude leer el archivo. Prueba a guardarlo como TXT en UTF-8.',true)}
+  finally{$('wImport').disabled=false}
+ };
+ $('wPreview').oninput=()=>{const a=parts();$('wDetected').textContent=a.length+(a.length===1?' capítulo':' capítulos')+' · El original se conservará completo. Revisa los títulos y el inicio de cada capítulo.'};
+ $('wQuit').onclick=()=>{pendingFile=null;$('wBook').value=prior;$('wReview').hidden=true;$('wPlain').hidden=$('wImport').hidden=false;state('Importación cancelada.')};
+ $('wAccept').onclick=async()=>{
+  if(!pendingFile)return;
+  const a=parts(),book=$('wBook').value.trim().slice(0,140),updated=Date.now();
+  if(!book||!a.length||a.length>1000||a.some(d=>!d.text||d.title.length>140)){$('wDetected').textContent='Comprueba la obra y los capítulos. Cada uno necesita texto y un título de hasta 140 caracteres. Máximo 1.000 capítulos.';return}
+  if(rowsNow.some(d=>d.book===book)&&!confirm('Esta obra ya existe. ¿Añadir los capítulos como entradas nuevas?'))return;
+  const source={...pendingFile,book,key:uid(),kind:'source',updated};
+  const items=a.map(d=>({...d,book,key:uid(),cid:uid(),kind:'chapter',draft:false,updated}));
+  $('wAccept').disabled=true;ocupado=true;
+  try{await docs([source,...items]);write('recent',items[0].cid);pendingFile=null;await biblioteca()}
+  catch{$('wDetected').textContent='No se pudo guardar la importación. Comprueba el espacio disponible.'}
+  finally{ocupado=false;$('wAccept').disabled=false}
+ };
+ return {docs,library,read,write,current,book,label,titles,leave,drive,when,studio}
+})();
+
+async function extras(){
+ const docs=await taller.docs(),takes=await recorder.list();
+ docs.sort((a,b)=>Number(!!a.originalKey)-Number(!!b.originalKey));takes.sort((a,b)=>Number(!!a.originalId)-Number(!!b.originalId));
+ return [...docs,...takes.map(t=>({kind:'take',updated:t.originalId||t.id,rate:t.rate,seconds:t.seconds,link:t.link||null,blob:t.blob}))]
+}
+function pack(x){
+ const {blob,key,originalKey,mime,...data}=x;
+ if(key)data.key=originalKey||key;
+ const meta=codec.encode(JSON.stringify({...data,mime:blob?.type||''})),h=new Uint8Array(8);
+ h.set(codec.encode('VLX7'));new DataView(h.buffer).setUint32(4,meta.length,true);
+ return new Blob(blob?[h,meta,blob]:[h,meta])
+}
+async function unpack(b,copy=false){
+ guard(b.size>8&&b.size<=MAX);
+ const header=await b.slice(0,8).arrayBuffer();
+ if(utf.decode(header.slice(0,4))!=='VLX7')return null;
+ const n=new DataView(header).getUint32(4,true);guard(n>0&&n<=16*MB&&8+n<=b.size);
+ const data=parseJson(await b.slice(8,8+n).arrayBuffer());
+ guard(!Object.hasOwn(data,'blob')&&!Object.hasOwn(data,'originalKey'));const {kind,key,updated,book,cid,num,title,text,draft,name,rate,seconds,link,mime}=data;
+ const str=(s,max)=>typeof s==='string'&&s.length<=max,validID=s=>str(s,125)&&/^[a-zA-Z0-9-]+$/.test(s);
+ guard(Number.isSafeInteger(updated)&&updated>0&&updated<8640000000000000&&str(mime,255));
+ if(kind==='chapter'){
+  guard(validID(cid)&&validID(key)&&(draft?key==='d-'+cid:!key.startsWith('d-'))&&str(book,140)&&str(title,140)&&str(text,4000000)&&Number.isInteger(num)&&num>0&&num<=99999&&typeof draft==='boolean'&&8+n===b.size);
+  return {...data}
+ }
+ guard(8+n<b.size);
+ let blob=b.slice(8+n,b.size,mime);
+ if(kind==='take'){
+  guard(Number.isInteger(rate)&&rate>=8000&&rate<=192000&&Number.isFinite(seconds)&&seconds>=0&&Math.round(seconds*rate)*2+44===blob.size);
+  guard(!link||validID(link.cid)&&str(link.book,140)&&str(link.chapter,165));
+  const wav=await blob.slice(0,44).arrayBuffer(),dv=new DataView(wav);
+  guard(utf.decode(wav.slice(0,4))==='RIFF'&&utf.decode(wav.slice(8,12))==='WAVE'&&dv.getUint32(24,true)===rate&&dv.getUint32(40,true)+44===blob.size&&mime==='audio/wav')
+ }else guard(kind==='source'&&validID(key)&&!key.startsWith('d-')&&str(book,140)&&str(name,1024)&&/\.(docx|txt)$/i.test(name));
+ if(copy)blob=new Blob([await blob.arrayBuffer()],{type:mime});
+ return {...data,blob}
+}
+async function mergeAll(items){
+ const other=items.filter(i=>i.extra),legacy=items.filter(i=>!i.extra);
+ const docs=await taller.docs(),takes=await recorder.list();
+ const keys=new Set(docs.map(x=>x.key)),ids=new Set(takes.map(x=>x.id)),known=new Set();
+ if(other.length)for(const d of await extras())known.add(await hash(pack(d)));
+ const toAdd=[],recs=[];
+ for(const {extra:d,sha} of other){
+  if(known.has(sha))continue;
+  known.add(sha);
+  if(d.kind==='take'){
+   let id=d.updated;while(ids.has(id))id++;
+   ids.add(id);recs.push({id,originalId:d.updated,blob:d.blob,rate:d.rate,seconds:d.seconds,link:d.link})
+  }else{
+   const row={...d};delete row.mime;delete row.originalKey;
+   if(keys.has(d.key)){row.originalKey=d.key;row.key=crypto.randomUUID()}
+   keys.add(row.key);toAdd.push(row)
+  }
+ }
+ let count=legacy.length?await merge(legacy):0;
+ if(toAdd.length)await taller.docs(toAdd);
+ for(const t of recs)await recorder.store(t);
+ return count+toAdd.length+recs.length
+}
+const remember=$('vRemember'),rememberKey='account',hint=()=>remember.checked?taller.read(rememberKey):'';
+remember.checked=!!taller.read(rememberKey);
+function accountUI(){
+ $('vConnect').textContent=hint()?'Reconectar con Google':'Conectar con Google';
+ $('vForget').hidden=!hint();$('vForget').textContent='Olvidar '+hint();
+}
+remember.onchange=()=>{taller.write(rememberKey,remember.checked?account:'');accountUI()};
+$('vForget').onclick=()=>{remember.checked=false;remember.onchange();endSession();msg('Puedes elegir otra cuenta al conectar.')};
+accountUI();
+const defaults=['Manuscritos','Grabaciones originales','Audios editados','Audiolibros','Vídeos','Portadas','Notas'];
+const tidy=s=>s.trim().replace(/[/\\\u0000-\u001f]/g,'-');
+let choices=[],chapters=[];
+function options(){
+ const selected=choices[$('onePick').selectedIndex];
+ const b=tidy($('oneBook').value),c=tidy($('oneChapter').value),folder=tidy($('oneFolder').value||$('oneCustom').value),name=tidy($('oneName').value);
+ const path=['Mi unidad','Voz de Luz',b,c,folder,name+(selected?.ext||'')].filter(Boolean).join(' › ');
+ $('onePath').textContent=path;$('oneCustom').hidden=!!$('oneFolder').value;
+ $('oneTitles').replaceChildren(...chapters.filter(x=>x.book===b).map(x=>new Option(taller.label(x),taller.label(x))));
+ return {selected,b,c,folder,name,path}
+}
+function selectFile(){
+ const s=choices[$('onePick').selectedIndex];$('oneStatus').textContent='';$('oneFull').textContent=s?.caption||'Elige un archivo del móvil.';
+ $('oneName').value=(s?.name||'').slice(0,150);$('oneExt').textContent=s?.ext||'';
+ $('oneBook').value=s?.book||'';$('oneChapter').value=s?.chapter||'';
+ const last=taller.read('folder.'+s?.category);
+ let custom=[];try{custom=JSON.parse(taller.read('custom')||'[]').filter(s=>typeof s==='string')}catch{}
+ const names=[...new Set([...defaults,...custom,last].filter(Boolean))];
+ $('oneFolder').replaceChildren(...names.map(n=>new Option(n,n)),new Option('＋ Crear carpeta…',''));
+ $('oneFolder').value=last||s?.category||defaults[0];$('oneCustom').value='';options()
+}
+function drawChoices(key){
+ $('onePick').replaceChildren(...choices.map(x=>new Option(x.caption,x.key)));
+ if(choices.some(x=>x.key===key))$('onePick').value=key;
+ selectFile()
+}
+function external(f,key,category,b='',c=''){
+ const match=f.name.match(/\.[a-z0-9]{1,14}$/i),ext=match?.[0]||'';
+ return {key,category,book:b,chapter:c,ext,blob:f,name:f.name.slice(0,f.name.length-ext.length),caption:(key==='mix'?'Audio editado · ':'')+f.name}
+}
+async function fillSingle(key){
+ const docs=await taller.docs(),takes=await recorder.list();
+ chapters=taller.current(docs);taller.titles(docs);choices=[];
+ if(salida)choices.push(external(salida,'mix',defaults[2],capitulo?.historia||toma?.f?.vl?.book,capitulo?.capitulo||toma?.f?.vl?.chapter));
+ for(const t of takes.reverse()){
+  const dt=new Date(t.id).toISOString().slice(0,19).replaceAll(':','-');
+  choices.push({key:'take:'+t.id,category:defaults[1],book:t.link?.book,chapter:t.link?.chapter,caption:'Toma · '+(t.link?.chapter||'Libre')+' · '+taller.when(t.id),blob:t.blob,ext:'.wav',name:(t.link?.chapter||'Toma')+' '+dt})
+ }
+ for(const d of chapters)choices.push({key:'chapter:'+d.cid,category:defaults[0],book:d.book,chapter:taller.label(d),name:taller.label(d),ext:'.txt',caption:'Texto · '+taller.book(d)+' · '+taller.label(d),text:d.text});
+ for(const d of docs.filter(d=>d.kind==='source'))choices.push(external(new File([d.blob],d.name,{type:d.blob.type}),d.key,defaults[0],d.book));
+ for(const d of await records()){
+  choices.push({key:'luz:'+choices.length,category:d.audio?defaults[2]:defaults[0],book:d.historia,chapter:d.capitulo,name:d.capitulo,ext:'.luz',caption:'Capítulo .luz · '+d.historia+' · '+d.capitulo+' · '+taller.when(d.fecha),blob:capBlob(d)})
+ }
+ drawChoices(key);$('one').open=!!key;preferred=null
+}
+$('onePick').onchange=selectFile;
+for(const k of ['Book','Chapter','Folder','Custom','Name'])$('one'+k).oninput=()=>{options();$('oneStatus').textContent=''};
+$('oneLocal').onclick=()=>{$('oneFile').value='';$('oneFile').click()};
+$('oneFile').onchange=()=>{
+ const f=$('oneFile').files[0];if(!f)return;
+ const category=f.type.startsWith('image/')?defaults[5]:f.type.startsWith('video/')?defaults[4]:f.type.startsWith('audio/')?defaults[2]:defaults[0];
+ choices.unshift(external(f,'local',category,$('oneBook').value,$('oneChapter').value));drawChoices('local')
+};
+async function subdir(parent,name){
+ const q=parent?inFolder(parent):inFolder('root');
+ const existing=(await list(q+" and mimeType = '"+folderMime+"'")).filter(f=>f.name===name);
+ guard(existing.length<=1,'Hay varias carpetas con el mismo nombre. Revisa Drive.');
+ const f=existing[0]||await json('files?fields='+cols,post({name,mimeType:folderMime,parents:[parent||'root'],appProperties:{vozLuz:'shelf7'}}));
+ privateFile(f,parent);guard(f.appProperties?.vozLuz==='shelf7','Esa carpeta ya existe fuera del archivo de Voz de Luz. Revisa el nombre.');
+ return f.id
+}
+action('oneUpload',async()=>{
+ const status=$('oneStatus');status.classList.remove('bad');
+ try{
+  const {selected:s,b,c,folder,name,path}=options();
+  guard(s,'Elige un archivo del móvil o guarda primero una toma o un capítulo.');
+  const blob=s.blob||new Blob([s.text],{type:'text/plain'});
+  guard(blob.size&&blob.size<=MAX,'Elige un archivo con contenido de hasta 305 MB.');
+  guard(folder&&name,'Escribe el nombre del archivo y el de la carpeta.');
+  if(!token){status.textContent=clientID?'Conecta con Google y vuelve a pulsar Guardar archivo.':'Configura Google Drive para guardar el archivo.';$('vSetup').scrollIntoView({block:'center'});return}
+  checkAuth();status.textContent='Preparando las carpetas…';
+  let parent='';
+  for(const part of ['Voz de Luz',b,c,folder].filter(Boolean))parent=await subdir(parent,part);
+  const full=name+s.ext,files=await list(inFolder(parent));
+  guard(!files.some(f=>f.name.normalize().toLowerCase()===full.normalize().toLowerCase()),'Ya existe ese nombre. Elige otro para conservar ambos archivos.');
+  status.textContent='Guardando y comprobando…';
+  await upload(parent,full,blob,await hash(blob),'export7',blob.type||'application/octet-stream');
+  if(!defaults.includes(folder)){
+   const custom=Array.from($('oneFolder').options,x=>x.value).filter(x=>x&&!defaults.includes(x)&&x!==folder);
+   taller.write('custom',JSON.stringify([folder,...custom].slice(0,30)))
+  }
+  taller.write('folder.'+s.category,folder);status.textContent='Guardado en '+path;msg('Archivo guardado en Drive.\n'+path)
+ }catch(e){status.classList.add('bad');status.textContent=e instanceof Notice?e.message:'No se pudo completar la subida.';throw e}
+});
 })();
 
 </script>
@@ -2665,18 +3151,35 @@ action('vBrowse',async()=>{
 <style>
 #vlrec{margin:16px auto;padding:16px;max-width:720px;border:1px solid #80633f;border-radius:18px;background:#191222;color:#f4e8d2}#vlrec button{margin:4px;padding:10px;border:1px solid #96764a;border-radius:10px;background:#30243e;color:#ffe1a0}#vlrec button:disabled{opacity:.4}#vlrec textarea,#vlrec select{width:100%;background:#100c18;color:#f4e8d2;border:1px solid #80633f;border-radius:8px;padding:10px}#vlread{height:240px;overflow:auto;white-space:pre-wrap;line-height:1.6;background:#100c18;padding:16px;border-radius:10px}#vlrec meter{width:100%;height:24px}#vlrec audio{width:100%}#vlrec label{display:block;margin:8px 0}#vlrec input[type=range]{width:100%}
 </style>
-<style>#vlrec:not([hidden]){position:fixed;inset:0;z-index:9999;margin:0;max-width:none;border-radius:0;display:flex;flex-direction:column;gap:8px;padding:12px;box-sizing:border-box;overflow:auto;height:100dvh}#vlhead{display:flex;align-items:center;justify-content:space-between;gap:8px}#vlhead h2{font-size:clamp(18px,5vw,26px);margin:0}#vlrec details{flex:none}#vlsettings[open],#vlsaved[open]{max-height:30dvh;overflow:auto}#vlread{flex:1 1 0;min-height:70px;height:auto;overflow:auto}#vltransport{flex:none;background:#191222;font-size:14px}#vlbuttons,#vlscrollbar{display:flex;gap:5px}#vlbuttons button,#vlscrollbar button{flex:1;min-width:0;margin:2px;padding:8px 4px;font-size:14px}#vlstart{color:#ffaaa9!important}#vlrec meter{height:12px}#vlstatus{max-height:6em;overflow:auto;overflow-wrap:anywhere}#vlfontrow{display:flex;align-items:center;gap:8px;flex-wrap:wrap}#vlfontrow button{padding:8px 14px}#vlsize{min-width:2ch;text-align:center}#vltimer{font-variant-numeric:tabular-nums;text-align:center;color:#ffe1a0;font-size:20px}#vlnoise{font-size:13px;padding:5px!important}#vlrec summary{cursor:pointer;color:#ffe1a0;font-size:14px}</style><section id="vlrec" hidden><div id="vlhead"><h2>Estudio de grabación</h2><button id="vlclose">Cerrar</button></div><details id="vlsettings"><summary>Manuscrito y ajustes de lectura</summary><textarea id="vltext" rows="4" placeholder="Pega aquí el texto de tu capítulo"></textarea><div id="vlfontrow"><span>Tamaño de letra</span><button id="vlminus" type="button" aria-label="Reducir letra">A−</button><output id="vlsize">24</output><button id="vlplus" type="button" aria-label="Aumentar letra">A+</button></div><label>Velocidad <input id="vlspeed" type="range" min="5" max="90" value="25"></label><p>WAV mono sin filtros añadidos. Mantén la aplicación abierta durante la toma.</p></details><div id="vlread" tabindex="0"></div><div id="vltransport"><div id="vlscrollbar"><button id="vlscroll">▶ / II Texto</button><button id="vlreset">Inicio del texto</button></div><div id="vlstatus" role="status">Micrófono apagado</div><meter id="vlmeter" min="0" max="1" value="0"></meter><div id="vllevel">Nivel: —</div><div id="vltimer">00:00</div><div id="vlbuttons"><button id="vlstart">● Grabar</button><button id="vlpause" disabled>Pausar</button><button id="vlstop" disabled>Detener</button></div><button id="vlnoise">Medir ruido (3 s)</button></div><details id="vlsaved"><summary>Tomas guardadas en este dispositivo</summary><p>Descarga tus originales. Estas tomas todavía no forman parte de la copia de Drive.</p><div id="vltakes"></div></details></section>
+<style>#vlrec:not([hidden]){position:fixed;inset:0;z-index:9999;margin:0;max-width:none;border-radius:0;display:flex;flex-direction:column;gap:8px;padding:12px;box-sizing:border-box;overflow:auto;height:100dvh}#vlhead{display:flex;align-items:center;justify-content:space-between;gap:8px}#vlhead h2{font-size:clamp(18px,5vw,26px);margin:0}#vlrec details{flex:none}#vlsettings[open],#vlsaved[open]{max-height:36dvh;overflow:auto}#vlread{flex:1 1 0;min-height:70px;height:auto;overflow:auto}#vltransport{flex:none;background:#191222;font-size:14px}#vlbuttons,#vlscrollbar{display:flex;gap:5px}#vlbuttons button,#vlscrollbar button{flex:1;min-width:0;margin:2px;padding:8px 4px;font-size:14px}#vlstart{color:#ffaaa9!important}#vlrec meter{height:12px}#vlstatus{max-height:6em;overflow:auto;overflow-wrap:anywhere}#vlfontrow{display:flex;align-items:center;gap:8px;flex-wrap:wrap}#vlfontrow button{padding:8px 14px}#vlsize{min-width:2ch;text-align:center}#vltimer{font-variant-numeric:tabular-nums;text-align:center;color:#ffe1a0;font-size:20px}#vlnoise{font-size:13px;padding:5px!important}#vlrec summary{cursor:pointer;color:#ffe1a0;font-size:14px}</style><section id="vlrec" hidden><div id="vlhead"><h2>Estudio de grabación</h2><button id="vlclose">Cerrar</button></div><div id="vlLink"></div><details id="vlsettings"><summary>Manuscrito y ajustes de lectura</summary><button id="vlpick">Elegir capítulo</button><button id="vlfree">Lectura libre</button><textarea id="vltext" rows="4" placeholder="Pega aquí el texto de tu capítulo"></textarea><div id="vlfontrow"><span>Tamaño de letra</span><button id="vlminus" type="button" aria-label="Reducir letra">A−</button><output id="vlsize">24</output><button id="vlplus" type="button" aria-label="Aumentar letra">A+</button></div><label>Velocidad <input id="vlspeed" type="range" min="5" max="90" value="25"></label><p>WAV mono sin filtros añadidos. Mantén la aplicación abierta durante la toma.</p></details><div id="vlread" tabindex="0"></div><div id="vltransport"><div id="vlscrollbar"><button id="vlscroll">Mover / pausar texto</button><button id="vlreset">Inicio del texto</button></div><div id="vlstatus" role="status">Micrófono apagado</div><meter id="vlmeter" min="0" max="1" value="0"></meter><div id="vllevel">Nivel: —</div><div id="vltimer">00:00</div><div id="vlbuttons"><button id="vlstart">● Grabar</button><button id="vlpause" disabled>Pausar</button><button id="vlstop" disabled>Detener</button></div><button id="vlnoise">Medir ruido (3 s)</button></div><details id="vlsaved"><summary>Tomas guardadas en este dispositivo</summary><p>Las tomas guardadas se incluyen en la próxima copia de seguridad. También puedes guardar un WAV por separado.</p><div id="vltakes"></div></details></section>
 <script>
 (()=>{'use strict';const q=id=>document.getElementById('vl'+id);let ctx,stream,node,source,mute,mode='idle',chunks=[],count=0,rate=48000,noise=[],scroll=false,last=0,offset=0,db;const status=t=>q('status').textContent=t;const dbp=new Promise((resolve,reject)=>{const r=indexedDB.open('voz-luz-recorder-01',1);r.onupgradeneeded=()=>r.result.createObjectStore('takes',{keyPath:'id'});r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error)});dbp.catch(()=>{});
-function store(t){return dbp.then(d=>new Promise((res,rej)=>{const tx=d.transaction('takes','readwrite');tx.objectStore('takes').put(t);tx.oncomplete=res;tx.onerror=()=>rej(tx.error);tx.onabort=()=>rej(tx.error)}))}async function list(){const d=await dbp;return new Promise((res,rej)=>{const r=d.transaction('takes').objectStore('takes').getAll();r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)})}
+function store(t){return dbp.then(d=>new Promise((res,rej)=>{const tx=d.transaction('takes','readwrite');tx.objectStore('takes').add(t);tx.oncomplete=res;tx.onerror=()=>rej(tx.error);tx.onabort=()=>rej(tx.error)}))}async function list(){const d=await dbp;return new Promise((res,rej)=>{const r=d.transaction('takes').objectStore('takes').getAll();r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)})}
 function wav(parts,n,sr){const b=new ArrayBuffer(44+n*2),v=new DataView(b);const s=(o,t)=>{for(let i=0;i<t.length;i++)v.setUint8(o+i,t.charCodeAt(i))};s(0,'RIFF');v.setUint32(4,b.byteLength-8,true);s(8,'WAVE');s(12,'fmt ');v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);v.setUint32(24,sr,true);v.setUint32(28,sr*2,true);v.setUint16(32,2,true);v.setUint16(34,16,true);s(36,'data');v.setUint32(40,n*2,true);let o=44;for(const p of parts)for(const x of p){v.setInt16(o,Math.round(Math.max(-1,Math.min(1,x))*(x<0?32768:32767)),true);o+=2}return new Blob([b],{type:'audio/wav'})}
-let urls=[];async function render(extra){let rows=[];try{rows=await list()}catch(e){status('No se pudo leer el almacenamiento local.')}if(extra)rows.push(extra);for(const u of urls)URL.revokeObjectURL(u);urls=[];q('takes').replaceChildren();for(const t of rows.sort((a,b)=>b.id-a.id)){const div=document.createElement('div'),p=document.createElement('p'),a=document.createElement('audio'),download=document.createElement('a'),edit=document.createElement('button');p.textContent=new Date(t.id).toLocaleString()+' · '+Math.round(t.seconds)+' s · '+t.rate+' Hz';const u=URL.createObjectURL(t.blob);urls.push(u);a.controls=true;a.preload='none';a.src=u;download.href=u;download.download='Voz_de_Luz_'+t.id+'.wav';download.textContent='Descargar original WAV';edit.textContent='Abrir copia en editor';edit.onclick=()=>{if(mode!=='idle')return;const input=document.getElementById('file'),dt=new DataTransfer();dt.items.add(new File([t.blob],download.download,{type:'audio/wav'}));input.files=dt.files;input.dispatchEvent(new Event('change',{bubbles:true}));q('rec').hidden=true;scroll=false};div.append(p,a,download,edit);q('takes').append(div)}}
+let urls=[];async function render(extra){let rows=[];try{rows=await list()}catch(e){status('No se pudo leer el almacenamiento local.')}if(extra)rows.push(extra);for(const u of urls)URL.revokeObjectURL(u);urls=[];q('takes').replaceChildren();for(const t of rows.sort((a,b)=>b.id-a.id)){const div=document.createElement('div'),p=document.createElement('p'),a=document.createElement('audio'),download=document.createElement('a'),edit=document.createElement('button');p.textContent=(t.link?[t.link.book,t.link.chapter].filter(Boolean).join(' · ')+' · ':'')+new Date(t.originalId||t.id).toLocaleString()+' · '+Math.round(t.seconds)+' s · '+t.rate+' Hz';const u=URL.createObjectURL(t.blob);urls.push(u);a.controls=true;a.preload='none';a.src=u;download.href=u;download.download='Voz_de_Luz_'+t.id+'.wav';download.textContent='Descargar original WAV';edit.textContent='Abrir copia en editor';edit.onclick=async()=>{if(mode!=='idle')return;const f=new File([t.blob],download.download,{type:'audio/wav'});if(t.link){let text=link?.cid===t.link.cid?q('text').value:'';if(!text)try{text=taller.current(await taller.docs()).find(r=>r.cid===t.link.cid)?.text||''}catch{}f.vl={...t.link,text}}if(mode!=='idle')return;q('close').click();abrir(f)};const drive=texto('button','Guardar WAV en Drive');drive.onclick=()=>{if(mode!=='idle')return;q('close').click();taller.drive('take:'+t.id)};drive.hidden=t===extra;div.append(p,a,download,edit,drive);q('takes').append(div)}}
 function buttons(){const idle=mode==='idle';if(!idle){q('settings').open=false;q('saved').open=false;}q('settings').querySelector('summary').style.pointerEvents=idle?'':'none';q('saved').querySelector('summary').style.pointerEvents=idle?'':'none';q('start').disabled=!idle;q('noise').disabled=!idle;q('close').disabled=!idle;q('pause').disabled=!['record','paused'].includes(mode);q('stop').disabled=!['record','paused'].includes(mode);q('pause').textContent=mode==='paused'?'Continuar':'Pausar'}
 async function mic(){if(!navigator.mediaDevices?.getUserMedia||!window.AudioContext)throw Error('Abre la aplicación por HTTPS en Chrome.');stream=await navigator.mediaDevices.getUserMedia({audio:{channelCount:1,sampleRate:48000,echoCancellation:false,noiseSuppression:false,autoGainControl:false}});ctx=new AudioContext({sampleRate:48000});await ctx.resume();rate=ctx.sampleRate;await ctx.audioWorklet.addModule(new URL('./capture-worklet.js',location.href).href);source=ctx.createMediaStreamSource(stream);node=new AudioWorkletNode(ctx,'vl-capture');mute=ctx.createGain();mute.gain.value=0;source.connect(node).connect(mute).connect(ctx.destination);node.port.onmessage=e=>{const x=e.data;let sum=0,peak=0;for(const v of x){sum+=v*v;peak=Math.max(peak,Math.abs(v))}const rms=Math.sqrt(sum/x.length);if(mode==='record'){chunks.push(x);count+=x.length;if(count/rate>=600)finish()}if(mode==='noise')noise.push(rms*rms);if(performance.now()-last>100){last=performance.now();q('meter').value=peak;const sec=Math.floor(count/rate);q('timer').textContent=String(Math.floor(sec/60)).padStart(2,'0')+':'+String(sec%60).padStart(2,'0');q('level').textContent=peak>=.98?'Saturación: aléjate del micrófono':`${Math.round(20*Math.log10(Math.max(rms,1e-8)))} dBFS · ${mode==='record'?Math.floor(count/rate)+' s':''}`}}}
 async function release(){if(node){node.port.onmessage=null;node.disconnect();node=null}if(stream){stream.getTracks().forEach(t=>t.stop());stream=null}if(ctx){await ctx.close().catch(()=>{});ctx=null}q('meter').value=0}
 async function begin(test){if(mode!=='idle')return;mode='starting';buttons();try{await mic();if(test){noise=[];mode='noise';status('Guarda silencio durante 3 segundos…');setTimeout(async()=>{const v=10*Math.log10(Math.max(1e-12,noise.reduce((a,b)=>a+b,0)/Math.max(1,noise.length)));await release();mode='idle';buttons();status('Ruido digital aproximado: '+v.toFixed(1)+' dBFS (no es una medición acústica calibrada).')},3000)}else{chunks=[];count=0;q('timer').textContent='00:00';mode='record';status('Grabando · '+rate+' Hz · máximo 10 min por toma');buttons()}}catch(e){await release();mode='idle';buttons();status(e.name==='NotAllowedError'?'Permiso de micrófono denegado. Revisa los permisos de la aplicación.': 'No se pudo iniciar la captura: '+e.message)}}
-async function finish(){if(!['record','paused'].includes(mode))return;mode='saving';buttons();scroll=false;await release();const t={id:Date.now(),blob:wav(chunks,count,rate),seconds:count/rate,rate};chunks=[];try{await store(t);status('Original guardado localmente.');await render()}catch(e){await render(t);status('No se pudo guardar automáticamente. Descarga el WAV antes de cerrar.')}mode='idle';buttons()}
-q('start').onclick=()=>begin(false);q('noise').onclick=()=>begin(true);q('stop').onclick=finish;q('pause').onclick=()=>{mode=mode==='record'?'paused':'record';if(mode==='paused')scroll=false;status(mode==='paused'?'En pausa':'Grabando');buttons()};q('close').onclick=()=>{q('rec').hidden=true;scroll=false};q('text').oninput=()=>{q('read').textContent=q('text').value;try{localStorage.setItem('vl-rec-text',q('text').value)}catch{}};try{q('text').value=localStorage.getItem('vl-rec-text')||''}catch{}q('read').textContent=q('text').value;let font=24;try{font=Math.max(14,Math.min(48,Number(localStorage.getItem('vl-rec-font')||24)||24))}catch{}function setFont(n){font=Math.max(14,Math.min(48,n));q('size').textContent=font;q('read').style.fontSize=font+'px';q('minus').disabled=font<=14;q('plus').disabled=font>=48;try{localStorage.setItem('vl-rec-font',String(font))}catch{}}q('minus').onclick=()=>setFont(font-2);q('plus').onclick=()=>setFont(font+2);setFont(font);q('scroll').onclick=()=>{scroll=!scroll;offset=q('read').scrollTop};q('reset').onclick=()=>{offset=0;q('read').scrollTop=0};let prev=0;function frame(t){if(scroll&&!q('rec').hidden){offset+=Math.min(100,t-prev)*Number(q('speed').value)/1000;q('read').scrollTop=offset;if(offset>=q('read').scrollHeight-q('read').clientHeight)scroll=false}prev=t;requestAnimationFrame(frame)}requestAnimationFrame(frame);const open=document.createElement('button');open.className='primary large';open.textContent='🎙 Estudio de grabación';document.getElementById('open').after(open);open.onclick=()=>{q('rec').hidden=false;q('settings').open=!q('text').value;q('saved').open=false;render()};window.addEventListener('beforeunload',e=>{if(mode!=='idle'){e.preventDefault();e.returnValue=''}});buttons();})();
+async function finish(){if(!['record','paused'].includes(mode))return;mode='saving';buttons();scroll=false;await release();const t={id:Date.now(),link,blob:wav(chunks,count,rate),seconds:count/rate,rate};chunks=[];try{await store(t);status('Original guardado localmente.');await render()}catch(e){await render(t);status('No se pudo guardar automáticamente. Descarga el WAV antes de cerrar.')}mode='idle';buttons()}
+q('start').onclick=()=>begin(false);q('noise').onclick=()=>begin(true);q('stop').onclick=finish;q('pause').onclick=()=>{mode=mode==='record'?'paused':'record';if(mode==='paused')scroll=false;status(mode==='paused'?'En pausa':'Grabando');buttons()};q('close').onclick=()=>{bookmark();q('takes').querySelectorAll('audio').forEach(a=>a.pause());q('rec').hidden=true;scroll=false};q('text').oninput=()=>{q('read').textContent=q('text').value;try{localStorage.setItem('vl-rec-text',q('text').value)}catch{}};try{q('text').value=localStorage.getItem('vl-rec-text')||''}catch{}q('read').textContent=q('text').value;let font=24;try{font=Math.max(14,Math.min(48,Number(localStorage.getItem('vl-rec-font')||24)||24))}catch{}function setFont(n){font=Math.max(14,Math.min(48,n));q('size').textContent=font;q('read').style.fontSize=font+'px';q('minus').disabled=font<=14;q('plus').disabled=font>=48;try{localStorage.setItem('vl-rec-font',String(font))}catch{}}q('minus').onclick=()=>setFont(font-2);q('plus').onclick=()=>setFont(font+2);setFont(font);q('scroll').onclick=()=>{scroll=!scroll;offset=q('read').scrollTop};q('reset').onclick=()=>{offset=0;q('read').scrollTop=0};let prev=0;function frame(t){if(scroll&&!q('rec').hidden){offset+=Math.min(100,t-prev)*Number(q('speed').value)/1000;q('read').scrollTop=offset;if(offset>=q('read').scrollHeight-q('read').clientHeight)scroll=false}prev=t;requestAnimationFrame(frame)}requestAnimationFrame(frame);const open=document.createElement('button');open.className='primary large';open.textContent='🎙 Estudio de grabación';document.getElementById('open').after(open);open.onclick=()=>{q('rec').hidden=false;q('rec').scrollTop=0;q('settings').open=!q('text').value;q('saved').open=false;render()};let link=null;
+const memory=taller.read,keep=taller.write;
+function bookmark(){if(link&&!q('rec').hidden)keep('pos.'+link.cid,String(q('read').scrollTop))}
+q('read').addEventListener('scroll',bookmark);
+q('pick').onclick=()=>{if(mode!=='idle')return;q('close').click();biblioteca()};
+q('free').onclick=()=>{if(mode!=='idle')return;bookmark();link=null;keep('reading','');q('Link').textContent='Lectura libre';q('text').readOnly=false;try{q('text').value=localStorage.getItem('vl-rec-text')||''}catch{q('text').value=''}q('read').textContent=q('text').value;q('text').focus()};
+open.id='vlOpen';
+recorder={list,store,open(d){
+ link=d?{cid:d.cid,book:d.book,chapter:taller.label(d)}:null;
+ if(d)keep('reading',d.cid);
+ q('Link').textContent=d?taller.book(d)+' · '+taller.label(d):'Lectura libre';
+ q('text').readOnly=!!d;
+ if(d)q('text').value=d.text;else try{q('text').value=localStorage.getItem('vl-rec-text')||''}catch{}
+ q('read').textContent=q('text').value;
+ const pos=d?Number(memory('pos.'+d.cid))||0:0;
+ open.click();q('read').scrollTop=pos;offset=pos;
+}};
+window.addEventListener('beforeunload',e=>{if(mode!=='idle'){e.preventDefault();e.returnValue=''}});buttons();})();
 </script>
 </body>
 </html>
