@@ -1,4 +1,4 @@
-const CACHE='voz-de-luz-pwa-07-01',base=self.registration.scope;
+const CACHE='voz-de-luz-pwa-072-01',base=self.registration.scope;
 const paths=['./index.html','./capture-worklet.js','./manifest.webmanifest','./icon-192.png','./icon-512.png'].map(p=>new URL(p,base).href);
 self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(paths.map(x=>new Request(x,{cache:'reload'}))))));
 self.addEventListener('activate',e=>e.waitUntil((async()=>{

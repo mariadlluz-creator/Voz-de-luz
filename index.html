@@ -583,6 +583,9 @@ body:has(#vlrec:not([hidden])){overflow:hidden}
   <div>
     <p><b>Escribir.</b> Abre un Word o TXT con «Importar Word / TXT», revisa los capítulos y guarda la obra. Se extrae el texto y se conserva el documento completo. Si escribes a mano, el borrador se guarda en este navegador. «Guardar versión» te permite volver a una revisión anterior.</p>
     <p><b>Leer y grabar.</b> Abre el capítulo en la biblioteca y toca «Leer y grabar». Ajusta la letra con A− y A+. Para grabar sin guion, elige «Lectura libre» en los ajustes del estudio. Mantén la aplicación abierta y la pantalla encendida. Cada toma dura hasta 10 minutos.</p>
+    <p><b>Prepárate para leer.</b> Al pulsar «Grabar», espera a que termine la cuenta de tres segundos. La voz y el texto empiezan juntos desde donde estés leyendo. Pulsa «Cancelar» durante la cuenta para salir sin crear una toma. En «Manuscrito y ajustes de lectura» puedes desactivar la cuenta o el movimiento automático por separado. Puedes cambiar la velocidad con − y + incluso durante la grabación. «Inicio del texto» vuelve al principio y pausa el movimiento.</p>
+    <p><b>Al detener la grabación</b> puedes escucharla, guardarla, repetirla o descartarla. «Decidir más tarde» la deja en el estudio de este dispositivo, fuera de las copias de seguridad. Las tomas provisionales pueden perderse si borras los datos del navegador. «Guardar toma» conserva el WAV original.</p>
+    <p><b>Si oyes la voz baja</b>, abre «Escuchar con refuerzo» en tus tomas. La aplicación ajusta el volumen de escucha si hay margen. En «¿No se oye?» puedes probar el segundo reproductor o descargar una copia con más volumen.</p>
     <p><b>Guardar en Drive.</b> En «Tomas guardadas» puedes poner nombre a un WAV y elegir la carpeta. Para guardar el audio editado, crea la copia WAV en el editor y toca «Guardar WAV editado en Drive».</p>
     <p><b>Copias completas.</b> En «Mi biblioteca» entra en «Copias de seguridad». Pulsa «Guardar biblioteca en Drive» después de cada sesión. La copia incluye las tomas originales, los textos, los documentos importados y las versiones .luz guardadas. Se reutilizan los archivos que ya están en la copia. Conserva junta la carpeta «Voz de Luz · Copias». También puedes descargar un .luzbib y guardarlo en privado.</p>
     <p><b>Abre tu audio</b> desde la carpeta de la grabadora. Si no aparece, <button class="link" id="browse">búscalo en Archivos</button>. Los formatos disponibles dependen del navegador.</p>
@@ -595,7 +598,7 @@ body:has(#vlrec:not([hidden])){overflow:hidden}
     <p>El editor reduce ruidos constantes y suaviza las pausas. Los sonidos que coinciden con la voz pueden seguir oyéndose. Para quitar una frase, marca sus dos extremos en Recortar.</p>
   </div>
 </details>
-<footer><span><svg class="ic" aria-hidden="true"><use href="#i-shield"/></svg> Procesamiento en tu dispositivo</span><span>Versión 0.7</span></footer>
+<footer><span><svg class="ic" aria-hidden="true"><use href="#i-shield"/></svg> Procesamiento en tu dispositivo</span><span>Versión 0.7.2</span></footer>
 </main>
 <dialog id="panel" aria-labelledby="heading">
   <div class="dhead"><h2 id="heading"></h2><button class="bare" id="close" aria-label="Cerrar"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg></button></div>
@@ -3151,21 +3154,429 @@ action('oneUpload',async()=>{
 <style>
 #vlrec{margin:16px auto;padding:16px;max-width:720px;border:1px solid #80633f;border-radius:18px;background:#191222;color:#f4e8d2}#vlrec button{margin:4px;padding:10px;border:1px solid #96764a;border-radius:10px;background:#30243e;color:#ffe1a0}#vlrec button:disabled{opacity:.4}#vlrec textarea,#vlrec select{width:100%;background:#100c18;color:#f4e8d2;border:1px solid #80633f;border-radius:8px;padding:10px}#vlread{height:240px;overflow:auto;white-space:pre-wrap;line-height:1.6;background:#100c18;padding:16px;border-radius:10px}#vlrec meter{width:100%;height:24px}#vlrec audio{width:100%}#vlrec label{display:block;margin:8px 0}#vlrec input[type=range]{width:100%}
 </style>
-<style>#vlrec:not([hidden]){position:fixed;inset:0;z-index:9999;margin:0;max-width:none;border-radius:0;display:flex;flex-direction:column;gap:8px;padding:12px;box-sizing:border-box;overflow:auto;height:100dvh}#vlhead{display:flex;align-items:center;justify-content:space-between;gap:8px}#vlhead h2{font-size:clamp(18px,5vw,26px);margin:0}#vlrec details{flex:none}#vlsettings[open],#vlsaved[open]{max-height:36dvh;overflow:auto}#vlread{flex:1 1 0;min-height:70px;height:auto;overflow:auto}#vltransport{flex:none;background:#191222;font-size:14px}#vlbuttons,#vlscrollbar{display:flex;gap:5px}#vlbuttons button,#vlscrollbar button{flex:1;min-width:0;margin:2px;padding:8px 4px;font-size:14px}#vlstart{color:#ffaaa9!important}#vlrec meter{height:12px}#vlstatus{max-height:6em;overflow:auto;overflow-wrap:anywhere}#vlfontrow{display:flex;align-items:center;gap:8px;flex-wrap:wrap}#vlfontrow button{padding:8px 14px}#vlsize{min-width:2ch;text-align:center}#vltimer{font-variant-numeric:tabular-nums;text-align:center;color:#ffe1a0;font-size:20px}#vlnoise{font-size:13px;padding:5px!important}#vlrec summary{cursor:pointer;color:#ffe1a0;font-size:14px}</style><section id="vlrec" hidden><div id="vlhead"><h2>Estudio de grabación</h2><button id="vlclose">Cerrar</button></div><div id="vlLink"></div><details id="vlsettings"><summary>Manuscrito y ajustes de lectura</summary><button id="vlpick">Elegir capítulo</button><button id="vlfree">Lectura libre</button><textarea id="vltext" rows="4" placeholder="Pega aquí el texto de tu capítulo"></textarea><div id="vlfontrow"><span>Tamaño de letra</span><button id="vlminus" type="button" aria-label="Reducir letra">A−</button><output id="vlsize">24</output><button id="vlplus" type="button" aria-label="Aumentar letra">A+</button></div><label>Velocidad <input id="vlspeed" type="range" min="5" max="90" value="25"></label><p>WAV mono sin filtros añadidos. Mantén la aplicación abierta durante la toma.</p></details><div id="vlread" tabindex="0"></div><div id="vltransport"><div id="vlscrollbar"><button id="vlscroll">Mover / pausar texto</button><button id="vlreset">Inicio del texto</button></div><div id="vlstatus" role="status">Micrófono apagado</div><meter id="vlmeter" min="0" max="1" value="0"></meter><div id="vllevel">Nivel: —</div><div id="vltimer">00:00</div><div id="vlbuttons"><button id="vlstart">● Grabar</button><button id="vlpause" disabled>Pausar</button><button id="vlstop" disabled>Detener</button></div><button id="vlnoise">Medir ruido (3 s)</button></div><details id="vlsaved"><summary>Tomas guardadas en este dispositivo</summary><p>Las tomas guardadas se incluyen en la próxima copia de seguridad. También puedes guardar un WAV por separado.</p><div id="vltakes"></div></details></section>
+<style>#vlrec:not([hidden]){position:fixed;inset:0;z-index:9999;margin:0;max-width:none;border-radius:0;display:flex;flex-direction:column;gap:8px;padding:12px;box-sizing:border-box;overflow:auto;height:100dvh}#vlhead{display:flex;align-items:center;justify-content:space-between;gap:8px}#vlhead h2{font-size:clamp(18px,5vw,26px);margin:0}#vlrec details{flex:none}#vlsettings[open],#vlsaved[open]{max-height:36dvh;overflow:auto}#vlread{flex:1 1 0;min-height:70px;height:auto;overflow:auto}#vltransport{flex:none;background:#191222;font-size:14px}#vlbuttons,#vlscrollbar{display:flex;gap:5px}#vlbuttons button,#vlscrollbar button{flex:1;min-width:0;margin:2px;padding:8px 4px;font-size:14px}#vlstart{color:#ffaaa9!important}#vlrec meter{height:12px}#vlstatus{max-height:6em;overflow:auto;overflow-wrap:anywhere}#vlfontrow{display:flex;align-items:center;gap:8px;flex-wrap:wrap}#vlfontrow button{padding:8px 14px}#vlsize{min-width:2ch;text-align:center}#vltimer{font-variant-numeric:tabular-nums;text-align:center;color:#ffe1a0;font-size:20px}#vlnoise{font-size:13px;padding:5px!important}#vlrec summary{cursor:pointer;color:#ffe1a0;font-size:14px}</style><style>
+#vlrec:not([hidden]){background:linear-gradient(160deg,#281e36,#15111e 55%);padding:10px 12px max(8px,env(safe-area-inset-bottom));gap:5px;border:none}
+#vlhead,#vlLink,#vlsettings,#vltransport,#vlsaved{flex-shrink:0}
+#vlhead h2{color:#ffe1a0;font-size:clamp(19px,5vw,25px)}
+#vlrec #vlclose{padding:5px 12px;font-size:.88rem;margin:0}
+#vlrec #vlLink{color:var(--mute);line-height:1.35;max-height:2.7em}
+#vlrec summary{min-height:2.6rem;justify-content:space-between;padding:4px 3px}
+#vlrec summary:after{content:"⌄";font-size:1.25rem}
+#vlrec details[open] summary:after{transform:rotate(180deg)}
+#vlrec #vlread{line-height:1.52;background:#120d1b;border:1px solid #463456;min-height:95px;overscroll-behavior:contain}
+#vlrec #vltransport{background:transparent}
+#vlrec button{background:#30253e;border:1px solid #644f77;color:#faecff;min-height:44px;margin:2px;font-size:.9rem}
+#vlrec #vlstart{background:#542834;border-color:#a45660;color:#ffddde!important}
+#vlrec #vlscrollbar button{font-size:.86rem}
+#vlrec #vlscroll[aria-pressed=true]{border-color:#ffda99;color:#ffda99}
+#vlpace{display:flex;align-items:center;justify-content:space-between;gap:6px;margin:.2rem 0}
+#vlpace>span{font-size:14px;color:#d4c6de;padding-left:.2rem}
+#vlpace>div{display:flex;align-items:center;gap:4px}
+#vlpace output{min-width:3.75rem;text-align:center;color:#ffdf9e;font-weight:bold;font-variant-numeric:tabular-nums}
+#vlrec #vlpace button{font-size:1.4rem;line-height:1;width:48px;color:var(--gold);padding:0}
+#vldisplay{display:grid;grid-template-columns:1fr auto;align-items:center;gap:1px .8rem;margin:0 .2rem .3rem}
+#vlstatus{font-size:.83rem;color:#ddd4e7}
+#vlrec #vlmeter{appearance:none;display:block;margin:3px 0;background:#443652;border-radius:6px;height:7px}
+#vlmeter::-webkit-meter-bar{background:#443652;border:0;height:7px}
+#vlmeter::-webkit-meter-optimum-value{background:linear-gradient(90deg,#84cbaf,#ffda99)}
+#vllevel{color:#d5c6e7;font-size:.8rem}#vltimer{grid-column:2;grid-row:1/4;font-size:1.32rem}
+#vlrec #vlnoise{margin:0 auto;display:block;min-height:36px;border:0;background:transparent;color:var(--gold)}
+#vlrec #vlsaved{border-top:1px solid #443853}
+#vlrec #vlsaved[open]{max-height:46dvh}
+#vlrec #vltakes button{width:100%;margin:3px 0}
+#vlrec #vltakes .vlListen{background:#fee1a2;color:#271c17}
+#vlrec #vlsaved p{font-size:.85rem;color:var(--mute);margin:.6rem 0}
+#vlrec #vltakes p{color:#f1e5f7}
+#vlreview{background:linear-gradient(145deg,#31243e,#1a1526 60%);padding:1.15rem;overflow:auto;max-height:94dvh;width:min(27rem,96vw)}
+#vlreview[open]{display:block}
+#vlreview h2{font-size:1.65rem;color:#ffe1a3}
+#vlreview p{font-size:.9rem;line-height:1.38;color:#dfd3e9;margin:.52rem 0;overflow-wrap:anywhere}
+#vlreview audio{width:100%;display:block;margin:.7rem 0}
+#vlreview button{width:100%;margin-top:.45rem;min-height:45px}
+#vlreview #vlcompare{display:flex;gap:.45rem}
+#vlcompare button{font-size:.86rem;padding:.38rem;background:#231b30;border:1px solid #5b486c}
+#vlcompare button[aria-pressed=true]{background:#473748;color:var(--gold);border-color:#c49c64}
+#vlreview #vlwarn{color:#ffda99}#vlreview #vlgap{color:#ffda99;font-size:.86rem;padding:.4rem .8rem;margin:0}
+#vlreview #vldrop{color:#ffb9b9}
+#vlreview a{display:block;color:#ffdf9e;text-align:center;font-size:.88rem;padding:.64rem 0}
+#vlreview #vlsafe{font-size:.82rem;color:#c5b9d1}
+#vlreview #vlhelp{font-size:.82rem;color:#d7c8e5}
+#vlreview details summary{min-height:40px;color:var(--gold);font-size:.92rem}
+#vlreview details summary:before{content:'＋';margin-right:.2rem}
+#vlreview details[open] summary:before{content:'−'}
+#vlreview #vllength{color:var(--mute)}
+#vlreview #vlkeep{font-size:1rem}
+#vlrec #vlpending{width:100%;color:#ffdf9e;flex:none}
+@media(max-height:680px){#vlrec:not([hidden]){gap:2px;padding:5px 8px}#vlrec summary{min-height:35px}#vlrec #vlpace{margin:0}#vlrec #vlLink{max-height:1.4em}#vlrec #vlread{padding:10px}}
+</style>
+<dialog id="vlreview" aria-labelledby="vlheading">
+ <h2 id="vlheading">Revisa tu toma</h2>
+ <p id="vllength"></p>
+ <div id="vlcompare"><button id="vlboost" aria-pressed="true">Voz reforzada</button><button id="vlplain" aria-pressed="false">Original</button></div>
+ <audio id="vlaudition" controls preload="metadata"></audio>
+ <p id="vlwarn" role="status"></p>
+ <button id="vlgap" class="light" hidden></button>
+ <details id="vlmore"><summary>¿No se oye?</summary>
+  <p id="vlhelp">Comprueba el volumen multimedia del móvil y la salida de auriculares. También puedes probar este otro reproductor.</p>
+  <button class="light" id="vlalternate">Escuchar de otra forma</button>
+  <a id="vlcopy" download>Descargar copia reforzada</a>
+  <a id="vloriginal" download>Descargar original WAV</a>
+ </details>
+ <div id="vldecide">
+  <button id="vlkeep" class="primary">Guardar toma</button>
+  <button id="vlagain" class="light">Descartar y volver a grabar</button>
+  <button id="vldrop" class="text">Descartar toma</button>
+  <p id="vlsafe"></p>
+ </div>
+ <button class="light" id="vlback">Volver</button>
+</dialog>
+<style>
+#vlrec #vlsettings label.vlPref{display:flex;align-items:center;font-weight:400;font-size:.94rem;gap:.7rem;min-height:44px;margin:0;padding:4px}
+#vlrec .vlPref input{accent-color:var(--gold)}
+#vlcue{position:fixed;inset:auto 0 max(1.25rem,env(safe-area-inset-bottom)) 0;margin:0 auto;width:min(94vw,25rem);max-height:92dvh;overflow:auto;padding:1rem 1.15rem;gap:.85rem;background:linear-gradient(125deg,#382944,#21192f);border:1px solid #947550;border-radius:1.35rem}
+#vlcue::backdrop{background:#09061447;backdrop-filter:none}
+#vlcue .vlCueLine{display:flex;align-items:center;gap:1rem}
+#vlcue h2{color:#ffe7b0;font-size:1.45rem}
+#vlcue p{font-size:.92rem;color:#e3d7ee;margin:.25rem 0 0}
+#vldigit{display:grid;place-items:center;flex:none;width:4.5rem;height:4.5rem;font:400 2.85rem/1 var(--display);color:#281928;background:linear-gradient(120deg,#ffebbe,#f3bd72);border-radius:50%;box-shadow:0 0 1.4rem #f8c57533}
+#vlcancelCue{width:100%;min-height:46px;color:#ffdf9e;border-color:#856c83}
+@media(max-height:500px){#vlcue{bottom:4px;padding:.65rem;gap:.45rem}#vldigit{height:3rem;width:3rem;font-size:2rem}}
+</style>
+<dialog id="vlcue" aria-labelledby="vlcueTitle" aria-describedby="vlcueHint">
+ <div class="vlCueLine">
+  <output id="vldigit" aria-live="polite">3</output>
+  <div><h2 id="vlcueTitle">Prepárate</h2><p id="vlcueHint"></p></div>
+ </div>
+ <button type="button" class="light" id="vlcancelCue" autofocus>Cancelar</button>
+</dialog>
+<section id="vlrec" hidden><div id="vlhead"><h2>Estudio de grabación</h2><button id="vlclose">Cerrar</button></div><div id="vlLink"></div><details id="vlsettings"><summary>Manuscrito y ajustes de lectura</summary>
+<label class="vlPref"><input type="checkbox" id="vlcountIn" checked>Cuenta atrás de 3 segundos</label>
+<label class="vlPref"><input type="checkbox" id="vlautoText" checked>Mover el texto al empezar a grabar</label><button id="vlpick">Elegir capítulo</button><button id="vlfree">Lectura libre</button><textarea id="vltext" rows="4" placeholder="Pega aquí el texto de tu capítulo"></textarea><div id="vlfontrow"><span>Tamaño de letra</span><button id="vlminus" type="button" aria-label="Reducir letra">A−</button><output id="vlsize">24</output><button id="vlplus" type="button" aria-label="Aumentar letra">A+</button></div><p>WAV mono sin filtros añadidos. Mantén la aplicación abierta durante la toma.</p></details><div id="vlread" tabindex="0"></div><div id="vltransport">
+ <div id="vlscrollbar"><button id="vlscroll" aria-pressed="false">Mover texto</button><button id="vlreset">Inicio del texto</button></div>
+ <div id="vlpace"><span>Velocidad</span><div><button id="vlslower" aria-label="Leer más despacio">−</button><output id="vlspeed" aria-live="polite"></output><button id="vlfaster" aria-label="Leer más rápido">+</button></div></div>
+ <div id="vldisplay"><div id="vlstatus" role="status">Micrófono apagado</div><meter id="vlmeter" aria-label="Nivel del micrófono" min="0" max="1" value="0"></meter><div id="vllevel">Nivel · —</div><div id="vltimer">00:00</div></div>
+ <div id="vlbuttons"><button id="vlstart">● Grabar</button><button id="vlpause" disabled>Pausar</button><button id="vlstop" disabled>Detener</button></div>
+ <button id="vlnoise">Medir ruido (3 s)</button>
+</div>
+<button id="vlpending" hidden>Revisar toma pendiente</button>
+<details id="vlsaved"><summary>Tomas guardadas en este dispositivo</summary><p>Las tomas guardadas se incluyen en la próxima copia de seguridad. También puedes guardar un WAV por separado.</p><div id="vltakes"></div></details></section>
 <script>
 (()=>{'use strict';const q=id=>document.getElementById('vl'+id);let ctx,stream,node,source,mute,mode='idle',chunks=[],count=0,rate=48000,noise=[],scroll=false,last=0,offset=0,db;const status=t=>q('status').textContent=t;const dbp=new Promise((resolve,reject)=>{const r=indexedDB.open('voz-luz-recorder-01',1);r.onupgradeneeded=()=>r.result.createObjectStore('takes',{keyPath:'id'});r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error)});dbp.catch(()=>{});
 function store(t){return dbp.then(d=>new Promise((res,rej)=>{const tx=d.transaction('takes','readwrite');tx.objectStore('takes').add(t);tx.oncomplete=res;tx.onerror=()=>rej(tx.error);tx.onabort=()=>rej(tx.error)}))}async function list(){const d=await dbp;return new Promise((res,rej)=>{const r=d.transaction('takes').objectStore('takes').getAll();r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)})}
 function wav(parts,n,sr){const b=new ArrayBuffer(44+n*2),v=new DataView(b);const s=(o,t)=>{for(let i=0;i<t.length;i++)v.setUint8(o+i,t.charCodeAt(i))};s(0,'RIFF');v.setUint32(4,b.byteLength-8,true);s(8,'WAVE');s(12,'fmt ');v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);v.setUint32(24,sr,true);v.setUint32(28,sr*2,true);v.setUint16(32,2,true);v.setUint16(34,16,true);s(36,'data');v.setUint32(40,n*2,true);let o=44;for(const p of parts)for(const x of p){v.setInt16(o,Math.round(Math.max(-1,Math.min(1,x))*(x<0?32768:32767)),true);o+=2}return new Blob([b],{type:'audio/wav'})}
-let urls=[];async function render(extra){let rows=[];try{rows=await list()}catch(e){status('No se pudo leer el almacenamiento local.')}if(extra)rows.push(extra);for(const u of urls)URL.revokeObjectURL(u);urls=[];q('takes').replaceChildren();for(const t of rows.sort((a,b)=>b.id-a.id)){const div=document.createElement('div'),p=document.createElement('p'),a=document.createElement('audio'),download=document.createElement('a'),edit=document.createElement('button');p.textContent=(t.link?[t.link.book,t.link.chapter].filter(Boolean).join(' · ')+' · ':'')+new Date(t.originalId||t.id).toLocaleString()+' · '+Math.round(t.seconds)+' s · '+t.rate+' Hz';const u=URL.createObjectURL(t.blob);urls.push(u);a.controls=true;a.preload='none';a.src=u;download.href=u;download.download='Voz_de_Luz_'+t.id+'.wav';download.textContent='Descargar original WAV';edit.textContent='Abrir copia en editor';edit.onclick=async()=>{if(mode!=='idle')return;const f=new File([t.blob],download.download,{type:'audio/wav'});if(t.link){let text=link?.cid===t.link.cid?q('text').value:'';if(!text)try{text=taller.current(await taller.docs()).find(r=>r.cid===t.link.cid)?.text||''}catch{}f.vl={...t.link,text}}if(mode!=='idle')return;q('close').click();abrir(f)};const drive=texto('button','Guardar WAV en Drive');drive.onclick=()=>{if(mode!=='idle')return;q('close').click();taller.drive('take:'+t.id)};drive.hidden=t===extra;div.append(p,a,download,edit,drive);q('takes').append(div)}}
-function buttons(){const idle=mode==='idle';if(!idle){q('settings').open=false;q('saved').open=false;}q('settings').querySelector('summary').style.pointerEvents=idle?'':'none';q('saved').querySelector('summary').style.pointerEvents=idle?'':'none';q('start').disabled=!idle;q('noise').disabled=!idle;q('close').disabled=!idle;q('pause').disabled=!['record','paused'].includes(mode);q('stop').disabled=!['record','paused'].includes(mode);q('pause').textContent=mode==='paused'?'Continuar':'Pausar'}
-async function mic(){if(!navigator.mediaDevices?.getUserMedia||!window.AudioContext)throw Error('Abre la aplicación por HTTPS en Chrome.');stream=await navigator.mediaDevices.getUserMedia({audio:{channelCount:1,sampleRate:48000,echoCancellation:false,noiseSuppression:false,autoGainControl:false}});ctx=new AudioContext({sampleRate:48000});await ctx.resume();rate=ctx.sampleRate;await ctx.audioWorklet.addModule(new URL('./capture-worklet.js',location.href).href);source=ctx.createMediaStreamSource(stream);node=new AudioWorkletNode(ctx,'vl-capture');mute=ctx.createGain();mute.gain.value=0;source.connect(node).connect(mute).connect(ctx.destination);node.port.onmessage=e=>{const x=e.data;let sum=0,peak=0;for(const v of x){sum+=v*v;peak=Math.max(peak,Math.abs(v))}const rms=Math.sqrt(sum/x.length);if(mode==='record'){chunks.push(x);count+=x.length;if(count/rate>=600)finish()}if(mode==='noise')noise.push(rms*rms);if(performance.now()-last>100){last=performance.now();q('meter').value=peak;const sec=Math.floor(count/rate);q('timer').textContent=String(Math.floor(sec/60)).padStart(2,'0')+':'+String(sec%60).padStart(2,'0');q('level').textContent=peak>=.98?'Saturación: aléjate del micrófono':`${Math.round(20*Math.log10(Math.max(rms,1e-8)))} dBFS · ${mode==='record'?Math.floor(count/rate)+' s':''}`}}}
-async function release(){if(node){node.port.onmessage=null;node.disconnect();node=null}if(stream){stream.getTracks().forEach(t=>t.stop());stream=null}if(ctx){await ctx.close().catch(()=>{});ctx=null}q('meter').value=0}
-async function begin(test){if(mode!=='idle')return;mode='starting';buttons();try{await mic();if(test){noise=[];mode='noise';status('Guarda silencio durante 3 segundos…');setTimeout(async()=>{const v=10*Math.log10(Math.max(1e-12,noise.reduce((a,b)=>a+b,0)/Math.max(1,noise.length)));await release();mode='idle';buttons();status('Ruido digital aproximado: '+v.toFixed(1)+' dBFS (no es una medición acústica calibrada).')},3000)}else{chunks=[];count=0;q('timer').textContent='00:00';mode='record';status('Grabando · '+rate+' Hz · máximo 10 min por toma');buttons()}}catch(e){await release();mode='idle';buttons();status(e.name==='NotAllowedError'?'Permiso de micrófono denegado. Revisa los permisos de la aplicación.': 'No se pudo iniciar la captura: '+e.message)}}
-async function finish(){if(!['record','paused'].includes(mode))return;mode='saving';buttons();scroll=false;await release();const t={id:Date.now(),link,blob:wav(chunks,count,rate),seconds:count/rate,rate};chunks=[];try{await store(t);status('Original guardado localmente.');await render()}catch(e){await render(t);status('No se pudo guardar automáticamente. Descarga el WAV antes de cerrar.')}mode='idle';buttons()}
-q('start').onclick=()=>begin(false);q('noise').onclick=()=>begin(true);q('stop').onclick=finish;q('pause').onclick=()=>{mode=mode==='record'?'paused':'record';if(mode==='paused')scroll=false;status(mode==='paused'?'En pausa':'Grabando');buttons()};q('close').onclick=()=>{bookmark();q('takes').querySelectorAll('audio').forEach(a=>a.pause());q('rec').hidden=true;scroll=false};q('text').oninput=()=>{q('read').textContent=q('text').value;try{localStorage.setItem('vl-rec-text',q('text').value)}catch{}};try{q('text').value=localStorage.getItem('vl-rec-text')||''}catch{}q('read').textContent=q('text').value;let font=24;try{font=Math.max(14,Math.min(48,Number(localStorage.getItem('vl-rec-font')||24)||24))}catch{}function setFont(n){font=Math.max(14,Math.min(48,n));q('size').textContent=font;q('read').style.fontSize=font+'px';q('minus').disabled=font<=14;q('plus').disabled=font>=48;try{localStorage.setItem('vl-rec-font',String(font))}catch{}}q('minus').onclick=()=>setFont(font-2);q('plus').onclick=()=>setFont(font+2);setFont(font);q('scroll').onclick=()=>{scroll=!scroll;offset=q('read').scrollTop};q('reset').onclick=()=>{offset=0;q('read').scrollTop=0};let prev=0;function frame(t){if(scroll&&!q('rec').hidden){offset+=Math.min(100,t-prev)*Number(q('speed').value)/1000;q('read').scrollTop=offset;if(offset>=q('read').scrollHeight-q('read').clientHeight)scroll=false}prev=t;requestAnimationFrame(frame)}requestAnimationFrame(frame);const open=document.createElement('button');open.className='primary large';open.textContent='🎙 Estudio de grabación';document.getElementById('open').after(open);open.onclick=()=>{q('rec').hidden=false;q('rec').scrollTop=0;q('settings').open=!q('text').value;q('saved').open=false;render()};let link=null;
+// A stopped recording is private to this device until the user accepts it.
+// Separate database so a 0.7 backup never treats a pending take as saved.
+const pendingDB=new Promise((ok,no)=>{
+ const r=indexedDB.open('voz-luz-pendientes-01',1);
+ r.onupgradeneeded=()=>r.result.createObjectStore('pending',{keyPath:'id'});
+ r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)
+});
+pendingDB.catch(()=>{});
+async function provisional(action,arg){
+ const d=await pendingDB;
+ return new Promise((ok,no)=>{
+  const tx=d.transaction('pending',action==='getAll'?'readonly':'readwrite');
+  const st=tx.objectStore('pending'),req=action==='getAll'?st.getAll():st[action](arg);
+  tx.oncomplete=()=>ok(req.result);tx.onabort=()=>no(tx.error)
+ })
+}
+let volatile=null,waiting=[],active=null,alt=null,opened=0,locked=false,originPos=0;
+function silence(){
+ q('takes').querySelectorAll('audio').forEach(a=>a.pause());
+ q('audition').pause();stopAlt()
+}
+function stopAlt(){
+ const player=alt;alt=null;
+ if(player)player.close().catch(()=>{});
+ q('alternate').textContent='Escuchar de otra forma'
+}
+async function pending(){
+ let held=[];
+ try{held=await provisional('getAll')}catch{}
+ waiting=volatile?[volatile,...held.filter(t=>t.id!==volatile.id)]:held;
+ q('pending').hidden=!waiting.length;
+ q('pending').textContent=waiting.length>1?'Revisar tomas pendientes · '+waiting.length:'Revisar toma pendiente';
+ return waiting
+}
+q('pending').onclick=()=>{if(mode==='idle'&&waiting.length)review(waiting[0],true)};
+function displayTime(n){n=Math.floor(n);return String(Math.floor(n/60)).padStart(2,'0')+':'+String(n%60).padStart(2,'0')}
+function describe(t){
+ const s=t.link?[t.link.book,t.link.chapter].filter(Boolean).join(' · ')+' · ':'';
+ return s+new Date(t.originalId||t.id).toLocaleString('es-ES')+' · '+displayTime(t.seconds)
+}
+function selectSound(boost){
+ const v=active;if(!v)return;
+ stopAlt();const a=q('audition');
+ const from=a.ended?0:a.currentTime;
+ a.pause();a.src=boost?v.loud:v.raw;a.muted=false;a.volume=1;
+ a.onloadedmetadata=()=>{if(from>0&&from<a.duration)a.currentTime=from};
+ q('boost').setAttribute('aria-pressed',String(boost));q('plain').setAttribute('aria-pressed',String(!boost));
+ v.boost=boost;
+ q('warn').textContent=v.note||(boost?'Escucha con +'+v.db+' dB. El original se conserva intacto.':'Escuchas el volumen original.');
+}
+q('gap').onclick=async()=>{
+ if(!active||active.gap==null)return;
+ const a=q('audition');stopAlt();a.onloadedmetadata=null;
+ try{a.currentTime=Math.max(0,active.gap-1.1);await a.play()}
+ catch{q('more').open=true}
+};
+q('boost').onclick=()=>selectSound(true);q('plain').onclick=()=>selectSound(false);
+q('audition').onplay=stopAlt;
+q('audition').onerror=()=>{if(active&&q('audition').hasAttribute('src')){q('warn').textContent='Prueba el otro reproductor o descarga el WAV.';q('more').open=true}};
+q('alternate').onclick=async()=>{
+ if(alt){stopAlt();return}
+ const v=active;if(!v)return;
+ q('audition').pause();
+ let audio;
+ try{
+  audio=new AudioContext();alt=audio;q('alternate').textContent='Detener escucha';
+  await audio.resume();
+  const buffer=await audio.decodeAudioData(await v.t.blob.arrayBuffer());
+  if(alt!==audio||active!==v)return;
+  const src=audio.createBufferSource(),g=audio.createGain();
+  src.buffer=buffer;g.gain.value=v.boost?10**(v.db/20):1;
+  src.connect(g).connect(audio.destination);src.onended=()=>{if(alt===audio)stopAlt()};src.start()
+ }catch{if(active===v&&alt===audio){stopAlt();q('warn').textContent='Prueba a descargar la toma y abrirla en el reproductor del móvil.'}}
+};
+function releaseReview(){
+ opened++;silence();const a=q('audition');a.onloadedmetadata=null;a.removeAttribute('src');a.load();
+ if(active){for(const url of new Set([active.raw,active.loud]))if(url)URL.revokeObjectURL(url)}
+ active=null;q('copy').removeAttribute('href');q('original').removeAttribute('href');
+ if(q('review').open)q('review').close()
+}
+function busy(on){
+ locked=on;
+ for(const id of ['keep','again','drop','back'])q(id).disabled=on
+}
+async function review(t,isNew){
+ if(active)return;
+ silence();setScroll(false);
+ const serial=++opened,v=active={t,isNew,raw:URL.createObjectURL(t.blob),loud:null,db:0,note:'',boost:false};
+ const temporary=t===volatile;
+ q('heading').textContent=isNew?'Revisa tu toma':'Escucha tu toma';
+ q('length').textContent=describe(t);
+ q('decide').hidden=!isNew;q('back').hidden=temporary;
+ q('back').textContent=isNew?'Decidir más tarde':'Volver a mis tomas';
+ q('safe').textContent=temporary?'Sin espacio para una copia provisional. Descarga el WAV antes de salir.':'La toma queda pendiente en este dispositivo. Solo entra en la biblioteca y en futuras copias si la guardas.';
+ q('again').hidden=t.link?.cid!==link?.cid||(t.link==null&&t.freeStart!==undefined&&t.freeStart!==q('text').value.slice(0,120));
+ q('gap').hidden=true;q('more').open=temporary;
+ q('original').href=v.raw;q('original').download='Voz_de_Luz_'+t.id+'.wav';
+ q('copy').hidden=q('boost').disabled=q('alternate').disabled=true;
+ busy(false);selectSound(false);q('warn').textContent='Comprobando el sonido…';
+ q('review').showModal();q('review').scrollTop=0;
+ try{
+  // Only process the recorder's fixed header, 16-bit mono PCM. Never write into the original blob.
+  const buffer=await t.blob.arrayBuffer();if(serial!==opened)return;
+  const header=new DataView(buffer);
+  if(header.getUint16(20,true)!==1||header.getUint16(22,true)!==1||header.getUint16(34,true)!==16||header.getUint32(40,true)!==buffer.byteLength-44)throw Error();
+  const x=new Int16Array(buffer,44);let peak=0,power=0;
+  for(let i=0;i<x.length;i++){const y=x[i];peak=Math.max(peak,Math.abs(y));power+=y*y}
+  const rms=Math.sqrt(power/Math.max(1,x.length))/32768;
+  // A run of exact zeros between active samples can indicate missing frames.
+  // Flag the first one for listening. Never repair, trim or replace samples.
+  const windowSize=Math.round(t.rate*.032),minRun=Math.round(t.rate*.028);
+  let zero=0;
+  for(let i=0;i<x.length;i++){
+   if(x[i]===0){zero++;continue}
+   if(zero>=minRun&&i-zero>=windowSize&&i+windowSize<x.length){
+    let before=0,after=0;
+    for(let k=0;k<windowSize;k++){before+=x[i-zero-1-k]**2;after+=x[i+k]**2}
+    if(Math.min(before,after)>windowSize*160**2){
+     v.gap=(i-zero)/t.rate;
+     q('gap').textContent='Oír posible corte · '+v.gap.toFixed(2).replace('.',',')+' s';
+     q('gap').hidden=false;break
+    }
+   }
+   zero=0
+  }
+  if(!peak)v.note='No se detectó sonido en esta toma. Comprueba el micrófono antes de repetir.';
+  else if(peak<180||rms<.0009)v.note='Señal muy débil. Comprueba el micrófono y escucha antes de guardar.';
+  else if(peak>=32760)v.note='Hay picos al límite. Escucha si hay distorsión.';
+  v.db=peak<180||rms<.0009?0:Math.max(0,Math.min(18,Math.floor(20*Math.log10(.72*32767/peak)),Math.round(20*Math.log10(.085/rms))));
+  if(v.db>=1){
+   const gain=10**(v.db/20);
+   for(let i=0;i<x.length;i++)x[i]=Math.round(x[i]*gain);
+   v.loud=URL.createObjectURL(new Blob([buffer],{type:'audio/wav'}));
+   q('copy').href=v.loud;q('copy').download='Voz_de_Luz_escucha_'+t.id+'.wav';
+   q('copy').hidden=q('boost').disabled=false;
+   if(q('audition').paused&&q('audition').currentTime===0)selectSound(true);else q('warn').textContent='Escuchas el original. Puedes activar Voz reforzada.'
+  }else q('warn').textContent=v.note||'Escuchas el original. No hace falta reforzarlo.'
+ }catch{if(serial===opened)q('warn').textContent='Escucha el original. No se pudo preparar la copia reforzada.'}
+ finally{if(serial===opened)q('alternate').disabled=false}
+}
+q('review').oncancel=e=>{e.preventDefault();if(!locked&&!q('back').hidden)q('back').click()};
+q('back').onclick=()=>{if(locked||!active||active.t===volatile)return;const hold=active.isNew;releaseReview();if(hold){status('Pendiente de revisar.');pending()}};
+async function decide(action){
+ if(!active?.isNew||locked)return;
+ const t=active.t,save=action==='keep',repeat=action==='again';
+ silence();
+ if(!save&&!confirm(repeat?'¿Descartar esta toma y comenzar otra desde el mismo punto?':'¿Descartar esta toma pendiente? No se podrá recuperar.'))return;
+ busy(true);
+ try{
+  if(save){
+   const item={id:t.id,link:t.link,blob:t.blob,seconds:t.seconds,rate:t.rate};
+   try{await store(item)}catch(e){
+    if(e.name!=='ConstraintError')throw e;
+    const existing=(await list()).find(d=>d.id===t.id);
+    if(!existing||existing.blob.size!==t.blob.size)throw e;
+    const a=new Uint8Array(await existing.blob.arrayBuffer()),b=new Uint8Array(await t.blob.arrayBuffer());
+    if(!a.every((x,i)=>x===b[i]))throw e
+   }
+  }
+  if(t===volatile)volatile=null;else await provisional('delete',t.id);
+  releaseReview();await pending();
+  if(save){await render();status('Original guardado en Mis tomas.')}
+  else status('Toma descartada.');
+  if(repeat){q('read').scrollTop=t.startPos||0;offset=q('read').scrollTop;await begin(false)}
+ }catch{q('safe').textContent='No pude completar la operación. Descarga el original antes de salir.';q('more').open=true}
+ finally{busy(false)}
+}
+for(const id of ['keep','again','drop'])q(id).onclick=()=>decide(id);
+
+let urls=[];async function render(extra){let rows=[];try{rows=await list()}catch(e){status('No se pudo leer el almacenamiento local.')}if(extra)rows.push(extra);for(const u of urls)URL.revokeObjectURL(u);urls=[];q('takes').replaceChildren();for(const t of rows.sort((a,b)=>b.id-a.id)){const div=document.createElement('div'),p=document.createElement('p'),a=document.createElement('audio'),download=document.createElement('a'),edit=document.createElement('button');p.textContent=(t.link?[t.link.book,t.link.chapter].filter(Boolean).join(' · ')+' · ':'')+new Date(t.originalId||t.id).toLocaleString()+' · '+Math.round(t.seconds)+' s · '+t.rate+' Hz';const u=URL.createObjectURL(t.blob);urls.push(u);a.controls=true;a.preload='none';a.src=u;download.href=u;download.download='Voz_de_Luz_'+t.id+'.wav';download.textContent='Descargar original WAV';edit.textContent='Abrir copia en editor';edit.onclick=async()=>{if(mode!=='idle')return;const f=new File([t.blob],download.download,{type:'audio/wav'});if(t.link){let text=link?.cid===t.link.cid?q('text').value:'';if(!text)try{text=taller.current(await taller.docs()).find(r=>r.cid===t.link.cid)?.text||''}catch{}f.vl={...t.link,text}}if(mode!=='idle')return;q('close').click();abrir(f)};const drive=texto('button','Guardar WAV en Drive');drive.onclick=()=>{if(mode!=='idle')return;q('close').click();taller.drive('take:'+t.id)};drive.hidden=t===extra;const listen=texto('button','Escuchar con refuerzo','vlListen');
+listen.onclick=()=>{if(mode==='idle')review(t,false)};
+a.onplay=()=>{for(const other of q('takes').querySelectorAll('audio'))if(other!==a)other.pause()};
+div.append(p,listen,a,download,edit,drive);q('takes').append(div)}}
+function buttons(){const idle=mode==='idle';q('countIn').disabled=q('autoText').disabled=!idle;q('pending').disabled=!idle;q('pick').disabled=q('free').disabled=!idle;q('scroll').disabled=q('reset').disabled=mode==='starting'||mode==='countdown';q('noise').hidden=!idle;if(!idle){q('settings').open=false;q('saved').open=false;}q('settings').querySelector('summary').style.pointerEvents=idle?'':'none';q('saved').querySelector('summary').style.pointerEvents=idle?'':'none';q('start').disabled=!idle;q('noise').disabled=!idle;q('close').disabled=!idle;q('pause').disabled=!['record','paused'].includes(mode);q('stop').disabled=!['record','paused'].includes(mode);q('pause').textContent=mode==='paused'?'Continuar':'Pausar'}
+async function mic(){if(!navigator.mediaDevices?.getUserMedia||!window.AudioContext)throw Error('Abre la aplicación por HTTPS en Chrome.');stream=await navigator.mediaDevices.getUserMedia({audio:{channelCount:1,sampleRate:48000,echoCancellation:false,noiseSuppression:false,autoGainControl:false}});ctx=new AudioContext({sampleRate:48000});await ctx.resume();rate=ctx.sampleRate;await ctx.audioWorklet.addModule(new URL('./capture-worklet.js',location.href).href);const track=stream.getAudioTracks()[0];
+track.addEventListener('ended',()=>{if(mode==='record'||mode==='paused')finish()});
+track.addEventListener('mute',()=>{if(mode==='record'){mode='paused';setScroll(false);buttons();status('Micrófono interrumpido. Revisa la toma antes de continuar.')}});
+source=ctx.createMediaStreamSource(stream);node=new AudioWorkletNode(ctx,'vl-capture');mute=ctx.createGain();mute.gain.value=0;let maxPeak=0,energy=0,frames=0;
+node.port.onmessage=e=>{const x=e.data;let sum=0,peak=0;for(const v of x){sum+=v*v;peak=Math.max(peak,Math.abs(v))}const rms=Math.sqrt(sum/x.length);if(mode==='record'){chunks.push(x);count+=x.length;if(count/rate>=600)finish()}if(mode==='noise')noise.push(rms*rms);maxPeak=Math.max(maxPeak,peak);energy+=sum;frames+=x.length;
+if(performance.now()-last>100){last=performance.now();
+const dbValue=20*Math.log10(Math.max(1e-8,Math.sqrt(energy/frames)));
+q('meter').value=Math.min(1,Math.max(0,(20*Math.log10(Math.max(1e-8,maxPeak))+65)/65));const sec=Math.floor(count/rate);q('timer').textContent=String(Math.floor(sec/60)).padStart(2,'0')+':'+String(sec%60).padStart(2,'0');q('level').textContent=maxPeak>=.98?'Pico alto · aléjate un poco':dbValue<-80?'Sin señal • revisa el micro':Math.round(dbValue)+' dBFS';maxPeak=energy=frames=0}}}
+async function release(){if(node){node.port.onmessage=null;node.disconnect();node=null}if(stream){stream.getTracks().forEach(t=>t.stop());stream=null}if(ctx){await ctx.close().catch(()=>{});ctx=null}q('meter').value=0;q('level').textContent='Micrófono apagado'}
+const cue=q('cue'), cueOn=q('countIn'), follow=q('autoText');
+for(const [el,key] of [[cueOn,'countIn'],[follow,'autoText']]){
+ el.checked=taller.read(key)!=='off';
+ el.onchange=()=>taller.write(key,el.checked?'on':'off')
+}
+let stopCue=null;
+function interruptCue(){if(stopCue)stopCue(false)}
+q('cancelCue').onclick=interruptCue;
+cue.oncancel=e=>{e.preventDefault();interruptCue()};
+document.addEventListener('visibilitychange',()=>{if(document.hidden)interruptCue()});
+window.addEventListener('pagehide',interruptCue);
+function countDown(auto){
+ return new Promise(resolve=>{
+  let timer=0,finished=false;
+  const track=stream.getAudioTracks()[0];
+  const end=ok=>{
+   if(finished)return;
+   finished=true;clearTimeout(timer);stopCue=null;
+   track.removeEventListener('ended',interruptCue);
+   track.removeEventListener('mute',interruptCue);
+   if(cue.open)cue.close();
+   resolve(ok)
+  };
+  stopCue=end;
+  track.addEventListener('ended',interruptCue);
+  track.addEventListener('mute',interruptCue);
+  q('cueHint').textContent=auto?'La voz y el texto empiezan juntos.':'Empieza a leer al terminar la cuenta.';
+  q('digit').textContent='';cue.showModal();
+  const start=performance.now();
+  function tick(){
+   if(document.hidden||track.readyState!=='live'||track.muted||ctx.state!=='running')return end(false);
+   const elapsed=performance.now()-start;
+   if(elapsed>=3000)return end(true);
+   const step=Math.floor(elapsed/1000);
+   if(q('digit').textContent!==String(3-step))q('digit').textContent=String(3-step);
+   timer=setTimeout(tick,Math.max(1,(step+1)*1000-elapsed))
+  }
+  tick()
+ })
+}
+async function begin(test){
+ if(mode!=='idle'||active)return;
+ silence();
+ if(!test){
+  setScroll(false);chunks=[];count=0;q('timer').textContent='00:00';
+ }
+ mode='starting';status('Abriendo micrófono…');buttons();
+ try{
+  await mic();
+  if(test){
+   noise=[];mode='noise';status('Guarda silencio durante 3 segundos…');
+   source.connect(node).connect(mute).connect(ctx.destination);
+   setTimeout(async()=>{
+    const v=10*Math.log10(Math.max(1e-12,noise.reduce((a,b)=>a+b,0)/Math.max(1,noise.length)));
+    await release();mode='idle';buttons();
+    status(noise.length?'Ruido digital aproximado · '+v.toFixed(1)+' dBFS':'No llegó señal del micrófono.')
+   },3000);
+   return
+  }
+  const track=stream.getAudioTracks()[0],auto=follow.checked&&!!q('read').textContent.trim();
+  let ready=!document.hidden;
+  if(ready&&cueOn.checked){
+   mode='countdown';status('Preparando la toma…');
+   ready=await countDown(auto)
+  }
+  const problem=track.readyState!=='live'||track.muted||ctx.state!=='running';
+  if(!ready||document.hidden||problem){
+   await release();mode='idle';buttons();
+   status(problem?'Micrófono interrumpido. Vuelve a pulsar Grabar.':'Cuenta cancelada. No se ha creado ninguna toma.');
+   return
+  }
+  // The graph receives no microphone samples until the visual countdown finishes.
+  originPos=q('read').scrollTop;
+  source.connect(node).connect(mute).connect(ctx.destination);
+  mode='record';status('Grabando · '+rate+' Hz · máximo 10 min por toma');buttons();
+  prev=performance.now();setScroll(auto)
+ }catch(e){
+  interruptCue();await release();mode='idle';buttons();
+  status(e.name==='NotAllowedError'?'Permiso de micrófono denegado. Revisa los permisos de la aplicación.':'No se pudo iniciar la captura. '+e.message)
+ }
+}
+async function finish(){
+ if(!['record','paused'].includes(mode))return;
+ mode='saving';buttons();setScroll(false);status('Preparando escucha…');
+ await release();
+ q('timer').textContent=displayTime(count/rate);
+ if(!count){mode='idle';buttons();status('No llegaron datos del micrófono. Comprueba el permiso e inténtalo otra vez.');return}
+ let t;
+ try{
+  t={id:Date.now(),link,blob:wav(chunks,count,rate),seconds:count/rate,rate,startPos:originPos,freeStart:link?undefined:q('text').value.slice(0,120)};
+  chunks=[];
+  try{await provisional('add',t)}catch{volatile=t}
+  await pending();status('Toma pendiente de revisión.')
+ }catch{status('No se pudo preparar la toma. Comprueba el espacio del dispositivo.')}
+ mode='idle';buttons();if(t)await review(t,true)
+}
+q('start').onclick=()=>begin(false);q('noise').onclick=()=>begin(true);q('stop').onclick=finish;q('pause').onclick=()=>{if(stream?.getAudioTracks()[0]?.muted){status('Micrófono aún interrumpido. Puedes detener la toma.');return}mode=mode==='record'?'paused':'record';if(mode==='paused')setScroll(false);status(mode==='paused'?'En pausa':'Grabando');buttons()};q('close').onclick=()=>{bookmark();q('takes').querySelectorAll('audio').forEach(a=>a.pause());q('rec').hidden=true;setScroll(false)};q('text').oninput=()=>{q('read').textContent=q('text').value;try{localStorage.setItem('vl-rec-text',q('text').value)}catch{}};try{q('text').value=localStorage.getItem('vl-rec-text')||''}catch{}q('read').textContent=q('text').value;let font=24;try{font=Math.max(14,Math.min(48,Number(localStorage.getItem('vl-rec-font')||24)||24))}catch{}function setFont(n){font=Math.max(14,Math.min(48,n));q('size').textContent=font;q('read').style.fontSize=font+'px';q('minus').disabled=font<=14;q('plus').disabled=font>=48;try{localStorage.setItem('vl-rec-font',String(font))}catch{}}q('minus').onclick=()=>setFont(font-2);q('plus').onclick=()=>setFont(font+2);setFont(font);const speeds=[4,6,9,12,16,20,25,32,42,55];
+let pace=0;
+function setPace(n){
+ pace=Math.min(10,Math.max(1,Math.round(n)||4));
+ q('speed').value=pace+' / 10';q('slower').disabled=pace===1;q('faster').disabled=pace===10;
+ taller.write('pace',String(pace))
+}
+setPace(Number(taller.read('pace'))||4);
+q('slower').onclick=()=>setPace(pace-1);
+q('faster').onclick=()=>setPace(pace+1);
+function setScroll(moving){
+ scroll=moving;offset=q('read').scrollTop;
+ q('scroll').textContent=moving?'Pausar texto':'Mover texto';
+ q('scroll').setAttribute('aria-pressed',String(moving))
+}
+q('scroll').onclick=()=>setScroll(!scroll);
+q('reset').onclick=()=>{setScroll(false);offset=0;q('read').scrollTop=0;bookmark()};
+q('read').addEventListener('pointerdown',()=>setScroll(false));
+let prev=0;
+function frame(t){
+ if(scroll&&!q('rec').hidden){
+  offset+=Math.max(0,Math.min(100,t-prev))*speeds[pace-1]/1000;
+  q('read').scrollTop=offset;
+  if(offset>=q('read').scrollHeight-q('read').clientHeight)setScroll(false)
+ }
+ prev=t;requestAnimationFrame(frame)
+}
+requestAnimationFrame(frame);
+const open=document.createElement('button');open.className='primary large';open.textContent='🎙 Estudio de grabación';document.getElementById('open').after(open);open.onclick=()=>{q('rec').hidden=false;q('rec').scrollTop=0;q('settings').open=!q('text').value;q('saved').open=false;render();pending()};let link=null;
 const memory=taller.read,keep=taller.write;
 function bookmark(){if(link&&!q('rec').hidden)keep('pos.'+link.cid,String(q('read').scrollTop))}
-q('read').addEventListener('scroll',bookmark);
+let markTimer;
+q('read').addEventListener('scroll',()=>{if(!markTimer)markTimer=setTimeout(()=>{markTimer=0;bookmark()},650)});
+document.addEventListener('visibilitychange',()=>{if(document.hidden)bookmark()});
 q('pick').onclick=()=>{if(mode!=='idle')return;q('close').click();biblioteca()};
 q('free').onclick=()=>{if(mode!=='idle')return;bookmark();link=null;keep('reading','');q('Link').textContent='Lectura libre';q('text').readOnly=false;try{q('text').value=localStorage.getItem('vl-rec-text')||''}catch{q('text').value=''}q('read').textContent=q('text').value;q('text').focus()};
 open.id='vlOpen';
