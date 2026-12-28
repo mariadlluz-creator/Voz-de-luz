@@ -507,6 +507,7 @@ body:has(#vlrec:not([hidden])){overflow:hidden}
 <button id="goLib"><svg class="ic" aria-hidden="true"><use href="#i-books"/></svg>Biblioteca</button>
 <button id="goWrite"><svg class="ic" aria-hidden="true"><path d="M4 20l4-1L21 6l-3-3L5 16zM14 7l3 3M12 20h9"/></svg>Escribir</button>
 <button id="goStudio"><svg class="ic" aria-hidden="true"><use href="#i-wave"/></svg>Estudio</button>
+<button id="goVoices"><svg class="ic" aria-hidden="true"><path d="M7 17v-2m4 5V6m4 11V8m4 6v-3M3 13v-3M18 1v6m-3-3h6"/></svg>Mis voces</button>
 <button id="goDrive"><svg class="ic" aria-hidden="true"><path d="M6 19a5 5 0 0 1-1-9.9 7 7 0 0 1 13.7 1A4.5 4.5 0 0 1 18 19M12 21V10m-4 4 4-4 4 4"/></svg>Drive</button>
 </nav>
 
@@ -582,14 +583,18 @@ body:has(#vlrec:not([hidden])){overflow:hidden}
   <summary><svg class="ic" aria-hidden="true"><use href="#i-help"/></svg> Cómo usar Voz de Luz <span class="push"><svg class="ic" aria-hidden="true"><use href="#i-down"/></svg></span></summary>
   <div>
     <p><b>Escribir.</b> Abre un Word o TXT con «Importar Word / TXT», revisa los capítulos y guarda la obra. Se extrae el texto y se conserva el documento completo. Si escribes a mano, el borrador se guarda en este navegador. «Guardar versión» te permite volver a una revisión anterior.</p>
-    <p><b>Leer y grabar.</b> Abre el capítulo en la biblioteca y toca «Leer y grabar». Ajusta la letra con A− y A+. Para grabar sin guion, elige «Lectura libre» en los ajustes del estudio. Mantén la aplicación abierta y la pantalla encendida. Cada toma dura hasta 10 minutos.</p>
-    <p><b>Prepárate para leer.</b> Al pulsar «Grabar», espera a que termine la cuenta de tres segundos. La voz y el texto empiezan juntos desde donde estés leyendo. Pulsa «Cancelar» durante la cuenta para salir sin crear una toma. En «Manuscrito y ajustes de lectura» puedes desactivar la cuenta o el movimiento automático por separado. Puedes cambiar la velocidad con − y + incluso durante la grabación. «Inicio del texto» vuelve al principio y pausa el movimiento.</p>
-    <p><b>Al detener la grabación</b> puedes escucharla, guardarla, repetirla o descartarla. «Decidir más tarde» la deja en el estudio de este dispositivo, fuera de las copias de seguridad. Las tomas provisionales pueden perderse si borras los datos del navegador. «Guardar toma» conserva el WAV original.</p>
-    <p><b>Si oyes la voz baja</b>, abre «Escuchar con refuerzo» en tus tomas. La aplicación ajusta el volumen de escucha si hay margen. En «¿No se oye?» puedes probar el segundo reproductor o descargar una copia con más volumen.</p>
-    <p><b>Guardar en Drive.</b> En «Tomas guardadas» puedes poner nombre a un WAV y elegir la carpeta. Para guardar el audio editado, crea la copia WAV en el editor y toca «Guardar WAV editado en Drive».</p>
-    <p><b>Copias completas.</b> En «Mi biblioteca» entra en «Copias de seguridad». Pulsa «Guardar biblioteca en Drive» después de cada sesión. La copia incluye las tomas originales, los textos, los documentos importados y las versiones .luz guardadas. Se reutilizan los archivos que ya están en la copia. Conserva junta la carpeta «Voz de Luz · Copias». También puedes descargar un .luzbib y guardarlo en privado.</p>
+    <p><b>Leer y grabar.</b> Abre el capítulo en la biblioteca y toca «Leer y grabar». Ajusta la letra con A− y A+. Para grabar sin guion, elige «Lectura libre» en «Manuscrito». Mantén la aplicación abierta y la pantalla encendida. Cada toma dura hasta 10 minutos.</p>
+    <p><b>Prepárate para leer.</b> Al pulsar «Grabar», espera a que termine la cuenta de tres segundos. La voz y el texto empiezan juntos desde donde estés leyendo. Pulsa «Cancelar» durante la cuenta para salir sin crear una toma. En «Preparar grabación» puedes desactivar la cuenta o el movimiento automático por separado. Puedes cambiar la velocidad con − y + incluso durante la grabación. «Inicio del texto» vuelve al principio y pausa el movimiento.</p>
+    <p><b>Al detener la grabación</b> puedes escucharla, guardarla, repetirla o descartarla. «Decidir más tarde» la deja en el estudio de este dispositivo, fuera de las copias de seguridad. Las tomas provisionales pueden perderse si borras los datos del navegador. «Guardar original» conserva el WAV de partida. Para guardar una voz distinta, elige el filtro, pon nombre a la versión y pulsa «Guardar original y versión».</p>
+    <p><b>Antes de grabar</b> abre «Preparar grabación». «Detectar dispositivos» pide permiso para mostrar los micrófonos que reconoce tu móvil. Si conectas unos auriculares, repite la prueba. El móvil puede decidir por dónde se escucha y qué micrófono usa.</p>
+    <p><b>Medir ruido</b> estima el nivel que capta el micrófono durante 3, 10 o 30 segundos. Cuanto más negativo, más tranquila es la señal. La prueba es orientativa. Para comprobar el volumen de tu voz, pulsa «Probar mi voz» y lee una frase.</p>
+    <p><b>Si oyes la voz baja</b>, abre «Escuchar y elegir voz» en tus tomas. Prueba «Voz reforzada» o «Limpiar mi voz». La reforzada también sube el fondo. «Voz de ensueño» añade un brillo cálido después de la limpieza. Puedes comparar las voces desde el mismo punto con el reproductor.</p>
+    <p><b>Mis voces</b> agrupa tus personajes por obra. Elige un tipo de voz y combina rasgos en el taller. Puedes probar hasta 12 segundos antes de guardar. «Voz de personaje» cambia el sonido de toda la toma. Cada nueva versión conserva la anterior.</p>
+    <p><b>Si aparece «Oír posible corte»</b>, toca el aviso para escuchar esa zona. Cada pulsación pasa al siguiente aviso. Puede tratarse de una pausa digital. La aplicación no rellena palabras que falten.</p>
+    <p><b>Guardar en Drive.</b> En «Mis tomas guardadas» puedes poner nombre a un WAV y elegir la carpeta. Para guardar el audio editado, crea la copia WAV en el editor y toca «Guardar WAV editado en Drive».</p>
+    <p><b>Copias completas.</b> En «Mi biblioteca» entra en «Copias de seguridad». Pulsa «Guardar biblioteca en Drive» después de cada sesión. La copia incluye tomas y versiones WAV, personajes, ajustes de voz guardados, textos, documentos importados y capítulos .luz. Se reutilizan los archivos que ya están en la copia. Conserva junta la carpeta «Voz de Luz · Copias». También puedes descargar un .luzbib y guardarlo en privado.</p>
     <p><b>Abre tu audio</b> desde la carpeta de la grabadora. Si no aparece, <button class="link" id="browse">búscalo en Archivos</button>. Los formatos disponibles dependen del navegador.</p>
-    <p><b>Pulsa ▶ para escuchar.</b> Al abrir una grabación se aplican la limpieza y «Voz luminosa». Puedes desactivar el filtro en Ajustes para esa toma. Al guardar el capítulo se conserva tu elección. «Original» recupera el principio sin limpiar y «Mejorada» vuelve al montaje. Al cambiar, el contador puede variar para seguir en la misma frase. Mueve el dedo por la onda para ir a otra frase.</p>
+    <p><b>Pulsa ▶ para escuchar.</b> Al abrir una grabación externa, el editor aplica limpieza y «Voz luminosa». Las versiones con efectos del estudio se abren sin añadir más filtros. Puedes desactivar el filtro en Ajustes para esa toma. Al guardar el capítulo se conserva tu elección. «Original» recupera el principio sin limpiar y «Mejorada» vuelve al montaje. Al cambiar, el contador puede variar para seguir en la misma frase. Mueve el dedo por la onda para ir a otra frase.</p>
     <p><b>Revisar repeticiones</b> busca palabras y frases cercanas que suenan parecidas. Escucha «Ambos intentos» y «Así quedaría». Solo «Quitar el primer intento» corta la copia. «Conservar ambos» y cerrar mantienen el audio. Puedes deshacer los cortes en Recortar.</p>
     <p>La detección se hace en tu dispositivo. Puede señalar repeticiones intencionadas o pasar por alto palabras muy breves. Si falta un aviso, usa Recortar para marcar la frase. Los capítulos .luz también pueden incluir propuestas de corte revisadas a mano.</p>
     <p><b>En Ajustes</b> puedes desactivar «Limpiar el inicio» si prefieres conservar los primeros sonidos o «Suavizar respiraciones» si quieres mantenerlos como parte de tu interpretación. El editor solo acorta la espera inicial cuando detecta la voz con suficiente claridad.</p>
@@ -598,7 +603,7 @@ body:has(#vlrec:not([hidden])){overflow:hidden}
     <p>El editor reduce ruidos constantes y suaviza las pausas. Los sonidos que coinciden con la voz pueden seguir oyéndose. Para quitar una frase, marca sus dos extremos en Recortar.</p>
   </div>
 </details>
-<footer><span><svg class="ic" aria-hidden="true"><use href="#i-shield"/></svg> Procesamiento en tu dispositivo</span><span>Versión 0.7.2</span></footer>
+<footer><span><svg class="ic" aria-hidden="true"><use href="#i-shield"/></svg> Procesamiento en tu dispositivo</span><span>Versión 0.7.3</span></footer>
 </main>
 <dialog id="panel" aria-labelledby="heading">
   <div class="dhead"><h2 id="heading"></h2><button class="bare" id="close" aria-label="Cerrar"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg></button></div>
@@ -790,8 +795,8 @@ body:has(#vlrec:not([hidden])){overflow:hidden}
 <script>
 'use strict';
 /* Voz de Luz, edición local. Procesamiento mono por tramos, sin dependencias. */
-function motorDeLuz() {
-  const hz=44100, N=1024, H=N/2, L=H*72, step=441;
+function motorDeLuz(hz=44100) {
+  const N=1024, H=N/2, L=H*72, step=Math.round(hz/100);
   const clip=(x,l,h)=>Math.max(l, Math.min(h,x));
   const sCurve=v=>{v=clip(v,0,1);return v*v*(3-2*v)};
   const amp=d=>Math.pow(10,d/20), db=v=>20*Math.log10(Math.max(1e-8,v));
@@ -840,12 +845,12 @@ function motorDeLuz() {
       let total=0,bajas=0,altas=0;
       const tope=Math.min(x.length,i*step+step);
       buf.copyWithin(0,S);
-      for(let j=0,k=i*step;j<S;j++,k+=7){
+      for(let j=0;j<S;j++){const k=i*step+Math.floor(j*step/S),stride=i*step+Math.floor((j+1)*step/S)-k;
         let t=0;
-        for(let l=k,end=Math.min(k+7,tope);l<end;l++){
+        for(let l=k,end=Math.min(k+stride,tope);l<end;l++){
           const q=x[l];t+=q;altas+=(q-ult)*(q-ult);ult=q
         }
-        t/=7;
+        t/=stride;
         hp=.895*(hp+t-anterior);anterior=t;
         lp+=.47*(hp-lp);lp2+=.47*(lp-lp2);
         total+=hp*hp;bajas+=lp2*lp2;buf[3*S+j]=hp
@@ -1060,7 +1065,7 @@ function motorDeLuz() {
     }
     return out;
   }
-  // Voz luminosa · María. La misma curva de «Voz cercana» y el brillo
+  // Voz luminosa. La misma curva de «Voz cercana» y el brillo
   // selectivo de la prueba de 2:10. Las ventanas se alinean al original.
   const pasoLuz=63;
   function biquad(x,b0,b1,b2,a1,a2,atras=false){
@@ -1251,7 +1256,7 @@ function motorDeLuz() {
     }
     return salida;
   }
-  return {hz,L,nivelLuz,prepara,pcm,cabecera,rango,amp,clip,ventana};
+  return {hz,L,step,analiza,limpia,campana,nivelLuz,prepara,pcm,cabecera,rango,amp,clip,ventana};
 }
 
 /* Detector local de tomas repetidas. Compara el sonido, no transcribe ni interpreta el texto.
@@ -1486,6 +1491,30 @@ async function buscarRepeticiones(x,voz,piso,notifica){
 }
 
 const $=id=>document.getElementById(id);
+const vlData=(()=>{
+ const types=['Hombre','Mujer','Niño','Niña','Anciano','Anciana','Criatura fantástica','Narradora'];
+ const traits=['Dulce','Cálida','Firme','Autoritaria','Misteriosa','Inquietante','Rasgada','Frágil','Aterciopelada','Susurrante','Mágica','Robusta'];
+ const tones=['Muy grave','Grave','Equilibrada','Aguda','Muy aguda'],ages=['Infantil','Joven','Adulto','Mayor','Muy anciano'];
+ const params=['tone','age','amount','depth','resonance','magic'];
+ const level=(n,m=100)=>Number.isInteger(n)&&n>=0&&n<=m;
+ const txt=(s,n)=>typeof s==='string'&&s.length<=n;
+ function profile(p){
+  return p&&txt(p.name,70)&&txt(p.book,140)&&level(p.type,7)&&level(p.tone,4)&&level(p.age,4)
+    &&params.slice(2).every(k=>level(p[k]))&&Array.isArray(p.traits)&&p.traits.length<=12&&p.traits.every(t=>traits.includes(t))
+ }
+ function config(c){
+  return c&&['noise','breath','edges','balance','dream'].every(k=>level(c[k]))&&typeof c.protect==='boolean'&&level(c.gain,20)
+ }
+ function variant(v){
+  return v&&txt(v.name,96)&&Number.isSafeInteger(v.parent)&&v.parent>0&&['boost','clean','dream','character'].includes(v.mode)&&config(v.config)&&(v.mode==='character'?profile(v.profile):v.profile===null)
+ }
+ function meta(t){
+  return {...(t.variant?{variant:t.variant}:{}),...(Number.isFinite(t.floor)?{floor:t.floor}:{})}
+ }
+ const validFloor=v=>v===undefined||Number.isFinite(v)&&v>=-120&&v<=12;
+ return {types,traits,tones,ages,params,profile,config,variant,validFloor,meta}
+})();
+
 const motor=motorDeLuz(), {hz,L,clip,amp}=motor;
 const panel=$('panel'), PAUSE='<svg class="ic" aria-hidden="true"><use href="#i-pause"/></svg>', PLAY='<svg class="ic" aria-hidden="true"><use href="#i-play"/></svg>';
 const predeterminados=()=>({luminosa:true,intensidad:.92,vol:1,limpiarInicio:true,respiraciones:true,amb:'none',nivel:26,proteger:true,repetir:true,inicioFx:0});
@@ -1636,6 +1665,7 @@ async function abrir(f,registro=null){
     });
     const m=motor.prepara(x,ganancia);
     let config=predeterminados(),edicion=[[0,x.length]],amb=null;
+    if(f.vlProcessed)Object.assign(config,{luminosa:false,intensidad:0,limpiarInicio:false,respiraciones:false});
     if(registro){
       config=validarAjustes(registro.ajustes);
       if(registro.partes&&registro.partes.length){
@@ -1726,7 +1756,7 @@ async function empezar(){
   const ticket=++intento;
   try{
     if(!ctx||ctx.state==='closed')ctx=new (window.AudioContext||window.webkitAudioContext)();
-    if(ctx.state!=='running')await ctx.resume();
+    if(ctx.state!=='running')await ctx.resume();if(window.vlRoute)await window.vlRoute(ctx);
     if(ticket!==intento)return;
     const fin=limiteEscucha||dur;
     if(pos>=fin)pos=0;
@@ -2331,7 +2361,7 @@ async function escucharPrueba(corte){
   const k=turnoPrueba;
   try{
     if(!ctx||ctx.state==='closed')ctx=new (window.AudioContext||window.webkitAudioContext)();
-    if(ctx.state!=='running')await ctx.resume();
+    if(ctx.state!=='running')await ctx.resume();if(window.vlRoute)await window.vlRoute(ctx);
     if(k!==turnoPrueba)return;
     const {op,desde,hasta}=datosPrueba(z,corte);
     const buf=ctx.createBuffer(1,hasta-desde,hz);
@@ -2426,7 +2456,8 @@ async function stats(){
   const rows=await records(),more=await extras(),n=rows.reduce((s,r)=>s+capBlob(r).size,0)+more.reduce((s,r)=>s+pack(r).size,0);
   $('vCount').textContent=(rows.length+more.length)+' elementos';
   $('vSize').textContent=more.filter(d=>d.kind==='take').length+(more.filter(d=>d.kind==='take').length===1?' toma WAV · ':' tomas WAV · ')+bytes(n);
-  $('vInfo').textContent=rows.length+' versiones .luz · '+more.filter(d=>d.kind==='chapter').length+' textos y borradores · '+more.filter(d=>d.kind==='source').length+' documentos originales. Guarda antes los cambios del editor.';
+  const num=k=>more.filter(d=>d.kind===k).length;
+  $('vInfo').textContent=['Capítulos .luz · '+rows.length,'Textos y borradores · '+num('chapter'),'Documentos · '+num('source'),'Perfiles de voz · '+num('voice'),'Ajustes de voz · '+num('preferences')].join('   /   ')+'. Guarda antes los cambios del editor.';
 }
 const hex=b=>Array.from(new Uint8Array(b),n=>n.toString(16).padStart(2,'0')).join('');
 async function hash(blob){return hex(await crypto.subtle.digest('SHA-256',await blob.arrayBuffer()))}
@@ -2523,7 +2554,7 @@ async function preview(index,getBlob,from){
     const blob=await getBlob(item);guard(blob.size===item.size&&await hash(blob)===item.sha);
     const extra=await unpack(blob,true);
     if(extra){
-      const name=extra.kind==='take'?'Tomas originales WAV':extra.kind==='source'?'Documentos originales':'Manuscritos y versiones';
+      const name=extra.kind==='voice'?'Voces de personajes':extra.kind==='preferences'?'Ajustes de voz':extra.kind==='take'?(extra.variant?'Versiones de audio':'Tomas originales WAV'):extra.kind==='source'?'Documentos originales':'Manuscritos y versiones';
       entries.push({extra,sha:item.sha});stories.set(name,(stories.get(name)||0)+1);continue
     }
     const reg=await parseChapter(blob);
@@ -2565,7 +2596,7 @@ async function merge(items){
 action('vConfirm',async()=>{
   if(!prepared)return;
   msg('Comparando con tu biblioteca…');
-  const total=prepared.length,n=await mergeAll(prepared);refresh();
+  const total=prepared.length,n=await mergeAll(prepared);refresh();if(n)await fillSingle('');
   await stats();msg(n?'Restauración completa. '+(n===1?'Se añadió 1 elemento':'Se añadieron '+n)+'. Ya tenías '+(total-n)+'.':'Todos los elementos ya estaban guardados. No se han duplicado.')
 });
 $('vBack').onclick=()=>{refresh();biblioteca()};
@@ -2998,7 +3029,7 @@ taller=(()=>{
 async function extras(){
  const docs=await taller.docs(),takes=await recorder.list();
  docs.sort((a,b)=>Number(!!a.originalKey)-Number(!!b.originalKey));takes.sort((a,b)=>Number(!!a.originalId)-Number(!!b.originalId));
- return [...docs,...takes.map(t=>({kind:'take',updated:t.originalId||t.id,rate:t.rate,seconds:t.seconds,link:t.link||null,blob:t.blob}))]
+ return [...docs,...takes.map(t=>({kind:'take',updated:t.originalId||t.id,rate:t.rate,seconds:t.seconds,link:t.link||null,...vlData.meta(t),blob:t.blob}))]
 }
 function pack(x){
  const {blob,key,originalKey,mime,...data}=x;
@@ -3020,9 +3051,15 @@ async function unpack(b,copy=false){
   guard(validID(cid)&&validID(key)&&(draft?key==='d-'+cid:!key.startsWith('d-'))&&str(book,140)&&str(title,140)&&str(text,4000000)&&Number.isInteger(num)&&num>0&&num<=99999&&typeof draft==='boolean'&&8+n===b.size);
   return {...data}
  }
+ if(kind==='voice'||kind==='preferences'){
+  guard(validID(key)&&!key.startsWith('d-')&&8+n===b.size&&mime==='');
+  guard(kind==='voice'?vlData.profile(data.profile)&&book===data.profile.book&&data.profile.name.trim():vlData.config(data.config));
+  return {...data}
+ }
  guard(8+n<b.size);
  let blob=b.slice(8+n,b.size,mime);
  if(kind==='take'){
+  guard(vlData.validFloor(data.floor)&&(data.variant===undefined||vlData.variant(data.variant)));
   guard(Number.isInteger(rate)&&rate>=8000&&rate<=192000&&Number.isFinite(seconds)&&seconds>=0&&Math.round(seconds*rate)*2+44===blob.size);
   guard(!link||validID(link.cid)&&str(link.book,140)&&str(link.chapter,165));
   const wav=await blob.slice(0,44).arrayBuffer(),dv=new DataView(wav);
@@ -3042,7 +3079,7 @@ async function mergeAll(items){
   known.add(sha);
   if(d.kind==='take'){
    let id=d.updated;while(ids.has(id))id++;
-   ids.add(id);recs.push({id,originalId:d.updated,blob:d.blob,rate:d.rate,seconds:d.seconds,link:d.link})
+   ids.add(id);recs.push({id,originalId:d.updated,blob:d.blob,rate:d.rate,seconds:d.seconds,link:d.link,...vlData.meta(d)})
   }else{
    const row={...d};delete row.mime;delete row.originalKey;
    if(keys.has(d.key)){row.originalKey=d.key;row.key=crypto.randomUUID()}
@@ -3099,7 +3136,7 @@ async function fillSingle(key){
  if(salida)choices.push(external(salida,'mix',defaults[2],capitulo?.historia||toma?.f?.vl?.book,capitulo?.capitulo||toma?.f?.vl?.chapter));
  for(const t of takes.reverse()){
   const dt=new Date(t.id).toISOString().slice(0,19).replaceAll(':','-');
-  choices.push({key:'take:'+t.id,category:defaults[1],book:t.link?.book,chapter:t.link?.chapter,caption:'Toma · '+(t.link?.chapter||'Libre')+' · '+taller.when(t.id),blob:t.blob,ext:'.wav',name:(t.link?.chapter||'Toma')+' '+dt})
+  choices.push({key:'take:'+t.id,category:defaults[t.variant?2:1],book:t.link?.book,chapter:t.link?.chapter,caption:(t.variant?.name||'Toma')+' · '+(t.link?.chapter||'Libre')+' · '+taller.when(t.id),blob:t.blob,ext:'.wav',name:(t.variant?.name||t.link?.chapter||'Toma')+' '+dt})
  }
  for(const d of chapters)choices.push({key:'chapter:'+d.cid,category:defaults[0],book:d.book,chapter:taller.label(d),name:taller.label(d),ext:'.txt',caption:'Texto · '+taller.book(d)+' · '+taller.label(d),text:d.text});
  for(const d of docs.filter(d=>d.kind==='source'))choices.push(external(new File([d.blob],d.name,{type:d.blob.type}),d.key,defaults[0],d.book));
@@ -3210,26 +3247,153 @@ action('oneUpload',async()=>{
 @media(max-height:680px){#vlrec:not([hidden]){gap:2px;padding:5px 8px}#vlrec summary{min-height:35px}#vlrec #vlpace{margin:0}#vlrec #vlLink{max-height:1.4em}#vlrec #vlread{padding:10px}}
 </style>
 <dialog id="vlreview" aria-labelledby="vlheading">
- <h2 id="vlheading">Revisa tu toma</h2>
+ <div class="row"><h2 id="vlheading">Revisa tu toma</h2><button id="vlexitReview" class="bare light" aria-label="Volver sin descartar">×</button></div>
  <p id="vllength"></p>
- <div id="vlcompare"><button id="vlboost" aria-pressed="true">Voz reforzada</button><button id="vlplain" aria-pressed="false">Original</button></div>
+ <div id="vlcompare" aria-label="Elige cómo escuchar">
+  <button id="vlplain" aria-pressed="true">Original</button>
+  <button id="vlboost" aria-pressed="false">Voz reforzada</button>
+  <button id="vlclean" aria-pressed="false">Limpiar mi voz</button>
+  <button id="vldream" aria-pressed="false"><span aria-hidden="true">✧</span> Voz de ensueño</button>
+  <button id="vlcharacter" aria-pressed="false">Voz de personaje</button>
+ </div>
+ <div id="vlroles" hidden>
+  <label for="vlrole">Mis voces</label>
+  <select id="vlrole"></select>
+  <button id="vlcustom" class="light">Abrir el taller de las voces</button>
+  <p>La voz se aplica a la toma completa.</p>
+ </div>
+ <div id="vlcontrolGain" hidden><label for="vlgain">Refuerzo <output id="vldb"></output></label><input id="vlgain" type="range" min="0" max="20" value="10" step="1"></div>
+ <div id="vlcontrolDream" hidden><label for="vlglow">Intensidad de ensueño <output id="vlglowValue"></output></label><input id="vlglow" type="range" min="0" max="100" step="5" value="65"></div>
  <audio id="vlaudition" controls preload="metadata"></audio>
- <p id="vlwarn" role="status"></p>
+ <p id="vlwarn" role="status"></p><p id="vlprogress" role="status"></p>
+ <button id="vlcancelFx" class="light" hidden>Cancelar efecto</button>
  <button id="vlgap" class="light" hidden></button>
- <details id="vlmore"><summary>¿No se oye?</summary>
+ <details id="vltweak"><summary>Personalizar la limpieza</summary>
+  <p>Se usa en Voz limpia, Ensueño y Personaje. Las pausas entre frases mantienen su duración.</p>
+  <div id="vlcontrols"></div>
+  <label class="vlCheck"><input id="vlprotect" type="checkbox" checked>Proteger pausas naturales</label>
+  <p>Deja más margen al inicio y al final y suaviza menos las respiraciones.</p>
+  <button id="vlapplyClean" class="primary">Escuchar con estos ajustes</button>
+  <button id="vlremember" class="light">Guardar mis ajustes</button>
+  <button id="vldefaults" class="text">Volver a los ajustes iniciales</button>
+  <p id="vlprefNote" role="status"></p>
+ </details>
+ <div id="vlversion" hidden>
+  <label for="vlnickname">Nombre de la versión</label>
+  <input type="text" maxlength="96" id="vlnickname" autocomplete="off">
+  <button id="vlsaveCopy" class="primary">Guardar como versión nueva</button>
+  <a id="vlrendered" download>Descargar esta versión WAV</a>
+ </div>
+ <p id="vlsavedNote" role="status"></p>
+ <details id="vlmore"><summary>Descargas y otra forma de escuchar</summary>
   <p id="vlhelp">Comprueba el volumen multimedia del móvil y la salida de auriculares. También puedes probar este otro reproductor.</p>
   <button class="light" id="vlalternate">Escuchar de otra forma</button>
-  <a id="vlcopy" download>Descargar copia reforzada</a>
+  <a id="vlcopy" download hidden>Descargar copia reforzada</a>
   <a id="vloriginal" download>Descargar original WAV</a>
  </details>
  <div id="vldecide">
-  <button id="vlkeep" class="primary">Guardar toma</button>
+  <button id="vlkeep" class="primary">Guardar original</button>
   <button id="vlagain" class="light">Descartar y volver a grabar</button>
   <button id="vldrop" class="text">Descartar toma</button>
   <p id="vlsafe"></p>
  </div>
  <button class="light" id="vlback">Volver</button>
 </dialog>
+<dialog id="vlwork" aria-labelledby="vlworkTitle">
+ <div class="dhead"><h2 id="vlworkTitle">Mis voces</h2><button class="bare light" id="vlworkClose" aria-label="Cerrar el taller">×</button></div>
+ <div id="vlworkBody">
+  <section id="vlcasting">
+   <p>Guarda una voz para cada personaje y úsala en otros capítulos.</p>
+   <button id="vlnewRole" class="primary">＋ Crear personaje</button>
+   <div id="vlcards"></div>
+  </section>
+  <section id="vldesigner" hidden>
+   <button id="vlshowList" class="text">‹ Mis voces</button>
+   <div class="vlFields">
+    <div><label for="vlname">Personaje</label><input id="vlname" type="text" maxlength="70" placeholder="Nombre"></div>
+    <div><label for="vlbook">Obra</label><input id="vlbook" list="vlbooks" type="text" maxlength="140" placeholder="Mis voces"><datalist id="vlbooks"></datalist></div>
+   </div>
+   <label for="vltype">Tipo de voz</label><select id="vltype"></select>
+   <label for="vltone">Tono <output id="vltoneVal"></output></label><input type="range" min="0" max="4" step="1" value="2" id="vltone">
+   <label for="vlage">Edad aparente <output id="vlageVal"></output></label><input type="range" min="0" max="4" step="1" value="2" id="vlage">
+   <div class="vlLabel" id="vltraitTitle">Rasgos de la voz</div><div id="vltraits" role="group" aria-labelledby="vltraitTitle"></div>
+   <label for="vlamount">Intensidad <output id="vlamountVal"></output></label><input type="range" min="0" max="100" step="1" value="58" id="vlamount"><div class="row"><small>Sutil</small><small>Intensa</small></div>
+   <details id="vladvanced"><summary>Ajustes avanzados</summary>
+    <label for="vldepth">Profundidad <output id="vldepthVal"></output></label><input type="range" min="0" max="100" step="1" value="50" id="vldepth">
+    <label for="vlresonance">Resonancia <output id="vlresonanceVal"></output></label><input type="range" min="0" max="100" step="1" value="50" id="vlresonance">
+    <label for="vlmagic">Efecto mágico <output id="vlmagicVal"></output></label><input type="range" min="0" max="100" step="1" value="0" id="vlmagic">
+   </details>
+   <div id="vlsampleBox">
+    <label for="vlsourceTake">Prueba con tu voz</label><select id="vlsourceTake"></select>
+    <button id="vltestRole" class="light">▷ Escuchar prueba de voz</button>
+    <audio id="vlsample" controls hidden></audio>
+    <p id="vlsampleInfo" role="status"></p>
+   </div>
+   <button id="vlsaveRole" class="primary">Guardar personaje</button>
+   <button id="vluseRole" class="light">Aplicar a la toma completa</button>
+   <p id="vlroleStatus" role="status"></p>
+  </section>
+ </div>
+</dialog>
+<style>#vlreview,#vlwork{background:linear-gradient(145deg,#322640,#1d172b 52%);border-radius:1.55rem;border:1px solid #625174;overscroll-behavior:contain}
+#vlreview{width:min(30rem,96vw);padding:1rem}
+#vlreview #vlcompare{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.37rem}
+#vlreview #vlcompare button{font-size:.87rem;font-weight:600;line-height:1.25;gap:.22rem;padding:.38rem .18rem;margin:0;color:#e8dbf9}
+#vlreview #vlcompare button[aria-pressed=true]{color:#ffe2a8;border-color:#ffc878;background:#4b374b}
+#vlreview #vlcharacter{grid-column:1/-1}
+#vlreview #vlwarn,#vlreview #vlprogress,#vlreview #vlsavedNote,#vlroleStatus{font-size:.87rem;color:#ffe1a0}
+#vlreview #vlwarn:empty,#vlreview #vlprogress:empty,#vlreview #vlsavedNote:empty{display:none}
+#vlreview label,#vlwork label,.vlLabel{font-size:.91rem;margin:.75rem 0 .24rem;font-weight:600}
+#vlreview audio{margin:.75rem 0 .4rem}
+#vlreview a{overflow-wrap:anywhere;min-height:44px}
+#vlreview #vlversion{border:1px solid #625075;border-radius:1rem;padding:.15rem .72rem .2rem;margin:.45rem 0;background:#31243f}
+#vlreview #vlversion input{margin-bottom:.2rem}
+#vlreview details,#vlwork details{margin:.45rem 0;border-block:1px solid #4d405d}
+#vlreview details[open],#vlwork details[open]{padding-bottom:.55rem}
+#vlreview #vltweak>summary,#vlreview #vlmore>summary,#vlwork summary{font-weight:bold;font-size:.92rem;line-height:1.28;min-height:46px;color:var(--gold)}
+#vlreview #vlcontrols>div{border-bottom:1px solid #4b3b58;padding:.2rem 0}
+#vlreview .vlCheck{display:flex;align-items:center;gap:.6rem;min-height:38px;margin:.2rem 0}
+#vlreview .vlCheck output{margin-left:auto;font-size:.85rem}
+#vlreview #vlcontrols input[type=range]:disabled{display:none}
+#vlreview #vlcost,#vlreview #vllength,#vlreview #vltweak p,#vlwork p,#vlwork small{font-size:.86rem;color:#d4c7e1;line-height:1.4;margin:.46rem 0;overflow-wrap:anywhere}
+#vlreview select,#vlwork select{display:block;width:100%;max-width:100%;background:#151122;color:var(--ink);border:1px solid #705781;border-radius:.72rem;min-height:46px;font:inherit;padding:.45rem .7rem}
+#vlwork{width:min(32rem,96vw);max-height:94dvh}
+#vlwork .dhead{justify-content:space-between;padding:.55rem .95rem}
+#vlwork .dhead h2{font-size:clamp(1.15rem,5.6vw,1.52rem)}
+#vlworkClose{font-size:1.65rem;line-height:1}
+#vlworkBody{padding:.35rem 1rem 1.15rem;overflow:auto;overscroll-behavior:contain}
+#vlworkBody button{width:100%;margin:.3rem 0}
+#vlworkBody #vlshowList{justify-content:flex-start;padding:0;min-height:36px;margin:0;color:#fcdc9d}
+#vlworkBody .vlFields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.55rem}
+#vlworkBody .vlFields label{margin-top:.25rem}
+#vlworkBody #vltraits{display:flex;flex-wrap:wrap;gap:.35rem}
+#vlworkBody #vltraits button{width:auto;flex-grow:1;margin:0;padding:.46rem .6rem;font-size:.845rem;min-height:40px;border-radius:2rem;color:#ddd1ea;background:#30243e;border:1px solid #624b76;font-weight:500}
+#vlworkBody #vltraits button[aria-pressed=true]{background:#513b52;color:#ffdfa3;border-color:#f8cc83}
+#vlworkBody #vltraits button[aria-pressed=true]::before{content:'✓'}
+#vlworkBody #vlsampleBox{padding:.02rem .78rem .45rem;border:1px solid #604b75;background:#2c223b;border-radius:1rem;margin:.65rem 0}
+#vlworkBody #vltestRole{margin:.65rem 0 .2rem}
+#vlworkBody audio{width:100%;margin-top:.4rem}
+#vlcards h3{margin:1rem 0 .55rem;font:1.22rem var(--display);color:var(--gold);overflow-wrap:anywhere}
+#vlcards button{display:flex;justify-content:space-between;gap:.55rem;text-align:left;padding:.8rem;background:#382b46;border:1px solid #58486a}
+#vlcards button span{min-width:0;overflow-wrap:anywhere}
+#vlcards button small{display:block;margin:.15rem 0 0;font-weight:400}
+#vlcards button b{color:#ffe4ae;flex:none;font-size:1.25rem}
+#vlworkBody #vlroleStatus,#vlworkBody #vlsampleInfo{color:#ffdc9e}
+#vlwork small{margin:0}
+#vlworkBody #vladvanced>summary:after{content:'＋';margin-left:auto}
+#vlworkBody #vladvanced[open]>summary:after{content:'−'}
+@media (max-width:345px){#vlreview{padding:.9rem .7rem}#vlreview #vlcompare button{font-size:.82rem}#vlworkBody{padding-inline:.72rem}}
+#vlreview,#vlwork{margin-inline:auto}
+#vlreview #vlheading{overflow-wrap:anywhere}
+#vlreview #vlmore{border-top:0;margin-top:0}
+#vlreview #vlversion~#vlmore{border-top:1px solid #4d405d}
+#vlreview #vlversion[hidden]~#vlmore{border-top:0}
+#vlreview #vltweak{margin-bottom:0}
+#vlwork label[for=vlsourceTake]{margin-bottom:.5rem}
+@media(max-width:520px){#vlwork,#vlreview{width:100%;border-radius:1.55rem 1.55rem 0 0;padding-bottom:max(.45rem,env(safe-area-inset-bottom))}}
+#vlreview #vlexitReview{align-self:flex-start;width:42px;height:42px;min-height:42px;min-width:42px;margin:0 0 0 .45rem;font-size:1.55rem;font-weight:400}
+#vlreview #vllength{margin:.25rem 0 .75rem}
+</style>
 <style>
 #vlrec #vlsettings label.vlPref{display:flex;align-items:center;font-weight:400;font-size:.94rem;gap:.7rem;min-height:44px;margin:0;padding:4px}
 #vlrec .vlPref input{accent-color:var(--gold)}
@@ -3249,17 +3413,119 @@ action('oneUpload',async()=>{
  </div>
  <button type="button" class="light" id="vlcancelCue" autofocus>Cancelar</button>
 </dialog>
-<section id="vlrec" hidden><div id="vlhead"><h2>Estudio de grabación</h2><button id="vlclose">Cerrar</button></div><div id="vlLink"></div><details id="vlsettings"><summary>Manuscrito y ajustes de lectura</summary>
-<label class="vlPref"><input type="checkbox" id="vlcountIn" checked>Cuenta atrás de 3 segundos</label>
-<label class="vlPref"><input type="checkbox" id="vlautoText" checked>Mover el texto al empezar a grabar</label><button id="vlpick">Elegir capítulo</button><button id="vlfree">Lectura libre</button><textarea id="vltext" rows="4" placeholder="Pega aquí el texto de tu capítulo"></textarea><div id="vlfontrow"><span>Tamaño de letra</span><button id="vlminus" type="button" aria-label="Reducir letra">A−</button><output id="vlsize">24</output><button id="vlplus" type="button" aria-label="Aumentar letra">A+</button></div><p>WAV mono sin filtros añadidos. Mantén la aplicación abierta durante la toma.</p></details><div id="vlread" tabindex="0"></div><div id="vltransport">
+<style>#spaces{grid-template-columns:repeat(5,minmax(0,1fr))}
+#spaces button{font-size:clamp(.65rem,3vw,.93rem)}
+#vlrec #vlribbon{display:flex;align-items:center;justify-content:space-between;gap:.45rem;min-height:1.55rem;flex:none}
+#vlrec #vlLink{color:#ebdaba;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;line-height:1.45}
+#vlrec #vlrecMark{font-size:.87rem;font-weight:bold;color:#ff9f9e;white-space:nowrap}
+#vlrec:not([hidden]){padding-top:max(8px,env(safe-area-inset-top));gap:4px}
+#vlrec :is(#vlprep,#vlsettings,#vlsaved){border-block:1px solid #554363}
+#vlrec #vlprep{border-radius:14px;border:1px solid #625075;background:#342843}
+#vlrec #vlprep>summary{padding:5px .72rem;font-size:.96rem;gap:.4rem}
+#vlprep summary span{flex:1;display:flex;gap:.5rem;align-items:center}
+#vlrec #vlbadge{font-size:.76rem;color:#d4c6de}
+#vlrec #vlsettings{border-top:none}
+#vlrec :is(#vlprep,#vlsettings,#vlsaved)[open]{max-height:none;overflow:visible}
+#vlrec:has(details[open]) #vlread,#vlrec:has(details[open]) :is(#vltools,#vlscrollbar),#vlrec:has(#vlsaved[open]) #vltransport,#vlrec:has(#vlprep[open]) :is(#vlsettings,#vlsaved,#vlpending){display:none}
+#vlrec:has(#vlprep[open]) #vlprep,#vlrec:has(#vlsaved[open]) #vlsaved{flex:1 1 auto;min-height:140px;overflow:auto;overscroll-behavior:contain}
+#vlrec #vlprep[open]>summary{position:sticky;top:0;z-index:1;background:#342843;border-bottom:1px solid #5d4869}
+#vlrec .vlInside{padding:0 .78rem .75rem}
+#vlrec #vlprep label{font-size:.94rem;margin:.75rem 0 .25rem}
+#vlrec #vlprep .vlPref{font-weight:400;display:flex;gap:.68rem;align-items:center;min-height:42px;margin:.2rem 0}
+#vlrec #vlprep p,#vlrec #vlsettings p{color:#d8cde4;font-size:.84rem;margin:.48rem 0;overflow-wrap:anywhere}
+#vlrec #vlprep select{font:inherit;max-width:100%;border:1px solid #79648c;border-radius:.72rem;color:var(--ink);height:46px}
+#vlrec #vlprep button{width:100%;margin:.22rem 0;background:#453557;color:#ffe4ae;min-height:44px;border:1px solid #826898}
+#vlrec #vlprep #vlnoise,#vlrec #vlprep #vldoneSetup{background:linear-gradient(115deg,#ffe4b3,#edc487);color:#28192b}
+#vlrec .vlBlock{background:#21192c;padding:.1rem .75rem .75rem;border-radius:.9rem;margin:.85rem 0}
+#vlrec #vlroom,#vlrec #vlvoiceLevel{padding:.75rem;background:#3c2d4d;color:#ffe6b7;border-radius:.8rem;margin:.4rem auto;font-size:.94rem;white-space:pre-line}
+#vlrec #vlroom b,#vlrec #vlvoiceLevel b{font-size:1.07rem;display:block;margin-bottom:.3rem}
+#vlrec #vlprep [data-tone="ok"] b,#vlrec #vlbadge[data-tone="ok"]{color:#a7e6bf}
+#vlrec #vlprep [data-tone="mid"] b,#vlrec #vlbadge[data-tone="mid"]{color:#ffdb93}
+#vlrec #vlprep [data-tone="bad"] b,#vlrec #vlbadge[data-tone="bad"]{color:#ffb1b1}
+#vlrec #vltext{min-height:24dvh;font-size:1rem}
+#vlrec #vltools,#vlrec #vlfontrow,#vlrec #vlpace{display:flex;justify-content:space-between;align-items:center;flex-wrap:nowrap;gap:3px;margin:0}
+#vlrec #vltools{margin:.12rem 0}
+#vlrec #vltools button{min-width:42px;width:clamp(42px,12vw,58px);height:44px;padding:0;margin:0;border-radius:22px;line-height:1;color:#ffdfaa}
+#vlrec #vltools output{display:block;color:#ffdda0;font-size:.9rem;min-width:2.1rem;text-align:center;line-height:1.1}
+#vlrec #vlpace span{font-size:.71rem;color:var(--mute)}
+#vlrec #vlpace div{display:block;text-align:center;min-width:3.65rem;line-height:1.18}
+#vlrec #vlscrollbar button{background:transparent;border:0;color:#e6d9fc;min-height:40px;margin:0}
+#vlrec #vlscrollbar #vlscroll[aria-pressed=true]{color:var(--gold)}
+#vlrec #vlbuttons button{margin:0;min-height:48px;font-size:1rem;border-radius:15px}
+#vlrec #vlbuttons #vlstart{background:linear-gradient(115deg,#ffe4b3,#efbf77);color:#28192b!important;border-color:#efbf77}
+#vlrec #vlbuttons #vlstop{background:#642e40;color:#ffe1de;border-color:#a75362}
+#vlrec:not(.reading) :is(#vlpause,#vlstop),#vlrec.reading :is(#vlhead,#vlprep,#vlsettings,#vlsaved,#vlpending,#vlstart){display:none}
+#vlrec #vldisplay{margin:.15rem .12rem .45rem}
+#vlrec:not(.reading) #vldisplay #vlmeter,#vlrec:not(.reading) #vldisplay #vllevel,#vlrec:not(.reading) #vltimer{display:none}
+#vlrec.reading #vldisplay{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:.6rem;align-items:center}
+#vlrec.reading #vlstatus{grid-column:1/-1;color:#ffcc97}
+#vlrec.reading #vlstatus:empty{display:none}
+#vlrec.reading #vltimer{grid-row:auto;grid-column:auto}
+#vlrec.reading #vllevel{font-size:.8rem;font-variant-numeric:tabular-nums}
+#vlrec.reading #vlmeter{height:10px;mask-image:repeating-linear-gradient(90deg,black 0 5px,transparent 5px 8px)}
+#vlrec.reading #vlread{min-height:70px;padding:.62em .52em;color:#fff4e3}
+#vlrec.reading #vlread:empty:after{content:"Lectura libre";font:400 1.25rem var(--display);opacity:.7}
+#vlrec #vltakes>div{background:#241c31;border:1px solid #514260;border-radius:1rem;padding:.7rem;margin:.7rem 0}
+#vlrec #vltakes>div p{margin:0 0 .55rem}
+#vlrec #vltakes audio{display:block;margin:.6rem 0}
+@media(min-width:660px){#vlrec:not([hidden]){padding-inline:max(4vw,calc((100vw - 54rem)/2))}#vlrec #vlprep .vlInside{max-width:36rem;margin:auto}}
+@media(max-height:500px) and (min-width:550px){#vlrec.reading #vltransport{display:grid;grid-template-columns:1.1fr 1fr;gap:.5rem}#vlrec.reading #vldisplay{margin:0}#vlrec.reading #vltools{margin:0}}
+@media(max-width:340px){#vlrec #vltools button{min-width:38px;width:38px}#vlrec #vltools output{min-width:1.65rem}#vlrec #vlprep>summary{font-size:.85rem}}
+#vlrec #vltools output{float:none;margin:0}
+#vlrec #vltools #vlpace span{display:block}
+#vlrec #vlprep .vlInside :is(#vlvoiceLevel,#vlroom){scroll-margin-top:64px}
+#vlrec #vltakes>div p{line-height:1.46}
+#vlrec .vlInside button#vlcancelTest{border-color:#c59693;color:#ffd9cf}
+#vlrec .vlInside :is(#vlnoise,#vltestMic):disabled{display:none}
+#vlrec #vlprep>summary span{font-weight:bold}
+#vlrec :is(#vlhead,#vlribbon,#vltransport){min-width:0}
+#vlrec #vlhead h2{flex:1}
+#vlrec #vlribbon #vlLink{min-width:0;text-overflow:ellipsis}
+#vlrec.reading #vlribbon #vlLink{color:var(--gold)}
+#vlrec:not(.reading) #vlstatus{grid-column:1/-1}
+#vlrec #vltakes .vlListen{font-weight:700}
+</style>
+<section id="vlrec" hidden><div id="vlhead"><h2>Estudio de grabación</h2><button id="vlclose">Cerrar</button></div><div id="vlribbon"><div id="vlLink"></div><span id="vlrecMark"></span></div>
+<details id="vlprep" name="vlsetup">
+ <summary><span><svg class="ic" aria-hidden="true"><use href="#i-wave"/></svg> Preparar grabación</span><small id="vlbadge"></small></summary>
+ <div class="vlInside">
+  <label for="vlinput">Micrófono</label>
+  <select id="vlinput"><option value="">Selección automática</option></select>
+  <p id="vlinfoMic">El móvil elige el micrófono disponible.</p>
+  <button id="vlscan">Detectar dispositivos</button>
+  <label for="vloutput">Escuchar por</label>
+  <select id="vloutput"><option value="">Salida del sistema</option></select>
+  <p id="vlinfoOut">El móvil decide la salida de sonido.</p>
+  <button id="vlchooseOut" hidden>Elegir otra salida</button>
+  <div class="vlBlock">
+   <label for="vlseconds">Ruido ambiental</label>
+   <select id="vlseconds"><option value="3">3 s · Rápida</option><option value="10" selected>10 s · Recomendada</option><option value="30">30 s · Detallada</option></select>
+   <p>Guarda silencio durante la medición. Es opcional y no se graba.</p>
+   <button id="vlnoise">Medir ruido</button>
+   <div id="vlroom" role="status" hidden></div>
+   <button id="vltestMic">Probar mi voz · 5 s</button>
+   <div id="vlvoiceLevel" role="status" hidden></div>
+   <button id="vlcancelTest" hidden>Cancelar prueba</button>
+  </div>
+  <label class="vlPref"><input type="checkbox" id="vlcountIn" checked>Cuenta atrás de 3 segundos</label>
+  <label class="vlPref"><input type="checkbox" id="vlautoText" checked>Mover el texto al empezar a grabar</label>
+  <p>Tu original se graba en WAV mono. Deja la app abierta. Máximo 10 minutos por toma.</p>
+  <button id="vldoneSetup">Volver a la lectura</button>
+ </div>
+</details>
+<details id="vlsettings" name="vlsetup"><summary>Manuscrito</summary>
+<button id="vlpick">Elegir capítulo</button><button id="vlfree">Lectura libre</button><textarea id="vltext" rows="4" placeholder="Pega aquí el texto de tu capítulo"></textarea><p>También puedes elegir un capítulo desde Mi biblioteca.</p></details><div id="vlread" tabindex="0" aria-label="Texto para narrar"></div>
+<div id="vltransport">
+ <div id="vltools">
+  <div id="vlfontrow"><button id="vlminus" type="button" aria-label="Reducir letra">A−</button><output id="vlsize" aria-label="Tamaño de letra">24</output><button id="vlplus" type="button" aria-label="Aumentar letra">A+</button></div>
+  <div id="vlpace"><button id="vlslower" aria-label="Leer más despacio">−</button><div><span>Velocidad</span><output id="vlspeed" aria-live="polite"></output></div><button id="vlfaster" aria-label="Leer más rápido">+</button></div>
+ </div>
  <div id="vlscrollbar"><button id="vlscroll" aria-pressed="false">Mover texto</button><button id="vlreset">Inicio del texto</button></div>
- <div id="vlpace"><span>Velocidad</span><div><button id="vlslower" aria-label="Leer más despacio">−</button><output id="vlspeed" aria-live="polite"></output><button id="vlfaster" aria-label="Leer más rápido">+</button></div></div>
  <div id="vldisplay"><div id="vlstatus" role="status">Micrófono apagado</div><meter id="vlmeter" aria-label="Nivel del micrófono" min="0" max="1" value="0"></meter><div id="vllevel">Nivel · —</div><div id="vltimer">00:00</div></div>
- <div id="vlbuttons"><button id="vlstart">● Grabar</button><button id="vlpause" disabled>Pausar</button><button id="vlstop" disabled>Detener</button></div>
- <button id="vlnoise">Medir ruido (3 s)</button>
+ <div id="vlbuttons"><button id="vlstart">● Grabar</button><button id="vlpause" disabled>Pausar</button><button id="vlstop" disabled>■ Detener</button></div>
 </div>
 <button id="vlpending" hidden>Revisar toma pendiente</button>
-<details id="vlsaved"><summary>Tomas guardadas en este dispositivo</summary><p>Las tomas guardadas se incluyen en la próxima copia de seguridad. También puedes guardar un WAV por separado.</p><div id="vltakes"></div></details></section>
+<details id="vlsaved" name="vlsetup"><summary>Mis tomas guardadas</summary><p>Las tomas guardadas se incluyen en la próxima copia de seguridad. También puedes guardar un WAV por separado.</p><div id="vltakes"></div></details></section>
 <script>
 (()=>{'use strict';const q=id=>document.getElementById('vl'+id);let ctx,stream,node,source,mute,mode='idle',chunks=[],count=0,rate=48000,noise=[],scroll=false,last=0,offset=0,db;const status=t=>q('status').textContent=t;const dbp=new Promise((resolve,reject)=>{const r=indexedDB.open('voz-luz-recorder-01',1);r.onupgradeneeded=()=>r.result.createObjectStore('takes',{keyPath:'id'});r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error)});dbp.catch(()=>{});
 function store(t){return dbp.then(d=>new Promise((res,rej)=>{const tx=d.transaction('takes','readwrite');tx.objectStore('takes').add(t);tx.oncomplete=res;tx.onerror=()=>rej(tx.error);tx.onabort=()=>rej(tx.error)}))}async function list(){const d=await dbp;return new Promise((res,rej)=>{const r=d.transaction('takes').objectStore('takes').getAll();r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)})}
@@ -3280,6 +3546,221 @@ async function provisional(action,arg){
   tx.oncomplete=()=>ok(req.result);tx.onabort=()=>no(tx.error)
  })
 }
+// Runs in a disposable local Worker. The input Blob is immutable.
+// Fold 10 ms envelopes, FFT noise reduction and character processing into one PCM render.
+function voiceWorker(){
+ const db=x=>20*Math.log10(Math.max(1e-8,x)),amp=x=>10**(x/20),clamp=(v,l,h)=>Math.max(l,Math.min(v,h));
+ function analyze(pcm,sr){
+  let peak=0,power=0,zeros=0;const gaps=[],window=Math.round(.032*sr),min=.028*sr;
+  for(let i=0;i<pcm.length;i++){
+   const y=pcm[i];peak=Math.max(peak,Math.abs(y));power+=y*y;
+   if(y===0){zeros++;continue}
+   if(zeros>=min&&i-zeros>=window&&i+window<pcm.length&&gaps.length<50){
+    let before=0,after=0;
+    for(let k=0;k<window;k++){before+=pcm[i-zeros-1-k]**2;after+=pcm[i+k]**2}
+    if(Math.min(before,after)>window*12**2)gaps.push({at:(i-zeros)/sr,ms:Math.round(zeros*1000/sr)})
+   }
+   zeros=0
+  }
+  const rms=Math.sqrt(power/Math.max(1,pcm.length))/32768,weak=peak<180||rms<.0009;
+  return {gaps,peak,rms,weak,gain:weak?0:clamp(Math.round(db(.085/rms)),0,18)}
+ }
+ // Matched overlap-add. Choose starts near the desired timing by correlation
+ // with the previous tail. Keep two frames in reserve before reusing input memory.
+ function shift(x,sr,semitones){
+  if(Math.abs(semitones)<.025||x.length<sr*.08)return;
+  const r=2**(semitones/12),hop=Math.round(.023*sr),span=Math.round(.009*sr);
+  const win=Float32Array.from({length:hop},(_,i)=>.5-.5*Math.cos(Math.PI*(i+.5)/hop));
+  const tail=new Float32Array(hop),delayed=[new Float32Array(hop),new Float32Array(hop)];
+  const at=i=>x[clamp(i,0,x.length-1)];
+  function sample(t){
+   const k=Math.floor(t),u=t-k,a=at(k-1),b=at(k),c=at(k+1),d=at(k+2);
+   return b+.5*u*(c-a+u*(2*a-5*b+4*c-d+u*(3*(b-c)+d-a)))
+  }
+  let frame=0;
+  for(let pos=0;pos<x.length+2*hop;pos+=hop,frame++){
+   if(frame&&frame%80===0)postMessage({progress:Math.min(89,58+Math.round(pos/x.length*31))});
+   const block=delayed[frame%2];
+   if(frame>=2)x.set(block.subarray(0,Math.min(hop,x.length-(pos-2*hop))),pos-2*hop);
+   if(pos>=x.length)continue;
+   const predicted=pos+Math.round(hop*(1-r));
+   let start=0;
+   if(pos){
+    let best=-2;
+    const stride=Math.max(2,Math.round(sr/6800)),step=Math.max(2,Math.round(sr/12000));
+    function score(off,inc){
+     const idx=predicted+off;
+     if(idx<0||idx>=x.length)return;
+     let cross=0,energy=0,sum=0;
+     for(let k=inc;k<hop;k+=inc){
+      const a=tail[k],b=x[idx+Math.round(r*k)]||0;
+      const w=win[k]*(1-win[k]);cross+=a*b*w;energy+=w*b*b;sum+=a*a*w
+     }
+     const v=cross/Math.sqrt(energy*sum+1e-17)-.105*(off/span)**2;
+     if(v>best){best=v;start=idx}
+    }
+    start=predicted;score(0,stride);
+    for(let d=-span;d<=span;d+=step)score(d,stride);
+    const center=start-predicted;best=-2;
+    for(let d=center-step;d<=center+step;d++)score(d,2)
+   }
+   for(let j=0;j<hop;j++){
+    const y=sample(start+j*r);
+    block[j]=pos?tail[j]+win[j]*(y-tail[j]):y;
+    tail[j]=sample(start+(j+hop)*r)
+   }
+  }
+ }
+ function color(x,sr,eq,profile,dream){
+  // pitch, body, presence, air, roughness, tremolo, space
+  const types=[
+   [-4,3,-.25,-2,0,0,0],[.8,-.25,.6,1,0,0,0],[3.6,-2.4,1.3,1,0,0,0],
+   [4.6,-2,1.65,2.1,0,0,0],[-2.8,1.2,1.1,-1,.12,.08,0],[-.85,-1.1,1.3,-1.2,.06,.12,0],
+   [-2.1,2.5,-1,1.6,.12,.02,.17],[0,1.6,.7,.9,0,0,0]
+  ];
+  let pitch=0,body=0,mid=0,air=0,rough=0,trem=0,room=0,intensity=1;
+  if(profile){
+   [pitch,body,mid,air,rough,trem,room]=types[profile.type];
+   const p=profile,has=k=>p.traits.includes(k);
+   intensity=.22+1.04*p.amount/100;
+   pitch+=(p.tone-2)*1.45+[1.9,.75,0,-.55,-.9][p.age];
+   body+=(p.depth-50)*.068+(has('Robusta')?2:0)+(has('Cálida')?2:0)+(has('Autoritaria')?1:0)-(has('Frágil')?2.3:0);
+   mid+=(p.resonance-50)*.068+(has('Firme')?1.9:0)+(has('Autoritaria')?.8:0)-(has('Dulce')?1:0);
+   air+=(2-p.age)*.75+(has('Susurrante')?3.5:0)-(has('Aterciopelada')?2.4:0)-(has('Misteriosa')?1.9:0);
+   pitch+=(has('Dulce')?.5:0)-(has('Misteriosa')?1:0)-(has('Autoritaria')?.6:0);
+   rough+=(has('Rasgada')?.3:0)+Math.max(0,p.age-2)*.045;
+   trem+=(has('Frágil')?.135:0)+(has('Inquietante')?.095:0)+Math.max(0,p.age-2)*.065;
+   room+=p.magic*.0022+(has('Mágica')?.14:0)+(has('Inquietante')?.07:0)+(has('Misteriosa')?.055:0);
+   shift(x,sr,clamp(pitch*intensity,-6,6));
+   eq(x,950,.95,((p.resonance-50)*.044-(has('Susurrante')?2:0)+(p.age-2)*.65)*intensity);
+   if(has('Aterciopelada'))eq(x,400,.9,1.35*intensity);
+   if(has('Cálida'))eq(x,3500,1,-1.25*intensity);
+   if(has('Firme'))eq(x,370,.8,1*intensity);
+   if(has('Mágica'))eq(x,5300,1.1,1.9*intensity)
+  }else{
+   intensity=dream/100;
+   if(!intensity)return;
+   body=2.7;mid=1.5;air=2.15;room=.091;
+   eq(x,545,1.03,-1.9*intensity)
+  }
+  eq(x,225,.84,body*intensity);eq(x,2650,1.1,mid*intensity);eq(x,Math.min(8400,sr*.4),.84,air*intensity);
+  if(trem||rough){
+   const a=trem*intensity,b=rough*intensity;
+   for(let i=0;i<x.length;i++){
+    const t=i/sr;
+    let v=x[i];
+    if(rough)v+=b*(Math.tanh(14*v)/8-v+.43*v*Math.sin(2*Math.PI*32*t));
+    if(trem)v*=1+a*(.76*Math.sin(t*31+.58*Math.sin(t*5.7))+.24*Math.sin(t*42));
+    x[i]=v
+   }
+  }
+  if(room){
+   // Diffuse, low-passed reflections only. No added time at either end.
+   const send=Math.min(.32,room*intensity);
+   for(const time of [.0137,.0213,.0317,.0431]){
+    const len=Math.round(time*sr),line=new Float32Array(len);let z=0;
+    for(let i=0,k=0;i<x.length;i++){
+     z+=.42*(line[k]-z);line[k]=x[i]+.37*z;x[i]+=z*send*.43;
+     if(++k===len)k=0
+    }
+   }
+  }
+ }
+ function cleanup(x,sr,p,measured){
+  const m=motorDeLuz(sr),s=m.step,f=m.analiza(x);
+  const measuredShift=Number.isFinite(measured)?clamp(measured-f.piso,-2,3):0;
+  const protect=p.protect,noise=p.noise/100,soft=p.breath/100;
+  const n=f.sat.length,level=new Float32Array(n);
+  for(let j=0;j<n;j++){
+   let total=0;for(let i=j*s,end=Math.min(x.length,i+s);i<end;i++)total+=x[i]*x[i];
+   level[j]=db(Math.sqrt(total/s))
+  }
+  if(noise){
+   for(let i=0;i<f.fondo.length;i++)f.fondo[i]*=10**(measuredShift/10);
+   let pending;
+   for(let pos=0,part=0;pos<x.length;pos+=m.L,part++){
+    const y=m.limpia(x,part,f);
+    for(let j=0;j<y.length;j++){
+     const original=x[pos+j],h=protect?.85+.15*f.proteccion[Math.floor((pos+j)/s)]:1;
+     y[j]=original+(y[j]-original)*noise*h
+    }
+    if(pending)x.set(pending,pos-m.L);
+    pending=y;
+    if(!(part%16))postMessage({progress:Math.round(10+pos/x.length*41)})
+   }
+   if(pending)x.set(pending,x.length-pending.length)
+  }
+  // Require steady foreground activity to shorten only the two outside margins.
+  let start=0,end=x.length;
+  if(p.edges&&n>90&&f.voz>-69){
+   const threshold=Math.min(f.voz-15,Math.max(f.piso+5,f.voz-23));
+   let a=0,b=n-1;
+   while(a<n&&level[a]<threshold)a++;
+   while(b>=0&&level[b]<threshold)b--;
+   if(b-a>14){
+    const pad=Math.round((protect?34:22)+(100-p.edges)*.48);
+    if(a>pad+10)start=(a-pad)*s;
+    if(n-b>pad+22)end=Math.min(end,(b+pad+12)*s)
+   }
+  }
+  const y=x.subarray(start,end),gain=new Float32Array(n+1);let avg=0;
+  // Moderate local compression based on a smoothed level, independent of breath reduction.
+  const balance=p.balance/100;
+  const add=clamp(-18.5-f.voz,-7,23)*Math.min(1.14,balance*1.35);
+  for(let j=0;j<n;j++){
+   const adjust=clamp((f.voz-level[j])*.31,-5,2.1);
+   avg+=((level[j]<f.piso+6?0:adjust)-avg)*(adjust<avg?.16:.044);
+   const air=1-(1-f.pausas.aire[j])*soft*(protect?.85:1);
+   gain[j]=air*amp((f.voz<-77?0:add)+avg*balance)
+  }
+  gain[n]=gain[n-1];
+  for(let i=0;i<y.length;i++){
+   const pos=i+start,j=Math.floor(pos/s);
+   let g=gain[j]+(gain[j+1]-gain[j])*(pos%s)/s;
+   if(start&&i<.016*sr)g*=i/(.016*sr);
+   if(end<x.length&&y.length-i<.025*sr)g*=(y.length-i)/(.025*sr);
+   y[i]*=g
+  }
+  return {y,start:start/sr,events:f.pausas.eventos,boost:add,eq:m.campana}
+ }
+ async function run({blob,mode,config={},profile,preview=false,from=0,floor}){
+  let size=blob.size;
+  if(size<46||size>240000044)throw Error('Tamaño WAV');
+  const head=new DataView(await blob.slice(0,44).arrayBuffer()),sr=head.getUint32(24,true);
+  if(head.getUint16(20,true)!==1||head.getUint16(22,true)!==1||head.getUint16(34,true)!==16||head.getUint32(40,true)!==size-44||sr<8000||sr>192000)throw Error('Formato WAV');
+  const start=preview?Math.max(0,Math.min(Math.floor(from*sr),(size-44)/2-12*sr)):0;
+  const buffer=await blob.slice(44+2*start,preview?44+2*(start+12*sr):size).arrayBuffer();
+  const pcm=new Int16Array(buffer),stats=analyze(pcm,sr);
+  if(mode==='inspect')return stats;
+  let length=pcm.length,offset=0,events=0,boost=0;
+  if(mode==='boost'){
+   boost=clamp(config.gain,0,20);
+   const g=amp(boost);
+   if(boost>0)for(let i=0;i<length;i++)pcm[i]=limit(pcm[i]/32768*g)
+  }else{
+   postMessage({progress:5});
+   const x=new Float32Array(length);
+   for(let i=0;i<length;i++)x[i]=pcm[i]/32768;
+   const work=cleanup(x,sr,config,floor),y=work.y;
+   offset=work.start;events=work.events;boost=work.boost;
+   postMessage({progress:58});
+   if(mode==='dream'||mode==='character')color(y,sr,work.eq,mode==='character'?profile:null,config.dream);
+   length=y.length;
+   postMessage({progress:94});
+   if(mode!=='clean'||config.noise||config.edges||config.breath||config.balance)for(let i=0;i<length;i++)pcm[i]=limit(y[i])
+  }
+  const header=motorDeLuz(sr).cabecera(length);
+  const out=new Blob([header,pcm.subarray(0,length)],{type:'audio/wav'});
+  return {blob:out,offset,events,boost,seconds:length/sr,rate:sr}
+ }
+ function limit(v){
+  const a=Math.abs(v);
+  if(a>.78)v=Math.sign(v)*(.78+.18*Math.tanh((a-.78)/.18));
+  return Math.round(v*32768)
+ }
+ onmessage=async e=>{try{postMessage(await run(e.data))}catch(err){postMessage({error:err.message})}}
+}
+
 let volatile=null,waiting=[],active=null,alt=null,opened=0,locked=false,originPos=0;
 function silence(){
  q('takes').querySelectorAll('audio').forEach(a=>a.pause());
@@ -3304,106 +3785,434 @@ function describe(t){
  const s=t.link?[t.link.book,t.link.chapter].filter(Boolean).join(' · ')+' · ':'';
  return s+new Date(t.originalId||t.id).toLocaleString('es-ES')+' · '+displayTime(t.seconds)
 }
-function selectSound(boost){
- const v=active;if(!v)return;
- stopAlt();const a=q('audition');
- const from=a.ended?0:a.currentTime;
- a.pause();a.src=boost?v.loud:v.raw;a.muted=false;a.volume=1;
- a.onloadedmetadata=()=>{if(from>0&&from<a.duration)a.currentTime=from};
- q('boost').setAttribute('aria-pressed',String(boost));q('plain').setAttribute('aria-pressed',String(!boost));
- v.boost=boost;
- q('warn').textContent=v.note||(boost?'Escucha con +'+v.db+' dB. El original se conserva intacto.':'Escuchas el volumen original.');
+const actions=['plain','boost','clean','dream','character'];
+const names={plain:'Original',boost:'Voz reforzada',clean:'Voz limpia',dream:'Voz de ensueño',character:'Voz de personaje'};
+const cleanSettings={noise:'Reducir ruido ambiental',breath:'Suavizar respiraciones',edges:'Limpiar inicio y final',balance:'Equilibrar volumen'};
+const defaults={noise:85,breath:65,edges:60,balance:76,dream:65,protect:true,gain:10};
+const originalTake=t=>({id:t.id,link:t.link,blob:t.blob,seconds:t.seconds,rate:t.rate,...vlData.meta(t)});
+const safeWav=s=>s.replace(/[<>:"/\\|?*\x00-\x1f]/g,' ').replace(/\s+/g,' ').trim();
+const audioName=t=>(t.variant?safeWav(t.variant.name)+'_':'Voz_de_Luz_')+t.id+'.wav';
+const uid=()=>crypto.randomUUID();
+const workerURL=URL.createObjectURL(new Blob(["'use strict';\n",motorDeLuz.toString(),'\n(',voiceWorker.toString(),')();'],{type:'text/javascript'}));
+let fxJob=null,previewJob=null;
+function compute(data,progress=()=>{}){
+ let w,cancel;
+ const promise=new Promise((yes,no)=>{
+  w=new Worker(workerURL);
+  const fail=()=>{w.terminate();no(Error('No se pudo procesar la voz.'))};
+  cancel=()=>{w.terminate();no(Error('cancelled'))};
+  w.onerror=fail;
+  w.onmessage=e=>{
+   if(e.data.error)return fail();
+   if(e.data.progress){progress(e.data.progress);return}
+   w.terminate();yes(e.data)
+  };
+  w.postMessage(data)
+ });
+ return {promise,cancel:()=>cancel?.()}
+}
+function cancelFx(){
+ fxJob?.cancel();fxJob=null;q('progress').textContent='';q('cancelFx').hidden=true
+}
+function releaseReview(){
+ opened++;cancelFx();silence();
+ const a=q('audition');a.onloadedmetadata=null;a.removeAttribute('src');a.load();
+ if(active){for(const url of new Set([active.raw,active.loud,active.url]))if(url)URL.revokeObjectURL(url)}
+ active=null;
+ for(const id of ['copy','original','rendered'])q(id).removeAttribute('href');
+ if(q('review').open)q('review').close()
+}
+function busy(on){
+ locked=on;
+ for(const id of ['gain','glow','role','nickname'])q(id).disabled=on;
+ q('tweak').inert=on;
+ for(const id of ['keep','again','drop','back','saveCopy','custom','exitReview',...actions])q(id).disabled=on
+}
+function readConfig(){
+ const config={protect:q('protect').checked,gain:+q('gain').value,dream:+q('glow').value};
+ for(const k of Object.keys(cleanSettings))config[k]=q(k+'On').checked?+q(k+'Value').value:0;
+ return config
+}
+function drawConfig(){
+ q('db').textContent='+'+q('gain').value+' dB';q('glowValue').textContent=q('glow').value+' %';
+ for(const k of Object.keys(cleanSettings)){
+  const on=q(k+'On').checked,r=q(k+'Value');r.disabled=!on;
+  q(k+'Display').textContent=on?r.value+' %':'No'
+ }
+}
+function setConfig(options){
+ const c=vlData.config(options)?options:defaults;
+ for(const k of Object.keys(cleanSettings)){q(k+'On').checked=!!c[k];q(k+'Value').value=c[k]||defaults[k]}
+ q('glow').value=c.dream;q('gain').value=c.gain;q('protect').checked=c.protect;drawConfig()
+}
+function changed(){
+ drawConfig();
+ if(!active)return;
+ q('prefNote').textContent='Pulsa «Escuchar con estos ajustes» para probar los cambios.';
+ if(['clean','dream','character'].includes(active.mode)){
+  cancelFx();q('version').hidden=true;silence();q('warn').textContent='Ajustes pendientes. Aplica la limpieza para escucharlos.';q('audition').hidden=true;q('alternate').disabled=true
+ }
+}
+for(const [k,text] of Object.entries(cleanSettings)){
+ const row=texto('div',''),label=texto('label','','vlCheck'),on=document.createElement('input'),range=document.createElement('input'),out=texto('output','');
+ on.id='vl'+k+'On';on.type='checkbox';on.onchange=changed;
+ range.type='range';range.min='1';range.max='100';range.id='vl'+k+'Value';range.setAttribute('aria-label',text);range.oninput=changed;
+ out.id='vl'+k+'Display';label.append(on,document.createTextNode(text),out);row.append(label,range);q('controls').append(row)
+}
+q('protect').onchange=changed;
+q('defaults').onclick=()=>{setConfig({...defaults,gain:active?.stats?.gain??10});changed()};
+q('remember').onclick=async()=>{
+ const config=readConfig();q('remember').disabled=true;
+ try{
+  const prev=(await taller.docs()).filter(d=>d.kind==='preferences').sort((a,b)=>b.updated-a.updated)[0];
+  if(JSON.stringify(prev?.config)!==JSON.stringify(config))await taller.docs([{key:uid(),kind:'preferences',updated:Date.now(),config}]);
+  q('prefNote').textContent='Ajustes guardados para tus próximas tomas y copias de seguridad.'
+ }catch{q('prefNote').textContent='No se pudieron guardar los ajustes. Comprueba el espacio.'}
+ finally{q('remember').disabled=false}
+};
+q('applyClean').onclick=()=>{
+ q('tweak').open=false;q('prefNote').textContent='';
+ choose(['dream','character'].includes(active.mode)?active.mode:'clean',true);q('review').scrollTop=0
+};
+for(const id of ['gain','glow']){
+ q(id).oninput=()=>{drawConfig();if(active){cancelFx();silence();q('version').hidden=true}};
+ q(id).onchange=()=>choose(id==='gain'?'boost':'dream')
+}
+function modeUI(mode){
+ for(const id of actions)q(id).setAttribute('aria-pressed',String(id===mode));
+ q('controlGain').hidden=mode!=='boost';q('controlDream').hidden=mode!=='dream';
+ q('roles').hidden=mode!=='character';
+ q('version').hidden=true;q('savedNote').textContent='';
+ q('gap').hidden=true;q('warn').textContent='';
+ q('keep').textContent=mode==='plain'?'Guardar original':'Guardar solo el original';
+}
+function setAudio(v,url,offset=0){
+ const a=q('audition'),at=(a.ended?0:a.currentTime)+(v.offset||0)-offset;
+ silence();
+ if(v.url&&v.url!==v.raw&&v.url!==v.loud&&v.url!==url)URL.revokeObjectURL(v.url);
+ v.url=url;v.offset=offset;
+ a.onloadedmetadata=()=>{if(at>.02&&at<a.duration)a.currentTime=at};
+ if(a.getAttribute('src')!==url)a.src=url;
+ a.hidden=false;q('alternate').disabled=false;a.muted=false;a.volume=1;route(a);
+}
+function showGap(){
+ const v=active,gaps=v?.stats?.gaps||[];q('gap').hidden=!gaps.length;
+ if(!gaps.length)return;
+ const i=v.gapIndex||0,gap=gaps[i];
+ q('gap').textContent='Oír posible corte '+(i+1)+'/'+gaps.length+' · '+gap.at.toFixed(2).replace('.',',')+' s · '+gap.ms+' ms'
 }
 q('gap').onclick=async()=>{
- if(!active||active.gap==null)return;
- const a=q('audition');stopAlt();a.onloadedmetadata=null;
- try{a.currentTime=Math.max(0,active.gap-1.1);await a.play()}
- catch{q('more').open=true}
+ const v=active,arr=v?.stats?.gaps;if(!arr?.length)return;
+ const gap=arr[v.gapIndex||0],a=q('audition');
+ if(v.offset>gap.at||v.offset+v.render?.seconds<gap.at)await choose('plain');
+ try{
+  stopAlt();a.onloadedmetadata=null;a.currentTime=Math.max(0,gap.at-(v.offset||0)-.86);await a.play();
+  v.gapIndex=((v.gapIndex||0)+1)%arr.length;showGap()
+ }catch{q('more').open=true}
 };
-q('boost').onclick=()=>selectSound(true);q('plain').onclick=()=>selectSound(false);
+function roleByKey(){return active?.roles?.find(r=>r.key===q('role').value)?.profile}
+function fillRoles(rows,chosen){
+ if(!active)return;
+ const book=active.t.link?.book||'';
+ const saved=rows.filter(d=>d.kind==='voice').sort((a,b)=>Number(b.book===book)-Number(a.book===book)||b.updated-a.updated);
+ active.roles=saved;
+ const opts=saved.map(d=>new Option(d.profile.name+' · '+(d.book||'Mis voces')+' · '+vlData.types[d.profile.type]+(d.key==='preview'?' · Prueba':' · '+taller.when(d.updated)),d.key));
+ q('role').replaceChildren(...opts);
+ if(saved.some(d=>d.key===chosen))q('role').value=chosen;
+ q('role').hidden=!saved.length;q('custom').textContent=saved.length?'Editar o crear personaje':'Crear mi primera voz';
+ q('roles').querySelector('label').hidden=!saved.length
+}
+q('role').onchange=()=>choose('character');
+function playingOptions(v){
+ const profile=v.mode==='character'?roleByKey():null,config=readConfig();
+ return {mode:v.mode,profile,config}
+}
+async function choose(mode,auto=false){
+ const v=active;if(!v||locked)return;
+ cancelFx();silence();modeUI(mode);
+ v.mode=mode;v.render=null;q('saveCopy').disabled=false;
+ q('prefNote').textContent='';
+ const opts=playingOptions(v);
+ const t=v.t,profile=opts.profile;
+ if(mode==='plain'||mode==='character'&&!profile){
+  setAudio(v,v.raw);v.current=t.blob;
+  q('warn').textContent=mode==='plain'?v.note||(t.variant?'Escuchas tu versión guardada.':'Escuchas el original, sin filtros.'):'Elige o crea un personaje para escuchar su voz. Ahora suena la toma de partida.';
+  showGap();return
+ }
+ const config=opts.config,source=mode==='character'?profile.name:names[mode];
+ q('progress').textContent='Preparando '+source+'…';q('cancelFx').hidden=false;
+ q('audition').hidden=true;q('alternate').disabled=true;
+ const job=fxJob=compute({blob:t.blob,...opts,floor:t.floor},n=>{if(fxJob===job)q('progress').textContent='Preparando '+source+' · '+n+' %'});
+ try{
+  const out=await job.promise;
+  if(fxJob!==job||active!==v)return;
+  const url=URL.createObjectURL(out.blob);
+  if(mode==='boost'){
+   const old=v.loud;v.loud=url;if(old&&old!==v.url)URL.revokeObjectURL(old);
+   q('copy').href=url;q('copy').download='Voz_de_Luz_reforzada_'+t.id+'.wav';q('copy').hidden=false
+  }
+  setAudio(v,url,out.offset);v.render=out;v.current=out.blob;v.recipe=opts;
+  const title=source+(mode==='boost'?' +'+config.gain+' dB':'');
+  if(!v.customName||v.nameFor!==mode||v.autoTitle!==title){q('nickname').value=title;v.customName=false}v.autoTitle=title;
+  v.nameFor=mode;
+  q('rendered').href=url;q('rendered').download=(safeWav(q('nickname').value)||'Voz_de_Luz')+'_'+t.id+'.wav';
+  q('version').hidden=false;
+  q('saveCopy').textContent=v.isNew?'Guardar original y versión':'Guardar como versión nueva';
+  const trim=t.seconds-out.seconds;
+  q('warn').textContent=(v.note?v.note+' ':'')+(mode==='boost'?'Refuerzo de +'+config.gain+' dB. Picos limitados.':title+' · '+displayTime(out.seconds)+(trim>.05?' · Márgenes recortados '+trim.toFixed(1).replace('.',',')+' s.':' · Misma duración.'));
+  showGap();
+  if(auto)q('audition').play().catch(()=>{if(active===v)q('warn').textContent+=' Pulsa ▶ para escuchar.'})
+ }catch(e){
+  if(e.message!=='cancelled'&&active===v&&fxJob===job){
+   await choose('plain');q('warn').textContent='No se pudo preparar el efecto. Conservas la toma de partida.'
+  }
+ }finally{if(fxJob===job){fxJob=null;q('cancelFx').hidden=true;q('progress').textContent=''}}
+}
+q('nickname').oninput=()=>{if(active){active.customName=true;q('rendered').download=(safeWav(q('nickname').value)||'Voz_de_Luz')+'_'+active.t.id+'.wav'}};
+for(const id of actions)q(id).onclick=()=>choose(id);
+q('cancelFx').onclick=()=>choose('plain');
 q('audition').onplay=stopAlt;
 q('audition').onerror=()=>{if(active&&q('audition').hasAttribute('src')){q('warn').textContent='Prueba el otro reproductor o descarga el WAV.';q('more').open=true}};
 q('alternate').onclick=async()=>{
  if(alt){stopAlt();return}
  const v=active;if(!v)return;
- q('audition').pause();
- let audio;
+ q('audition').pause();let audio;
  try{
   audio=new AudioContext();alt=audio;q('alternate').textContent='Detener escucha';
-  await audio.resume();
-  const buffer=await audio.decodeAudioData(await v.t.blob.arrayBuffer());
+  await audio.resume();await route(audio);
+  const buffer=await audio.decodeAudioData(await v.current.arrayBuffer());
   if(alt!==audio||active!==v)return;
-  const src=audio.createBufferSource(),g=audio.createGain();
-  src.buffer=buffer;g.gain.value=v.boost?10**(v.db/20):1;
-  src.connect(g).connect(audio.destination);src.onended=()=>{if(alt===audio)stopAlt()};src.start()
+  const src=audio.createBufferSource();src.buffer=buffer;
+  src.connect(audio.destination);src.onended=()=>{if(alt===audio)stopAlt()};src.start()
  }catch{if(active===v&&alt===audio){stopAlt();q('warn').textContent='Prueba a descargar la toma y abrirla en el reproductor del móvil.'}}
 };
-function releaseReview(){
- opened++;silence();const a=q('audition');a.onloadedmetadata=null;a.removeAttribute('src');a.load();
- if(active){for(const url of new Set([active.raw,active.loud]))if(url)URL.revokeObjectURL(url)}
- active=null;q('copy').removeAttribute('href');q('original').removeAttribute('href');
- if(q('review').open)q('review').close()
-}
-function busy(on){
- locked=on;
- for(const id of ['keep','again','drop','back'])q(id).disabled=on
-}
 async function review(t,isNew){
  if(active)return;
  silence();setScroll(false);
- const serial=++opened,v=active={t,isNew,raw:URL.createObjectURL(t.blob),loud:null,db:0,note:'',boost:false};
+ const serial=++opened,v=active={t,isNew,raw:URL.createObjectURL(t.blob),loud:null,note:'',mode:'plain',current:t.blob};
  const temporary=t===volatile;
- q('heading').textContent=isNew?'Revisa tu toma':'Escucha tu toma';
+ q('heading').textContent=isNew?'Revisa tu toma':t.variant?t.variant.name:'Escucha tu toma';
  q('length').textContent=describe(t);
- q('decide').hidden=!isNew;q('back').hidden=temporary;
+ q('plain').textContent=t.variant?'Versión guardada':'Original';
+ q('decide').hidden=!isNew;q('back').hidden=q('exitReview').hidden=temporary;
  q('back').textContent=isNew?'Decidir más tarde':'Volver a mis tomas';
- q('safe').textContent=temporary?'Sin espacio para una copia provisional. Descarga el WAV antes de salir.':'La toma queda pendiente en este dispositivo. Solo entra en la biblioteca y en futuras copias si la guardas.';
+ q('safe').textContent=temporary?'Sin espacio para una copia provisional. Descarga el WAV antes de salir.':'Queda pendiente en este dispositivo hasta que elijas guardar o descartar.';
  q('again').hidden=t.link?.cid!==link?.cid||(t.link==null&&t.freeStart!==undefined&&t.freeStart!==q('text').value.slice(0,120));
- q('gap').hidden=true;q('more').open=temporary;
- q('original').href=v.raw;q('original').download='Voz_de_Luz_'+t.id+'.wav';
- q('copy').hidden=q('boost').disabled=q('alternate').disabled=true;
- busy(false);selectSound(false);q('warn').textContent='Comprobando el sonido…';
+ q('gap').hidden=true;q('more').open=temporary;q('tweak').open=false;q('prefNote').textContent='';
+ q('original').href=v.raw;q('original').download=audioName(t);
+ q('original').textContent=t.variant?'Descargar versión guardada':'Descargar original WAV';
+ q('copy').hidden=true;q('nickname').value='';setConfig(defaults);
+ busy(false);choose('plain');q('progress').textContent='Comprobando el sonido…';
  q('review').showModal();q('review').scrollTop=0;
+ for(const id of [...actions,'tweak','remember','applyClean'])q(id).disabled=true;
+ q('tweak').inert=true;
+ const job=fxJob=compute({blob:t.blob,mode:'inspect'});
  try{
-  // Only process the recorder's fixed header, 16-bit mono PCM. Never write into the original blob.
-  const buffer=await t.blob.arrayBuffer();if(serial!==opened)return;
-  const header=new DataView(buffer);
-  if(header.getUint16(20,true)!==1||header.getUint16(22,true)!==1||header.getUint16(34,true)!==16||header.getUint32(40,true)!==buffer.byteLength-44)throw Error();
-  const x=new Int16Array(buffer,44);let peak=0,power=0;
-  for(let i=0;i<x.length;i++){const y=x[i];peak=Math.max(peak,Math.abs(y));power+=y*y}
-  const rms=Math.sqrt(power/Math.max(1,x.length))/32768;
-  // A run of exact zeros between active samples can indicate missing frames.
-  // Flag the first one for listening. Never repair, trim or replace samples.
-  const windowSize=Math.round(t.rate*.032),minRun=Math.round(t.rate*.028);
-  let zero=0;
-  for(let i=0;i<x.length;i++){
-   if(x[i]===0){zero++;continue}
-   if(zero>=minRun&&i-zero>=windowSize&&i+windowSize<x.length){
-    let before=0,after=0;
-    for(let k=0;k<windowSize;k++){before+=x[i-zero-1-k]**2;after+=x[i+k]**2}
-    if(Math.min(before,after)>windowSize*160**2){
-     v.gap=(i-zero)/t.rate;
-     q('gap').textContent='Oír posible corte · '+v.gap.toFixed(2).replace('.',',')+' s';
-     q('gap').hidden=false;break
-    }
-   }
-   zero=0
-  }
-  if(!peak)v.note='No se detectó sonido en esta toma. Comprueba el micrófono antes de repetir.';
-  else if(peak<180||rms<.0009)v.note='Señal muy débil. Comprueba el micrófono y escucha antes de guardar.';
+  const [stats,docs]=await Promise.all([job.promise,taller.docs().catch(()=>[])]);
+  if(serial!==opened||fxJob!==job)return;
+  v.stats=stats;const {peak,weak,gain}=stats;
+  fillRoles(docs);
+  const prefs=docs.filter(d=>d.kind==='preferences').sort((a,b)=>b.updated-a.updated)[0];
+  setConfig(prefs?.config||{...defaults,gain});
+  if(!peak)v.note='No se detectó sonido. Comprueba el micro antes de repetir.';
+  else if(weak)v.note='Señal muy débil. Revisa el micrófono.';
   else if(peak>=32760)v.note='Hay picos al límite. Escucha si hay distorsión.';
-  v.db=peak<180||rms<.0009?0:Math.max(0,Math.min(18,Math.floor(20*Math.log10(.72*32767/peak)),Math.round(20*Math.log10(.085/rms))));
-  if(v.db>=1){
-   const gain=10**(v.db/20);
-   for(let i=0;i<x.length;i++)x[i]=Math.round(x[i]*gain);
-   v.loud=URL.createObjectURL(new Blob([buffer],{type:'audio/wav'}));
-   q('copy').href=v.loud;q('copy').download='Voz_de_Luz_escucha_'+t.id+'.wav';
-   q('copy').hidden=q('boost').disabled=false;
-   if(q('audition').paused&&q('audition').currentTime===0)selectSound(true);else q('warn').textContent='Escuchas el original. Puedes activar Voz reforzada.'
-  }else q('warn').textContent=v.note||'Escuchas el original. No hace falta reforzarlo.'
- }catch{if(serial===opened)q('warn').textContent='Escucha el original. No se pudo preparar la copia reforzada.'}
- finally{if(serial===opened)q('alternate').disabled=false}
+  if(v.note)q('warn').textContent=v.note;
+  showGap()
+ }catch(e){
+  if(active===v)q('warn').textContent='Puedes escuchar o descargar la toma. No se pudo analizar el sonido.'
+ }finally{
+  if(active===v){
+   if(fxJob===job){fxJob=null;q('progress').textContent=''}
+   if(!locked)for(const id of actions)q(id).disabled=false;
+   q('tweak').disabled=false;q('tweak').inert=false;q('remember').disabled=q('applyClean').disabled=false
+  }
+ }
 }
+q('exitReview').onclick=()=>q('back').click();
+q('saveCopy').onclick=async()=>{
+ const v=active;
+ if(!v?.render||locked||fxJob)return;
+ const name=q('nickname').value.trim();if(!name){q('nickname').focus();q('savedNote').textContent='Ponle un nombre a la versión.';return}
+ busy(true);silence();let done=false;
+ const t=v.t,out=v.render,wasNew=v.isNew;
+ const item={id:Math.max(t.id+1,Date.now()),link:t.link||null,rate:out.rate,seconds:out.seconds,blob:out.blob,variant:{name,parent:t.originalId||t.id,...v.recipe}};
+ try{
+  if(!vlData.variant(item.variant))throw Error();
+  const d=await dbp;
+  await new Promise((ok,no)=>{
+   const tx=d.transaction('takes','readwrite'),st=tx.objectStore('takes');
+   tx.oncomplete=ok;tx.onabort=()=>no(tx.error);
+   try{if(wasNew)st.add(originalTake(t));st.add(item)}catch(e){tx.abort();no(e)}
+  });
+  done=true;v.isNew=false;q('decide').hidden=true;q('back').hidden=q('exitReview').hidden=false;q('back').textContent='Volver a mis tomas';
+  q('heading').textContent='Escucha tu toma';
+  q('saveCopy').textContent='Guardar como versión nueva';
+  let pendingWarning='';
+  if(wasNew){
+   try{if(t===volatile)volatile=null;else await provisional('delete',t.id);await pending()}
+   catch{pendingWarning=' Vuelve a revisar la toma pendiente.'}
+  }
+  q('savedNote').textContent=(wasNew?'Original y versión guardados. ':'Versión guardada. ')+name+' está en Mis tomas.'+pendingWarning;
+  q('savedNote').scrollIntoView({block:'nearest'});
+  status('Guardada · '+name);await render()
+ }catch{q('savedNote').textContent='No se pudo guardar la versión. Descarga el WAV y revisa el espacio disponible.'}
+ finally{busy(false);if(done&&active===v&&v.render===out)q('saveCopy').disabled=true}
+};
+
+let roles=[],testTakes=[],testUrl='',selectedKey='',workCounter=0,dirty=false,workBusy=false,changedList=false,previewConfig=null;
+const roleDraft=()=>({
+ name:q('name').value.trim(),book:q('book').value.trim(),type:+q('type').value,
+ traits:[...q('traits').querySelectorAll('[aria-pressed=true]')].map(b=>b.textContent),
+ ...Object.fromEntries(vlData.params.map(id=>[id,+q(id).value]))
+});
+function roleLabels(){
+ for(const id of vlData.params){
+  const n=+q(id).value,s=id==='tone'?vlData.tones[n]:id==='age'?vlData.ages[n]:n+' %';
+  q(id+'Val').textContent=s;q(id).setAttribute('aria-valuetext',s)
+ }
+}
+function stopSample(){
+ previewJob?.cancel();previewJob=null;
+ const a=q('sample');a.pause();a.hidden=true;a.removeAttribute('src');a.load();
+ if(testUrl)URL.revokeObjectURL(testUrl);testUrl='';
+ q('testRole').textContent='▷ Escuchar prueba de voz';
+ q('sampleInfo').textContent=testTakes.length?'Hasta 12 segundos de tu grabación.':'Guarda una toma en el estudio para poder escuchar la prueba.'
+}
+function editEvent(){
+ dirty=true;q('roleStatus').textContent='';roleLabels();
+ if(previewJob||testUrl)stopSample()
+}
+q('type').replaceChildren(...vlData.types.map((t,i)=>new Option(t,i)));
+for(const name of vlData.traits){
+ const b=texto('button',name);b.setAttribute('aria-pressed','false');
+ b.onclick=()=>{b.setAttribute('aria-pressed',String(b.getAttribute('aria-pressed')!=='true'));editEvent()};
+ q('traits').append(b)
+}
+for(const id of [...vlData.params,'name','book'])q(id).oninput=editEvent;
+q('type').onchange=()=>{
+ const presets=[2,2,0,0,3,3,2,2];
+ q('age').value=presets[+q('type').value];q('tone').value=2;editEvent()
+};
+function design(d){
+ stopSample();selectedKey=d?.key||'';
+ const p=d?.profile||{type:7,book:active?.t.link?.book||'',name:'',traits:[],tone:2,age:2,depth:50,resonance:50,magic:0,amount:58};
+ for(const id of [...vlData.params,'type','name','book'])q(id).value=p[id];
+ for(const b of q('traits').children)b.setAttribute('aria-pressed',String(p.traits.includes(b.textContent)));
+ q('workTitle').textContent='El taller de las voces';
+ q('roleStatus').textContent='';q('advanced').open=false;
+ q('casting').hidden=true;q('designer').hidden=false;
+ q('useRole').hidden=!testTakes.length;q('saveRole').textContent=d?'Guardar nueva versión de la voz':'Guardar personaje';
+ q('workBody').scrollTop=0;dirty=false;roleLabels()
+}
+function cast(){
+ stopSample();q('workTitle').textContent='Mis voces';
+ q('casting').hidden=false;q('designer').hidden=true;q('cards').replaceChildren();
+ const books=[...new Set(roles.map(v=>v.book))];
+ for(const book of books){
+  q('cards').append(texto('h3',book||'Sin obra asignada'));
+  const seen=new Set();
+  for(const d of roles.filter(r=>r.book===book)){
+   const a=d.profile;
+   const b=texto('button','','light'),span=texto('span',a.name),prior=seen.has(a.name);
+   seen.add(a.name);
+   span.append(texto('small',vlData.types[a.type]+' · '+vlData.tones[a.tone]+(prior?' · Versión anterior':'')+' · '+taller.when(d.updated)));
+   b.append(span,texto('b','›'));b.onclick=()=>design(d);q('cards').append(b)
+  }
+ }
+ if(!books.length)q('cards').append(texto('p','Aquí aparecerán tus personajes, agrupados por obra.'));
+ q('workBody').scrollTop=0;dirty=false
+}
+async function workshop(){
+ if(locked||workBusy||q('work').open)return;
+ const ticket=++workCounter;changedList=false;silence();parar();
+ q('cards').replaceChildren(texto('p','Buscando tus voces…'));q('workTitle').textContent='Mis voces';
+ q('designer').hidden=true;q('casting').hidden=false;q('newRole').disabled=true;
+ q('work').showModal();
+ try{
+  const [rows,takes]=await Promise.all([taller.docs(),list()]);
+  if(ticket!==workCounter)return;
+  previewConfig=rows.filter(d=>d.kind==='preferences').sort((a,b)=>b.updated-a.updated)[0]?.config||defaults;
+  roles=rows.filter(d=>d.kind==='voice').sort((a,b)=>b.updated-a.updated);
+  const books=new Set(rows.filter(r=>r.kind!=='preferences').map(d=>d.book).filter(Boolean));
+  if(active?.t.link?.book)books.add(active.t.link.book);
+  q('books').replaceChildren(...[...books].map(n=>new Option(n,n)));
+  testTakes=active?[active.t]:takes.sort((a,b)=>b.id-a.id);
+  q('sourceTake').replaceChildren(...testTakes.map((t,i)=>new Option((t.variant?.name||'Original')+' · '+describe(t),i)));
+  q('sourceTake').hidden=testTakes.length===0;
+  q('testRole').disabled=!testTakes.length;q('newRole').disabled=false;
+  if(active)design(active.roles?.find(d=>d.key===q('role').value));else cast()
+ }catch{q('cards').replaceChildren(texto('p','No pude abrir las voces. Revisa el almacenamiento del navegador.'))}
+}
+function canLeave(){return !workBusy&&(!dirty||confirm('¿Salir sin guardar los cambios de esta voz?'))}
+function closeWork(apply=false){
+ if(changedList&&active&&!apply){fillRoles(roles,selectedKey);choose('plain')}
+ workCounter++;stopSample();testTakes=[];roles=[];dirty=false;q('work').close()
+}
+q('workClose').onclick=()=>{if(canLeave())closeWork()};
+q('work').oncancel=e=>{e.preventDefault();q('workClose').click()};
+q('showList').onclick=()=>{if(canLeave())cast()};
+q('custom').onclick=workshop;
+$('goVoices').onclick=workshop;
+q('newRole').onclick=()=>design(null);
+q('sourceTake').onchange=stopSample;
+q('testRole').onclick=async()=>{
+ if(previewJob){stopSample();return}
+ stopSample();
+ const t=testTakes[+q('sourceTake').value];if(!t)return;
+ const job=previewJob=compute({mode:'character',blob:t.blob,profile:roleDraft(),preview:true,from:active?q('audition').currentTime:0,config:active?readConfig():previewConfig,floor:t.floor});
+ q('testRole').textContent='Cancelar prueba';q('sampleInfo').textContent='Preparando la voz…';
+ try{
+  const out=await job.promise;if(previewJob!==job)return;
+  const a=q('sample');a.hidden=false;
+  a.src=testUrl=URL.createObjectURL(out.blob);
+  q('sampleInfo').textContent='Prueba · '+out.seconds.toFixed(1).replace('.',',')+' s. La grabación sigue intacta.';
+  await route(a);if(previewJob===job)await a.play().catch(()=>{});
+  if(previewJob===job)a.scrollIntoView({block:'nearest'})
+ }catch(e){if(previewJob===job)q('sampleInfo').textContent='No pude preparar esta prueba. Elige otra toma.'}
+ finally{if(previewJob===job){previewJob=null;q('testRole').textContent='▷ Repetir prueba'}}
+};
+async function saveRole(){
+ if(workBusy)return;
+ const p=roleDraft();
+ if(!p.name){q('name').focus();q('roleStatus').textContent='Ponle nombre al personaje.';return}
+ if(!vlData.profile(p))return;
+ workBusy=true;
+ q('saveRole').disabled=q('useRole').disabled=true;
+ try{
+  let d=roles.find(d=>d.key===selectedKey);
+  if(!d||JSON.stringify(d.profile)!==JSON.stringify(p)){
+   d={key:uid(),kind:'voice',book:p.book,updated:Date.now(),profile:p};
+   await taller.docs([d]);roles.unshift(d);selectedKey=d.key;
+   if(p.book&&![...q('books').options].some(o=>o.value===p.book))q('books').append(new Option(p.book,p.book))
+  }
+  dirty=false;
+  q('roleStatus').textContent='«'+p.name+'» está en Mis voces. Se incluirá en tu próxima copia.';
+  q('saveRole').textContent='Guardar nueva versión de la voz';
+  changedList=true;
+  q('roleStatus').scrollIntoView({block:'nearest'});return d
+ }catch{q('roleStatus').textContent='No se pudo guardar la voz. Comprueba el espacio disponible.'}
+ finally{workBusy=false;q('saveRole').disabled=q('useRole').disabled=false}
+}
+q('saveRole').onclick=saveRole;
+q('useRole').onclick=async()=>{
+ if(workBusy||!testTakes.length)return;
+ const t=testTakes[+q('sourceTake').value],available=roles;
+ const draft=roleDraft();
+ if(!draft.name)draft.name=vlData.types[draft.type];
+ const d=available.find(d=>d.key===selectedKey),isDraft=!d||dirty;
+ closeWork(true);
+ if(!active){
+  await taller.studio();q('settings').open=false;q('saved').open=true;await review(t,false);
+  if(!active||active.t!==t)return
+ }
+ if(isDraft){
+  const temp={kind:'voice',profile:draft,book:draft.book,key:'preview',updated:Date.now()};
+  fillRoles([temp,...available],temp.key)
+ }else fillRoles(available,d.key);
+ choose('character');q('review').scrollTop=0
+};
+
 q('review').oncancel=e=>{e.preventDefault();if(!locked&&!q('back').hidden)q('back').click()};
 q('back').onclick=()=>{if(locked||!active||active.t===volatile)return;const hold=active.isNew;releaseReview();if(hold){status('Pendiente de revisar.');pending()}};
 async function decide(action){
@@ -3414,7 +4223,7 @@ async function decide(action){
  busy(true);
  try{
   if(save){
-   const item={id:t.id,link:t.link,blob:t.blob,seconds:t.seconds,rate:t.rate};
+   const item=originalTake(t);
    try{await store(item)}catch(e){
     if(e.name!=='ConstraintError')throw e;
     const existing=(await list()).find(d=>d.id===t.id);
@@ -3433,19 +4242,225 @@ async function decide(action){
 }
 for(const id of ['keep','again','drop'])q(id).onclick=()=>decide(id);
 
-let urls=[];async function render(extra){let rows=[];try{rows=await list()}catch(e){status('No se pudo leer el almacenamiento local.')}if(extra)rows.push(extra);for(const u of urls)URL.revokeObjectURL(u);urls=[];q('takes').replaceChildren();for(const t of rows.sort((a,b)=>b.id-a.id)){const div=document.createElement('div'),p=document.createElement('p'),a=document.createElement('audio'),download=document.createElement('a'),edit=document.createElement('button');p.textContent=(t.link?[t.link.book,t.link.chapter].filter(Boolean).join(' · ')+' · ':'')+new Date(t.originalId||t.id).toLocaleString()+' · '+Math.round(t.seconds)+' s · '+t.rate+' Hz';const u=URL.createObjectURL(t.blob);urls.push(u);a.controls=true;a.preload='none';a.src=u;download.href=u;download.download='Voz_de_Luz_'+t.id+'.wav';download.textContent='Descargar original WAV';edit.textContent='Abrir copia en editor';edit.onclick=async()=>{if(mode!=='idle')return;const f=new File([t.blob],download.download,{type:'audio/wav'});if(t.link){let text=link?.cid===t.link.cid?q('text').value:'';if(!text)try{text=taller.current(await taller.docs()).find(r=>r.cid===t.link.cid)?.text||''}catch{}f.vl={...t.link,text}}if(mode!=='idle')return;q('close').click();abrir(f)};const drive=texto('button','Guardar WAV en Drive');drive.onclick=()=>{if(mode!=='idle')return;q('close').click();taller.drive('take:'+t.id)};drive.hidden=t===extra;const listen=texto('button','Escuchar con refuerzo','vlListen');
+let urls=[];async function render(extra){let rows=[];try{rows=await list()}catch(e){status('No se pudo leer el almacenamiento local.')}if(extra)rows.push(extra);for(const u of urls)URL.revokeObjectURL(u);urls=[];q('takes').replaceChildren();for(const t of rows.sort((a,b)=>b.id-a.id)){const div=document.createElement('div'),p=document.createElement('p'),a=document.createElement('audio'),download=document.createElement('a'),edit=document.createElement('button');p.textContent=(t.variant?'✧ '+t.variant.name+' · ':'Original · ')+(t.link?[t.link.book,t.link.chapter].filter(Boolean).join(' · ')+' · ':'')+taller.when(t.originalId||t.id)+' · '+displayTime(t.seconds)+' · '+(t.rate/1000).toLocaleString('es-ES')+' kHz';const u=URL.createObjectURL(t.blob);urls.push(u);a.controls=true;a.preload='none';a.src=u;route(a);download.href=u;download.download=audioName(t);download.textContent=t.variant?'Descargar versión WAV':'Descargar original WAV';edit.textContent='Abrir copia en editor';edit.onclick=async()=>{if(mode!=='idle')return;const f=new File([t.blob],download.download,{type:'audio/wav'});f.vlProcessed=!!t.variant;if(t.link){let text=link?.cid===t.link.cid?q('text').value:'';if(!text)try{text=taller.current(await taller.docs()).find(r=>r.cid===t.link.cid)?.text||''}catch{}f.vl={...t.link,text}}if(mode!=='idle')return;q('close').click();abrir(f)};const drive=texto('button','Guardar WAV en Drive');drive.onclick=()=>{if(mode!=='idle')return;q('close').click();taller.drive('take:'+t.id)};drive.hidden=t===extra;const listen=texto('button','Escuchar y elegir voz','vlListen');
 listen.onclick=()=>{if(mode==='idle')review(t,false)};
 a.onplay=()=>{for(const other of q('takes').querySelectorAll('audio'))if(other!==a)other.pause()};
 div.append(p,listen,a,download,edit,drive);q('takes').append(div)}}
-function buttons(){const idle=mode==='idle';q('countIn').disabled=q('autoText').disabled=!idle;q('pending').disabled=!idle;q('pick').disabled=q('free').disabled=!idle;q('scroll').disabled=q('reset').disabled=mode==='starting'||mode==='countdown';q('noise').hidden=!idle;if(!idle){q('settings').open=false;q('saved').open=false;}q('settings').querySelector('summary').style.pointerEvents=idle?'':'none';q('saved').querySelector('summary').style.pointerEvents=idle?'':'none';q('start').disabled=!idle;q('noise').disabled=!idle;q('close').disabled=!idle;q('pause').disabled=!['record','paused'].includes(mode);q('stop').disabled=!['record','paused'].includes(mode);q('pause').textContent=mode==='paused'?'Continuar':'Pausar'}
-async function mic(){if(!navigator.mediaDevices?.getUserMedia||!window.AudioContext)throw Error('Abre la aplicación por HTTPS en Chrome.');stream=await navigator.mediaDevices.getUserMedia({audio:{channelCount:1,sampleRate:48000,echoCancellation:false,noiseSuppression:false,autoGainControl:false}});ctx=new AudioContext({sampleRate:48000});await ctx.resume();rate=ctx.sampleRate;await ctx.audioWorklet.addModule(new URL('./capture-worklet.js',location.href).href);const track=stream.getAudioTracks()[0];
-track.addEventListener('ended',()=>{if(mode==='record'||mode==='paused')finish()});
-track.addEventListener('mute',()=>{if(mode==='record'){mode='paused';setScroll(false);buttons();status('Micrófono interrumpido. Revisa la toma antes de continuar.')}});
-source=ctx.createMediaStreamSource(stream);node=new AudioWorkletNode(ctx,'vl-capture');mute=ctx.createGain();mute.gain.value=0;let maxPeak=0,energy=0,frames=0;
-node.port.onmessage=e=>{const x=e.data;let sum=0,peak=0;for(const v of x){sum+=v*v;peak=Math.max(peak,Math.abs(v))}const rms=Math.sqrt(sum/x.length);if(mode==='record'){chunks.push(x);count+=x.length;if(count/rate>=600)finish()}if(mode==='noise')noise.push(rms*rms);maxPeak=Math.max(maxPeak,peak);energy+=sum;frames+=x.length;
-if(performance.now()-last>100){last=performance.now();
-const dbValue=20*Math.log10(Math.max(1e-8,Math.sqrt(energy/frames)));
-q('meter').value=Math.min(1,Math.max(0,(20*Math.log10(Math.max(1e-8,maxPeak))+65)/65));const sec=Math.floor(count/rate);q('timer').textContent=String(Math.floor(sec/60)).padStart(2,'0')+':'+String(sec%60).padStart(2,'0');q('level').textContent=maxPeak>=.98?'Pico alto · aléjate un poco':dbValue<-80?'Sin señal • revisa el micro':Math.round(dbValue)+' dBFS';maxPeak=energy=frames=0}}}
+// Device labels only become available after permission on many phones.
+const md=navigator.mediaDevices,canRoute=typeof q('audition').setSinkId==='function';
+let micId='',sink='',devices=[],scanNo=0,measurement=null,levelTest=null,flushing=null,closing=false;
+const tracks=()=>stream?.getAudioTracks()[0];
+const audioOpts=(id='')=>({audio:{...(id?{deviceId:{exact:id}}:{}),channelCount:1,sampleRate:48000,echoCancellation:false,noiseSuppression:false,autoGainControl:false}});
+function clearRoom(){
+ measurement=null;q('room').hidden=q('voiceLevel').hidden=true;
+ q('badge').textContent=q('seconds').value+' s';q('badge').dataset.tone=''
+}
+q('seconds').value=['3','10','30'].includes(taller.read('seconds'))?taller.read('seconds'):'10';
+q('seconds').onchange=()=>{taller.write('seconds',q('seconds').value);clearRoom()};
+clearRoom();
+function updateList(id,kind,label,value){
+ const choices=devices.filter(x=>x.kind===kind&&x.deviceId&&x.deviceId!=='default'&&x.label);
+ const el=q(id);
+ el.replaceChildren(new Option(label,''),...choices.map(x=>new Option(x.label,x.deviceId)));
+ if(value&&choices.some(x=>x.deviceId===value))el.value=value;
+ return el.value
+}
+async function scan(grant=false){
+ const revision=++scanNo;
+ let probe=null;
+ try{
+  if(!md?.enumerateDevices)throw Error();
+  if(grant){
+   q('scan').disabled=true;
+   probe=await md.getUserMedia(audioOpts())
+  }
+  const found=await md.enumerateDevices();if(revision!==scanNo)return;
+  devices=found;
+  const prev=micId;
+  if(mode==='idle'){
+   micId=updateList('input','audioinput','Selección automática',micId);
+   if(prev!==micId){clearRoom();q('infoMic').textContent='El micrófono cambió. Compruébalo antes de grabar.'}
+   else if(grant)q('infoMic').textContent=micId?'Haz una prueba para comprobar tu elección.':'En automático · '+(probe.getAudioTracks()[0]?.label||'Micrófono sin identificar');
+  }
+  if(canRoute){
+   const old=sink;
+   sink=updateList('output','audiooutput','Salida del sistema',sink);
+   if(old!==sink){q('infoOut').textContent='Salida desconectada. El móvil elige la salida.';routeAll()}
+  }
+ }catch{
+  if(grant)q('infoMic').textContent='No pude ver los dispositivos. Comprueba el permiso de micrófono.'
+ }finally{probe?.getTracks().forEach(t=>t.stop());q('scan').disabled=mode!=='idle'}
+}
+q('scan').onclick=()=>scan(true);
+q('input').onchange=()=>{micId=q('input').value;clearRoom();q('infoMic').textContent=micId?'Prueba tu voz para comprobar el micrófono.':'El móvil decide qué micrófono usar.'};
+q('output').disabled=!canRoute;
+if(!canRoute)q('infoOut').textContent='Elige la salida en el móvil. Aquí no se puede cambiar.';
+else q('infoOut').textContent='La salida automática depende del móvil. Bluetooth puede cambiar al abrir el micro.';
+q('chooseOut').hidden=!canRoute||!md?.selectAudioOutput;
+q('chooseOut').onclick=async()=>{
+ try{
+  const chosen=await md.selectAudioOutput();await scan();
+  if(![...q('output').options].some(o=>o.value===chosen.deviceId))q('output').add(new Option(chosen.label||'Salida elegida',chosen.deviceId));
+  q('output').value=chosen.deviceId;q('output').onchange()
+ }catch{q('infoOut').textContent='Se conserva la salida anterior.'}
+};
+async function route(player){
+ if(!player)return;
+ const target=sink;
+ if(typeof player.setSinkId!=='function'){
+  if(target)q('infoOut').textContent='Este reproductor utiliza la salida del sistema.';
+  return
+ }
+ if(player.sinkId===target)return;
+ try{await player.setSinkId(target)}
+ catch{
+  if(target!==sink)return;
+  q('infoOut').textContent='No pude activar esa salida. Comprueba la salida del sistema.';
+  sink=q('output').value='';
+  if(player.sinkId)await player.setSinkId('').catch(()=>{});
+  if(target)routeAll()
+ }
+}
+window.vlRoute=route;
+function routeAll(){return Promise.all([...document.querySelectorAll('audio'),alt].map(route))}
+q('output').onchange=async()=>{
+ sink=q('output').value;
+ const choice=sink;
+ await routeAll();
+ if(sink===choice)q('infoOut').textContent=sink?'Salida de escucha · '+q('output').selectedOptions[0].textContent:'El móvil decide la salida de sonido.'
+};
+md?.addEventListener?.('devicechange',()=>{clearRoom();if(mode==='idle')scan();else if(mode==='record')status('Ha cambiado un dispositivo de audio.')});
+q('doneSetup').onclick=()=>q('prep').open=false;
+for(const d of [q('prep'),q('settings'),q('saved')])d.addEventListener('toggle',()=>{
+ if(d.open){setScroll(false);q('rec').scrollTop=0;d.scrollTop=0}
+ if(d===q('prep')&&d.open&&mode==='idle')scan()
+});
+function buttons(){
+ const idle=mode==='idle',live=['record','paused','saving','countdown'].includes(mode);
+ q('rec').classList.toggle('reading',live||mode==='starting'&&!q('prep').open);
+ q('recMark').textContent=mode==='record'?'● REC':mode==='paused'?'Ⅱ Pausa':'';
+ for(const id of ['countIn','autoText','pending','pick','free','start','noise','close','scan','input','seconds','testMic','chooseOut','doneSetup'])q(id).disabled=!idle;
+ q('output').disabled=!canRoute||!idle;
+ q('scroll').disabled=q('reset').disabled=mode==='starting'||mode==='countdown';
+ q('pause').disabled=q('stop').disabled=!['record','paused'].includes(mode);
+ q('pause').textContent=mode==='paused'?'Continuar':'Pausar';
+ q('cancelTest').hidden=mode!=='noise';
+ if(!live&&idle)q('recMark').textContent='';
+ if(live){q('prep').open=q('settings').open=q('saved').open=false;q('rec').scrollTop=0}
+ for(const id of ['settings','saved','prep']){
+  const s=q(id).querySelector('summary');s.style.pointerEvents=idle?'':'none';s.inert=!idle
+ }
+}
+function result(box,title,explain,tone){
+ box.hidden=false;box.dataset.tone=tone;box.replaceChildren(texto('b',title),document.createTextNode(explain))
+}
+const dbOf=a=>10*Math.log10(Math.max(1e-12,a));
+function grade(values,voice){
+ const sorted=[...values].sort((a,b)=>a-b);
+ if(!sorted.length||sorted.filter(x=>x>1e-12).length<sorted.length*.4&&sorted[sorted.length-1]<1e-6)return ['Sin señal suficiente','Revisa el micrófono y repite la prueba.','bad'];
+ const v=dbOf(voice?sorted[Math.floor(sorted.length*.94)]:sorted.reduce((a,b)=>a+b,0)/sorted.length);
+ if(sorted.filter(x=>x>1e-12).length<sorted.length*.4&&v<-50)return ['Sin señal suficiente','El sonido llega de forma intermitente. Repite la prueba.','bad'];
+ const meter=v.toFixed(1).replace('.',',')+' dBFS · ';
+ if(voice)return v<-55?['Apenas se oye',meter+'Comprueba el micro y lee una frase.','bad']:
+  v<-32?['Voz baja',meter+'Habla con un poco más de fuerza o acerca el micro.','mid']:
+  v>-9?['Voz muy alta',meter+'Prueba a alejar el micro.','bad']:['Buen nivel de voz',meter+'Conserva esa distancia.','ok'];
+ const spikes=dbOf(sorted[sorted.length-1])-v>12?' Hubo un pico de ruido.':'';
+ return v<=-50?['Entorno favorable',meter+'Buen momento para grabar.'+spikes,'ok']:
+  v<=-40?['Ruido moderado',meter+'Si puedes, apaga los aparatos cercanos.'+spikes,'mid']:
+  ['Demasiado ruido',meter+'Busca un lugar más tranquilo y vuelve a medir.'+spikes,'bad']
+}
+async function endTest(cancel=false){
+ const test=levelTest;if(!test||mode!=='noise')return;
+ mode='ending';clearInterval(test.tick);levelTest=null;buttons();
+ const valid=noise.length&&test.frames/rate>=test.seconds*.8;
+ const values=cancel?['Prueba cancelada','Puedes repetirla cuando quieras.','mid']:grade(valid?noise:[],test.voice);
+ if(!test.voice){
+  measurement=!cancel&&values[0]!=='Sin señal suficiente'?{floor:dbOf([...noise].sort((a,b)=>a-b)[Math.floor(noise.length*.5)]),id:tracks()?.getSettings?.().deviceId||micId,at:Date.now()}:null;
+  q('badge').dataset.tone=values[2];q('badge').textContent=measurement?['Favorable','Moderado','Alto'][['ok','mid','bad'].indexOf(values[2])]:'Sin medir'
+ }
+ await release();noise=[];mode='idle';buttons();
+ result(test.box,...values);status(values[0]);test.box.scrollIntoView({block:'nearest'});scan()
+}
+q('cancelTest').onclick=()=>endTest(true);
+q('testMic').onclick=()=>begin('voice');
+function measure(voice){
+ const seconds=voice?5:Number(q('seconds').value),box=q(voice?'voiceLevel':'room');
+ noise=[];mode='noise';const test=levelTest={voice,seconds,box,frames:0};
+ buttons();source.connect(node).connect(mute).connect(ctx.destination);
+ const start=performance.now();
+ function tick(){
+  if(mode!=='noise')return;
+  const left=seconds-(performance.now()-start)/1000;
+  if(left<=0)return endTest();
+  const msg=(voice?'Lee una frase · ':'Guarda silencio · ')+Math.ceil(left)+' s';
+  status(msg);result(box,msg,noise.length&&noise[noise.length-1]>1e-12?Math.round(dbOf(noise[noise.length-1]))+' dBFS':'Escuchando…','mid')
+ }
+ test.tick=setInterval(tick,250);tick();q('cancelTest').scrollIntoView({block:'nearest'})
+}
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&levelTest)endTest(true)});
+function drain(){
+ if(!node||ctx?.state!=='running')return Promise.resolve();
+ return new Promise(ok=>{
+  const done=()=>{if(flushing===done)flushing=null;clearTimeout(timer);ok()};
+  const timer=setTimeout(done,190);flushing=done;node.port.postMessage('flush')
+ })
+}
+async function mic(){
+ if(!md?.getUserMedia||!window.AudioContext)throw Error('Abre la aplicación por HTTPS en Chrome.');
+ try{stream=await md.getUserMedia(audioOpts(micId))}
+ catch(e){if(micId&&e.name!=='NotAllowedError')throw Error('Elige otro micrófono o usa la selección automática.');throw e}
+ const track=tracks(),actualId=track.getSettings?.().deviceId||'';
+ if(micId&&actualId&&actualId!==micId)throw Error('El móvil eligió otro micrófono. Revisa la selección.');
+ q('infoMic').textContent='Última entrada · '+(track.label||'Sin identificar')+(micId&&!actualId?' · No se pudo confirmar.':'');
+ if(measurement&&(measurement.id!==(actualId||micId)||Date.now()-measurement.at>1800000))clearRoom();
+ ctx=new AudioContext({sampleRate:48000});await ctx.resume();rate=ctx.sampleRate;
+ await ctx.audioWorklet.addModule(new URL('./capture-worklet.js',location.href).href);
+ track.addEventListener('ended',()=>{if(mode==='noise')endTest(true);else if(mode==='record'||mode==='paused')finish()});
+ track.addEventListener('mute',()=>{if(mode==='record'){restoreScroll=scroll;mode='paused';setScroll(false);buttons();status('Micrófono interrumpido. Revisa la toma.')}});
+ if(track.readyState!=='live')throw Error('Micrófono desconectado.');
+ source=ctx.createMediaStreamSource(stream);node=new AudioWorkletNode(ctx,'vl-capture');mute=ctx.createGain();mute.gain.value=0;
+ let maxPeak=0,energy=0,frames=0,low=0,clipUntil=0;
+ node.port.onmessage=e=>{
+  const x=e.data;if(x==='flushed'){if(flushing)flushing();return}
+  if(!x?.length)return;
+  let sum=0,peak=0;for(const sample of x){sum+=sample*sample;peak=Math.max(peak,Math.abs(sample))}
+  if(mode==='record'||(mode==='saving'&&flushing)){
+   const n=Math.min(x.length,600*rate-count);
+   if(n>0){chunks.push(n===x.length?x:x.subarray(0,n));count+=n}
+   if(count>=600*rate&&mode==='record')finish()
+  }
+  if(mode==='noise'&&levelTest){noise.push(sum/x.length);levelTest.frames+=x.length}
+  if(mode!=='record')return;
+  maxPeak=Math.max(maxPeak,peak);energy+=sum;frames+=x.length;
+  const now=performance.now();
+  if(now-last>110){
+   last=now;const v=dbOf(energy/frames);
+   low=(v>-55&&v<-32)?low+frames/rate:Math.max(0,low-frames/rate*.4);
+   if(maxPeak>=.98)clipUntil=now+800;
+   q('meter').value=Math.min(1,Math.max(0,(dbOf(maxPeak*maxPeak)+65)/65));
+   q('timer').textContent=displayTime(count/rate);
+   q('level').textContent=now<clipUntil?'Pico alto':v<-87?'Sin señal':(low>.8?'Baja · ':'')+Math.round(v)+' dBFS';
+   q('level').style.color=now<clipUntil?'#ffb3af':low>.8?'#ffd491':'';
+   maxPeak=energy=frames=0
+  }
+ }
+}
+let restoreScroll=false;
+q('pause').onclick=async()=>{
+ if(!['paused','record'].includes(mode)||closing)return;
+ if(tracks()?.muted){status('Micrófono interrumpido. Puedes detener la toma.');return}
+ if(mode==='record'){
+  restoreScroll=scroll;setScroll(false);closing=true;q('pause').disabled=true;
+  await drain();closing=false;if(mode!=='record')return;
+  mode='paused';q('level').textContent='En pausa';q('meter').value=0
+ }else{
+  await ctx.resume().catch(()=>{});if(mode!=='paused')return;
+  if(ctx.state!=='running'){status('Revisa el micrófono.');return}
+  await drain();if(mode!=='paused')return;
+  mode='record';if(restoreScroll)setScroll(true)
+ }
+ status('');buttons()
+};
 async function release(){if(node){node.port.onmessage=null;node.disconnect();node=null}if(stream){stream.getTracks().forEach(t=>t.stop());stream=null}if(ctx){await ctx.close().catch(()=>{});ctx=null}q('meter').value=0;q('level').textContent='Micrófono apagado'}
 const cue=q('cue'), cueOn=q('countIn'), follow=q('autoText');
 for(const [el,key] of [[cueOn,'countIn'],[follow,'autoText']]){
@@ -3493,18 +4508,11 @@ async function begin(test){
  if(!test){
   setScroll(false);chunks=[];count=0;q('timer').textContent='00:00';
  }
- mode='starting';status('Abriendo micrófono…');buttons();
+ mode='starting';if(!test){q('rec').classList.add('reading');q('prep').open=q('settings').open=q('saved').open=false}status('Abriendo micrófono…');buttons();
  try{
   await mic();
   if(test){
-   noise=[];mode='noise';status('Guarda silencio durante 3 segundos…');
-   source.connect(node).connect(mute).connect(ctx.destination);
-   setTimeout(async()=>{
-    const v=10*Math.log10(Math.max(1e-12,noise.reduce((a,b)=>a+b,0)/Math.max(1,noise.length)));
-    await release();mode='idle';buttons();
-    status(noise.length?'Ruido digital aproximado · '+v.toFixed(1)+' dBFS':'No llegó señal del micrófono.')
-   },3000);
-   return
+   measure(test==='voice');return
   }
   const track=stream.getAudioTracks()[0],auto=follow.checked&&!!q('read').textContent.trim();
   let ready=!document.hidden;
@@ -3521,7 +4529,7 @@ async function begin(test){
   // The graph receives no microphone samples until the visual countdown finishes.
   originPos=q('read').scrollTop;
   source.connect(node).connect(mute).connect(ctx.destination);
-  mode='record';status('Grabando · '+rate+' Hz · máximo 10 min por toma');buttons();
+  mode='record';status('');buttons();
   prev=performance.now();setScroll(auto)
  }catch(e){
   interruptCue();await release();mode='idle';buttons();
@@ -3530,20 +4538,20 @@ async function begin(test){
 }
 async function finish(){
  if(!['record','paused'].includes(mode))return;
- mode='saving';buttons();setScroll(false);status('Preparando escucha…');
+ const running=mode==='record';mode='saving';buttons();setScroll(false);status('Preparando escucha…');if(running)await drain();
  await release();
  q('timer').textContent=displayTime(count/rate);
  if(!count){mode='idle';buttons();status('No llegaron datos del micrófono. Comprueba el permiso e inténtalo otra vez.');return}
  let t;
  try{
-  t={id:Date.now(),link,blob:wav(chunks,count,rate),seconds:count/rate,rate,startPos:originPos,freeStart:link?undefined:q('text').value.slice(0,120)};
+  t={id:Date.now(),link,blob:wav(chunks,count,rate),seconds:count/rate,rate,...(measurement?{floor:measurement.floor}:{}),startPos:originPos,freeStart:link?undefined:q('text').value.slice(0,120)};
   chunks=[];
   try{await provisional('add',t)}catch{volatile=t}
   await pending();status('Toma pendiente de revisión.')
  }catch{status('No se pudo preparar la toma. Comprueba el espacio del dispositivo.')}
  mode='idle';buttons();if(t)await review(t,true)
 }
-q('start').onclick=()=>begin(false);q('noise').onclick=()=>begin(true);q('stop').onclick=finish;q('pause').onclick=()=>{if(stream?.getAudioTracks()[0]?.muted){status('Micrófono aún interrumpido. Puedes detener la toma.');return}mode=mode==='record'?'paused':'record';if(mode==='paused')setScroll(false);status(mode==='paused'?'En pausa':'Grabando');buttons()};q('close').onclick=()=>{bookmark();q('takes').querySelectorAll('audio').forEach(a=>a.pause());q('rec').hidden=true;setScroll(false)};q('text').oninput=()=>{q('read').textContent=q('text').value;try{localStorage.setItem('vl-rec-text',q('text').value)}catch{}};try{q('text').value=localStorage.getItem('vl-rec-text')||''}catch{}q('read').textContent=q('text').value;let font=24;try{font=Math.max(14,Math.min(48,Number(localStorage.getItem('vl-rec-font')||24)||24))}catch{}function setFont(n){font=Math.max(14,Math.min(48,n));q('size').textContent=font;q('read').style.fontSize=font+'px';q('minus').disabled=font<=14;q('plus').disabled=font>=48;try{localStorage.setItem('vl-rec-font',String(font))}catch{}}q('minus').onclick=()=>setFont(font-2);q('plus').onclick=()=>setFont(font+2);setFont(font);const speeds=[4,6,9,12,16,20,25,32,42,55];
+q('start').onclick=()=>begin(false);q('noise').onclick=()=>begin(true);q('stop').onclick=finish;q('close').onclick=()=>{if(mode!=='idle')return;bookmark();q('takes').querySelectorAll('audio').forEach(a=>a.pause());q('rec').hidden=true;setScroll(false)};q('text').oninput=()=>{q('read').textContent=q('text').value;try{localStorage.setItem('vl-rec-text',q('text').value)}catch{}};try{q('text').value=localStorage.getItem('vl-rec-text')||''}catch{}q('read').textContent=q('text').value;let font=24;try{font=Math.max(14,Math.min(48,Number(localStorage.getItem('vl-rec-font')||24)||24))}catch{}function setFont(n){font=Math.max(14,Math.min(48,n));q('size').textContent=font;const r=q('read'),ratio=r.scrollTop/Math.max(r.scrollHeight,1);r.style.fontSize=font+'px';if(ratio){r.scrollTop=ratio*r.scrollHeight;offset=r.scrollTop}q('minus').disabled=font<=14;q('plus').disabled=font>=48;try{localStorage.setItem('vl-rec-font',String(font))}catch{}}q('minus').onclick=()=>setFont(font-2);q('plus').onclick=()=>setFont(font+2);setFont(font);const speeds=[4,6,9,12,16,20,25,32,42,55];
 let pace=0;
 function setPace(n){
  pace=Math.min(10,Math.max(1,Math.round(n)||4));
@@ -3571,9 +4579,9 @@ function frame(t){
  prev=t;requestAnimationFrame(frame)
 }
 requestAnimationFrame(frame);
-const open=document.createElement('button');open.className='primary large';open.textContent='🎙 Estudio de grabación';document.getElementById('open').after(open);open.onclick=()=>{q('rec').hidden=false;q('rec').scrollTop=0;q('settings').open=!q('text').value;q('saved').open=false;render();pending()};let link=null;
+const open=document.createElement('button');open.className='primary large';open.textContent='🎙 Estudio de grabación';document.getElementById('open').after(open);open.onclick=()=>{q('rec').hidden=false;q('rec').scrollTop=0;q('prep').open=false;q('settings').open=!q('text').value;q('saved').open=false;render();pending()};let link=null;
 const memory=taller.read,keep=taller.write;
-function bookmark(){if(link&&!q('rec').hidden)keep('pos.'+link.cid,String(q('read').scrollTop))}
+function bookmark(){if(link&&!q('rec').hidden&&q('read').clientHeight)keep('pos.'+link.cid,String(q('read').scrollTop))}
 let markTimer;
 q('read').addEventListener('scroll',()=>{if(!markTimer)markTimer=setTimeout(()=>{markTimer=0;bookmark()},650)});
 document.addEventListener('visibilitychange',()=>{if(document.hidden)bookmark()});
