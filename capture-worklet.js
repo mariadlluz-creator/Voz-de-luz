@@ -1,0 +1,1 @@
+class Capture extends AudioWorkletProcessor{process(i){const x=i[0]?.[0];if(x)this.port.postMessage(x.slice());return true}}registerProcessor('vl-capture',Capture)
