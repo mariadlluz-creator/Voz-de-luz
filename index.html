@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#110f1b">
 <meta name="color-scheme" content="dark">
-<meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; font-src data:; img-src 'self' data: blob:; manifest-src 'self'; media-src blob:; worker-src 'self' blob:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' https://accounts.google.com/gsi/client; style-src 'unsafe-inline' https://accounts.google.com/gsi/style; frame-src https://accounts.google.com/gsi/; font-src data:; img-src 'self' data: blob:; manifest-src 'self'; media-src blob:; worker-src 'self' blob:; connect-src https://accounts.google.com/gsi/ https://www.googleapis.com/drive/ https://www.googleapis.com/upload/drive/; base-uri 'none'; form-action 'none'">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png">
 <title>Voz de Luz · Estudio de narración</title>
@@ -427,6 +427,26 @@ input[type=checkbox]{flex-shrink:0;width:1.4rem;height:1.4rem;margin:0}
 @media(max-width:370px){#review{font-size:.9rem;gap:.4rem;padding-inline:.6rem}.hear button{font-size:.88rem}#takes .ask{font-size:.97rem}#quote{font-size:.97rem}.reviewTop{font-size:.8rem}}
 
 </style>
+<style>#vEnter{justify-content:space-between;margin-top:.85rem;padding:.77rem .88rem;background:linear-gradient(112deg,#453353,#30243d);border-color:#695372;color:#ffe0a6}
+#vEnter .ic:last-child{transform:rotate(-90deg)}
+#vault h3{margin:1rem 0 .45rem;font:400 1.28rem var(--display);color:#ffe0ab}
+#vault .desc{font-size:.92rem;margin:.5rem 0}
+#vault .vHero{display:flex;align-items:center;gap:.85rem;border:1px solid #665078;border-radius:1rem;padding:1rem;background:radial-gradient(circle at 5% 10%,#57376680,transparent 65%),#2b2138;margin:.45rem 0 .7rem}
+#vault .vHero h3,#vault .vHero p{margin:0}
+.vHero svg{width:2.55rem;color:var(--gold);flex-shrink:0}
+#vault .wide{margin:.23rem 0}
+#vault details{border-block:1px solid #544262;margin-top:.6rem;padding:.15rem 0}
+#vault summary{font-weight:bold;font-size:.96rem}
+#vault code{font-size:.84rem;display:block;padding-bottom:.8rem}
+#vault,#vStatus{overflow-wrap:anywhere}
+#vStatus{background:#191424;border-left:3px solid var(--gold);padding:.8rem;border-radius:.35rem;margin:.8rem 0;white-space:pre-line;font-size:.95rem}
+#vStatus.bad{color:#ffd2bf;border-color:#ef948a}
+#vSummary{max-height:24vh;overflow:auto}
+#vSummary p{padding:.4rem 0;border-bottom:1px solid var(--edge)}
+#vHistory button{font-size:.93rem;justify-content:flex-start;text-align:left}
+#vAccount{color:#e0d1ef}
+#vBack{min-height:2.35rem}
+</style>
 </head>
 <body>
 <svg aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden"><defs><symbol id="i-repeat" viewBox="0 0 24 24"><path d="M3 12V9a5 5 0 0 1 5-5h11m-3.5-3L19 4l-3.5 3.5M21 12v3a5 5 0 0 1-5 5H5m3.5-3.5L5 20l3.5 3M8 11v2m4-4v6m4-4v2"/></symbol><symbol id="i-check" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></symbol><symbol id="i-next" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol><symbol id="i-headphones" viewBox="0 0 24 24"><path d="M3 17v-5a9 9 0 0 1 18 0v5M3 14h4v6H5a2 2 0 0 1-2-2v-4zm18 0h-4v6h2a2 2 0 0 0 2-2v-4z"/></symbol><symbol id="i-books" viewBox="0 0 24 24"><path d="M4 5h4v15H4z M11.5 4v16 M15 5l3-.8 4 15-3.1.8z"/></symbol><symbol id="i-open" viewBox="0 0 24 24"><path d="M3 9V5.8A1.8 1.8 0 0 1 4.8 4H10l2 2h7a2 2 0 0 1 2 2v1 M4 10h16.6a1.4 1.4 0 0 1 1.35 1.8l-1.6 6.7a2 2 0 0 1-2 1.5H5.6a2 2 0 0 1-2-1.5L2 11.8A1.5 1.5 0 0 1 4 10Z"/></symbol><symbol id="i-lock" viewBox="0 0 24 24"><path d="M8 10V7a4 4 0 1 1 8 0v3 M7 10h10a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2z M12 14v3"/></symbol><symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M6 18 18 6"/></symbol><symbol id="i-file" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z M14 2v6h6 M8 14v2m2.7-5v8m2.6-7v6m2.7-4v2"/></symbol><symbol id="i-wave" viewBox="0 0 24 24"><path d="M2 11v2m4-6v10M10 3v18m4-14v10m4-8v6m4-4v2"/></symbol><symbol id="i-spark" viewBox="0 0 24 24"><path d="M10.1 3.9C11 10 12.2 11.3 18 12.3c-5.8 1-7 2.2-7.9 8.6C9 14.5 8 13.3 2 12.3c6-1 7-2.3 8.1-8.4z M19 2v5M16.5 4.5h5M19.5 17v4M17.5 19h4"/></symbol><symbol id="i-play" viewBox="0 0 24 24"><path d="M6.5 4.5a1 1 0 0 1 1.5-.85l12 7.5a1 1 0 0 1 0 1.7l-12 7.5a1 1 0 0 1-1.5-.85z" fill="currentColor" stroke="none"/></symbol><symbol id="i-pause" viewBox="0 0 24 24"><path d="M6 4h3.5v16H6z M14.5 4H18v16h-3.5z" fill="currentColor" stroke="none"/></symbol><symbol id="i-rew" viewBox="0 0 24 24"><path d="M4.6 8a8.6 8.6 0 1 1-1.1 6 M4.5 3.8v4.4h4.4 M14.2 8.9h-3.6l-.45 3.3c5.8-1.8 5.2 5.8-.2 3.5" stroke-width="1.45"/></symbol><symbol id="i-fwd" viewBox="0 0 24 24"><path d="M19.4 8a8.6 8.6 0 1 0 1.1 6 M19.5 3.8v4.4h-4.4 M14.2 8.9h-3.6l-.45 3.3c5.8-1.8 5.2 5.8-.2 3.5" stroke-width="1.45"/></symbol><symbol id="i-rain" viewBox="0 0 24 24"><path d="M5 15a4.4 4.4 0 0 1 1.4-8.6 6.1 6.1 0 0 1 11.6 1A4 4 0 0 1 19 15 M9 13l-2 5 M13 16l-2 5m6-8-2 5"/></symbol><symbol id="i-cut" viewBox="0 0 24 24"><path d="M8.2 8.3 20 20M8.2 15.7 20 4 M9 6A3 3 0 1 1 3 6a3 3 0 1 1 6 0M9 18a3 3 0 1 1-6 0a3 3 0 1 1 6 0"/></symbol><symbol id="i-sliders" viewBox="0 0 24 24"><path d="M3 7h3m4 0h11M3 17h11m4 0h3M10 7a2.2 2.2 0 1 1-4.4 0A2.2 2.2 0 1 1 10 7zm8.3 10a2.2 2.2 0 1 1-4.4 0 2.2 2.2 0 1 1 4.4 0z"/></symbol><symbol id="i-save" viewBox="0 0 24 24"><path d="M12 3v11m-4-4 4 4 4-4 M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></symbol><symbol id="i-share" viewBox="0 0 24 24"><path d="M18 7a2.5 2.5 0 1 0 0-5 2.5 2.5 0 1 0 0 5z M6 14.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 1 0 0 5z M18 22a2.5 2.5 0 1 0 0-5 2.5 2.5 0 1 0 0 5z M8.1 10.6l7.8-4.8m-7.8 7.6 7.8 4.8"/></symbol><symbol id="i-bookmark" viewBox="0 0 24 24"><path d="M6 3h12v18l-6-4-6 4z"/></symbol><symbol id="i-help" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0zM9.3 9a2.8 2.8 0 1 1 4.7 2.3C12.8 12.4 12 12 12 14m0 3v.1"/></symbol><symbol id="i-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol><symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 2c-2.3 1.7-6 2.8-8 3v6q0 7 8 11 8-4 8-11V5c-2-.2-5.7-1.3-8-3z M9 12l2 2 4-4"/></symbol><symbol id="i-mute" viewBox="0 0 24 24"><path d="M7 8l5-4v16l-5-4H3V8zM16 10l5 5m0-5-5 5"/></symbol><symbol id="i-sea" viewBox="0 0 24 24"><path d="M2 7q2 2 5 0t5 0 5 0 5 0M2 12q2 2 5 0t5 0 5 0 5 0M2 17q2 2 5 0t5 0 5 0 5 0"/></symbol><symbol id="i-wind" viewBox="0 0 24 24"><path d="M3 8h9a3 3 0 1 0-3-3M2 12h17a2.5 2.5 0 1 0-2.5-2.5M4 16h10a2.5 2.5 0 1 1-2.5 2.5"/></symbol><symbol id="i-reset" viewBox="0 0 24 24"><path d="M3 5v6h6M3.3 11a9 9 0 1 1 2.3 7.3"/></symbol><symbol id="i-trim" viewBox="0 0 24 24"><path d="M5 2v14a3 3 0 0 0 3 3h14M2 5h14a3 3 0 0 1 3 3v14"/></symbol><symbol id="i-plus" viewBox="0 0 24 24"><path d="M5 12h14 M12 5v14"/></symbol></defs></svg>
@@ -516,7 +536,7 @@ input[type=checkbox]{flex-shrink:0;width:1.4rem;height:1.4rem;margin:0}
     <p>El editor reduce ruidos constantes y suaviza las pausas. Los sonidos que coinciden con la voz pueden seguir oyéndose. Para quitar una frase, marca sus dos extremos en Recortar.</p>
   </div>
 </details>
-<footer><span><svg class="ic" aria-hidden="true"><use href="#i-shield"/></svg> Procesamiento en tu dispositivo</span><span>Versión 0.4</span></footer>
+<footer><span><svg class="ic" aria-hidden="true"><use href="#i-shield"/></svg> Procesamiento en tu dispositivo</span><span>Versión 0.5</span></footer>
 </main>
 <dialog id="panel" aria-labelledby="heading">
   <div class="dhead"><h2 id="heading"></h2><button class="bare" id="close" aria-label="Cerrar"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg></button></div>
@@ -598,10 +618,55 @@ input[type=checkbox]{flex-shrink:0;width:1.4rem;height:1.4rem;margin:0}
     </section>
     <section id="library" hidden>
       <div class="row"><button id="newStory" class="light"><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg> Nueva historia</button><button class="text" id="restore"><svg class="ic" aria-hidden="true"><use href="#i-open"/></svg> Abrir .luz</button></div>
+      <button id="vEnter" class="light wide"><svg class="ic" aria-hidden="true"><use href="#i-shield"/></svg>Copias de seguridad<svg class="ic" aria-hidden="true"><use href="#i-down"/></svg></button>
       <div id="list"></div>
       <p id="dbNote" class="desc"></p>
     </section>
-    <section id="chapter" hidden>
+        <section id="vault" hidden>
+      <button class="text" id="vBack">‹ Mi biblioteca</button>
+      <div class="vHero">
+        <svg viewBox="0 0 52 52" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M26 4Q38 11 44 11V25Q43 40 26 48Q9 40 8 25V11Q14 11 26 4Z"/><path d="M18 25L24 31L35 19"/></g></svg>
+        <div><h3 id="vCount">Tu biblioteca</h3><p class="desc" id="vSize"></p></div>
+      </div>
+      <p class="desc" id="vInfo">Se incluyen todas las versiones guardadas. Guarda antes los cambios del editor.</p>
+      <p id="vStatus" hidden role="status" aria-live="polite"></p>
+      <div id="vPreview" hidden>
+        <h3 id="vOrigin">Revisar copia</h3>
+        <div id="vSummary"></div>
+        <p class="desc">Se añaden solo las versiones que faltan. Se conservan las que ya tienes.</p>
+        <button id="vConfirm" class="primary wide">Restaurar versiones</button>
+        <button id="vDismiss" class="text wide">Cancelar</button>
+      </div>
+      <div id="vOptions">
+        <h3>En tu dispositivo</h3>
+        <button id="vDownload" class="primary wide"><svg class="ic" aria-hidden="true"><use href="#i-save"/></svg>Descargar biblioteca</button>
+        <button id="vOpen" class="light wide">Restaurar desde un archivo</button>
+        <input type="file" id="vFile" hidden>
+        <p class="desc">El archivo .luzbib contiene la biblioteca completa sin cifrar. Guárdalo en privado. También puedes elegirlo en Drive desde Archivos.</p>
+        <div id="vReady" hidden><button class="light wide" id="vShare">Compartir copia…</button></div>
+        <h3>Google Drive</h3>
+        <p class="desc" id="vAccount">Sin conectar. La copia local funciona sin Internet.</p>
+        <div id="vSetup">
+          <details id="vConfig"><summary>Configurar Google Drive<svg class="ic push" aria-hidden="true"><use href="#i-down"/></svg></summary>
+            <p class="desc">Usa el ID de cliente web de tu propio proyecto de Google. Solo se recuerda en este navegador. Nunca pegues contraseñas ni secretos.</p>
+            <label for="vClient">ID de cliente de Google</label>
+            <input id="vClient" type="text" spellcheck="false" autocomplete="off" autocapitalize="off" maxlength="230" placeholder="…apps.googleusercontent.com">
+            <button id="vSet" class="light wide">Guardar ID en este dispositivo</button>
+            <p class="desc">Origen web para Google</p><code id="vHost"></code>
+          </details>
+          <button id="vConnect" class="light wide" hidden>Conectar con Google</button>
+          <p class="desc">Al conectar, Google te pedirá acceso a los archivos que esta aplicación cree o que compartas con ella.</p>
+        </div>
+        <div id="vCloud" hidden>
+          <p class="desc">En «Voz de Luz · Copias» se guardan las versiones nuevas y un índice por copia. Conserva juntos todos los archivos de la carpeta.</p>
+          <button id="vUpload" class="primary wide">Guardar biblioteca en Drive</button>
+          <button id="vBrowse" class="light wide">Restaurar desde Drive</button>
+          <div id="vHistory" hidden></div>
+          <button id="vLogout" class="text wide">Desconectar en esta aplicación</button>
+        </div>
+      </div>
+    </section>
+<section id="chapter" hidden>
       <label for="story">Historia</label>
       <input id="story" list="titles" type="text" maxlength="140" placeholder="Título de tu historia">
       <datalist id="titles"></datalist>
@@ -1847,7 +1912,7 @@ async function biblioteca(){
   const regs=await inventario();
   if(actual!=='library')return;
   $('list').replaceChildren();$('titles').replaceChildren();
-  $('dbNote').textContent=enDisco?'Esta biblioteca está en el navegador de este dispositivo. Descarga el archivo .luz de cada capítulo como copia de seguridad.':'El navegador no ofrece almacenamiento local aquí. Para conservar un capítulo, descarga su archivo .luz antes de cerrar.';
+  $('dbNote').textContent=enDisco?'Esta biblioteca está en el navegador de este dispositivo. Usa Copias de seguridad para guardar todas las versiones o la flecha para un solo capítulo.':'El navegador no ofrece almacenamiento local aquí. Para conservar un capítulo, descarga su archivo .luz antes de cerrar.';
   if(!regs.length)$('list').append(texto('p','Aquí puedes reunir el texto, el audio original y los ajustes de cada capítulo.','desc'));
   const porHistoria=new Map();
   for(const reg of regs){
@@ -1908,12 +1973,15 @@ $('addVersion').onclick=async()=>{
   }
 };
 function infoFile(f){return f?{nombre:f.name,tipo:f.type,n:f.size}:null}
-function portar(reg){
+function capBlob(reg){
   const {audio,efecto,...valores}=reg;
   const datos=new TextEncoder().encode(JSON.stringify({...valores,audio:infoFile(audio),efecto:infoFile(efecto)}));
   const cab=new Uint8Array(8);cab.set([76,85,90,49]);new DataView(cab.buffer).setUint32(4,datos.byteLength,true);
   const bin=new Blob([cab,datos,audio||'',efecto||''],{type:'application/octet-stream'});
-  const url=URL.createObjectURL(bin);
+  return bin
+}
+function portar(reg){
+  const url=URL.createObjectURL(capBlob(reg));
   descargar(url,tituloSeguro(reg.historia)+'_'+tituloSeguro(reg.capitulo)+'_'+Date.now()+'.luz');
   setTimeout(()=>URL.revokeObjectURL(url),120000)
 }
@@ -2220,6 +2288,377 @@ $('refine').onclick=()=>{
   mostrar('trim','Ajustar corte')
 };
 
+
+
+;(()=>{
+'use strict';
+const MB=1048576,MAX=305*MB,codec=new TextEncoder(),utf=new TextDecoder('utf-8',{fatal:true});
+const msg=(s='',bad=false)=>{
+  const p=$('vStatus');p.hidden=!s;p.textContent=s;p.classList.toggle('bad',bad);
+  if(s)document.querySelector('.dbody').scrollTop=0
+};
+class Notice extends Error{}
+const fail=s=>{throw new Notice(s)},guard=(test,s='La copia está incompleta o dañada. Elige otra copia.')=>{if(!test)fail(s)};
+const version=n=>n===1?'1 versión':n+' versiones';
+const bytes=n=>n<MB?Math.ceil(n/1024)+' KB':(n/MB).toLocaleString('es',{maximumFractionDigits:1})+' MB';
+let prepared=null,download=null,running=false,ctrl;
+function refresh(){
+  prepared=null;download=null;$('vPreview').hidden=$('vReady').hidden=$('vHistory').hidden=true;$('vOptions').hidden=false;
+  $('vHistory').replaceChildren();$('vSummary').replaceChildren();msg()
+}
+async function run(job){
+  if(running)return;
+  running=ocupado=true;ctrl=new AbortController();
+  $('close').hidden=true;$('vault').querySelectorAll('button,input').forEach(b=>b.disabled=true);
+  try{await job()}catch(e){
+    msg(e instanceof Notice?e.message:e?.name==='QuotaExceededError'?'No hay espacio suficiente. Se ha cancelado la restauración.':e?.name==='AbortError'?'Operación interrumpida. Vuelve a intentarlo.':'No se pudo completar la operación. Comprueba el espacio, el archivo y la conexión si usas Drive.',true)
+  }finally{
+    running=ocupado=false;$('close').hidden=false;$('vault').querySelectorAll('button,input').forEach(b=>b.disabled=false);ctrl=null
+  }
+}
+function action(id,job){$(id).onclick=()=>run(job)}
+async function records(){
+  let list;
+  try{list=await transaccion()}catch{fail('No puedo leer toda la biblioteca. Descarga los capítulos visibles con sus flechas .luz antes de cerrar.')}
+  return list.concat(memoria)
+}
+async function stats(){
+  const rows=await records(),n=rows.reduce((s,r)=>s+capBlob(r).size,0);
+  $('vCount').textContent=version(rows.length);
+  $('vSize').textContent=rows.filter(r=>r.audio).length+' con audio · '+bytes(n);
+  $('vInfo').textContent=rows.length?'Incluye todas las versiones guardadas. Guarda antes los cambios del editor.':'Guarda un capítulo o recupera una copia anterior.';
+}
+const hex=b=>Array.from(new Uint8Array(b),n=>n.toString(16).padStart(2,'0')).join('');
+async function hash(blob){return hex(await crypto.subtle.digest('SHA-256',await blob.arrayBuffer()))}
+const nowName=()=>new Date().toISOString().replaceAll(':','-').split('.')[0]+'Z';
+async function scan(){
+  const rows=await records(),items=[];
+  guard(rows.length,'Aún no hay versiones guardadas.');
+  guard(rows.length<=10000,'Esta biblioteca supera las 10 000 versiones por copia.');
+  for(let i=0;i<rows.length;i++){
+    msg('Preparando versión '+(i+1)+' de '+rows.length+'…');
+    const blob=capBlob(rows[i]);
+    const roundtrip=await parseChapter(blob);
+    const sha=await hash(blob);
+    guard(await hash(capBlob(roundtrip))===sha,'Una versión no se pudo comprobar. Descarga su .luz por separado.');
+    items.push({blob,size:blob.size,sha})
+  }
+  return items
+}
+async function parseChapter(blob){
+  try{
+    guard(blob.size>8&&blob.size<=MAX);
+    const reg=await descomponer(blob);
+    const n=new DataView(await blob.slice(4,8).arrayBuffer()).getUint32(0,true);
+    const data=JSON.parse(utf.decode(await blob.slice(8,8+n).arrayBuffer()));
+    guard(data.historia.trim()&&data.capitulo.trim()&&data.historia.length<=140&&data.capitulo.length<=160);
+    guard(Number.isSafeInteger(data.fecha)&&data.fecha>=0&&data.fecha<8640000000000000);
+    reg.fecha=data.fecha;
+    for(const k of ['audio','efecto']){
+      if(reg[k]){
+        const d=data[k];guard(typeof d.nombre==='string'&&d.nombre.length<=1024&&typeof d.tipo==='string'&&d.tipo.length<=256);
+        reg[k]=new File([reg[k]],d.nombre,{type:d.tipo})
+      }
+    }
+    guard(!reg.efecto||reg.audio);
+    if(reg.audio){
+      guard(reg.partes.length&&data.ajustes&&typeof data.ajustes==='object');
+      const p=validarAjustes(data.ajustes);
+      guard(Object.keys(data.ajustes).every(k=>Object.hasOwn(p,k)&&p[k]===data.ajustes[k]));
+      reg.ajustes=data.ajustes
+    }else{reg.ajustes=null;reg.revision=null;reg.partes=null}
+    guard(!reg.revision||(Array.isArray(reg.revision.lista)&&Array.isArray(reg.revision.omitidas)));
+    const {historia,capitulo,texto,fecha,audio,efecto,ajustes,partes,revision}=reg;return {historia,capitulo,texto,fecha,audio,efecto,ajustes,partes,revision}
+  }catch{fail('No se puede leer una de las versiones del capítulo. La biblioteca se mantiene intacta.')}
+}
+const signature='VozDeLuz/1';
+function indexData(items){
+  return {format:signature,date:Date.now(),items:items.map(({size,sha,id})=>({size,sha,id}))}
+}
+function checkIndex(index,remote=false){
+  guard(index?.format===signature&&Array.isArray(index.items)&&index.items.length>0&&index.items.length<=10000);
+  guard(Number.isSafeInteger(index.date)&&index.date>0&&index.date<8640000000000000);
+  for(const item of index.items){
+    guard(item&&Number.isSafeInteger(item.size)&&item.size>8&&item.size<=MAX&&typeof item.sha==='string'&&/^[0-9a-f]{64}$/.test(item.sha));
+    if(remote)guard(typeof item.id==='string'&&/^[a-zA-Z0-9_-]{1,250}$/.test(item.id))
+  }
+  return index
+}
+function parseJson(buffer){
+  try{return JSON.parse(utf.decode(buffer))}catch{fail('El índice de la copia está dañado.')}
+}
+action('vDownload',async()=>{
+  refresh();
+  const items=await scan(),meta=codec.encode(JSON.stringify(indexData(items))),cab=new Uint8Array(40);
+  cab.set(codec.encode('VLB1'));new DataView(cab.buffer).setUint32(4,meta.length,true);
+  cab.set(new Uint8Array(await crypto.subtle.digest('SHA-256',meta)),8);
+  const f=new File([cab,meta,...items.map(x=>x.blob)],'Voz_de_Luz_'+nowName()+'.luzbib',{type:'application/octet-stream'});
+  const url=URL.createObjectURL(f);descargar(url,f.name);setTimeout(()=>URL.revokeObjectURL(url),120000);
+  download=f;
+  msg('Copia preparada · '+version(items.length)+' · '+bytes(f.size)+'. Comprueba que esté en Descargas.');
+  try{$('vReady').hidden=!navigator.canShare?.({files:[f]})}catch{}
+});
+$('vShare').onclick=async()=>{if(download)try{await navigator.share({files:[download]})}catch(e){if(e.name!=='AbortError')msg('Puedes subir el archivo desde Descargas con la aplicación Drive.',true)}};
+$('vOpen').onclick=()=>{$('vFile').value='';$('vFile').click()};
+$('vFile').onchange=()=>run(async()=>{
+  const f=$('vFile').files[0];$('vFile').value='';if(!f)return;refresh();
+  const head=await f.slice(0,40).arrayBuffer();
+  guard(head.byteLength>=40&&utf.decode(head.slice(0,4))==='VLB1','Elige la biblioteca .luzbib. Para un capítulo .luz usa «Abrir .luz».');
+  const len=new DataView(head).getUint32(4,true);
+  guard(len&&len<=5*MB&&40+len<f.size);
+  const meta=f.slice(40,40+len);guard(await hash(meta)===hex(head.slice(8)));
+  const index=checkIndex(parseJson(await meta.arrayBuffer()));
+  let pos=40+len;guard(pos+index.items.reduce((s,x)=>s+x.size,0)===f.size);
+  await preview(index,async item=>{const blob=f.slice(pos,pos+item.size);pos+=item.size;return blob},'Archivo del dispositivo')
+});
+async function preview(index,getBlob,from){
+  const entries=[],stories=new Map();
+  for(const item of index.items){
+    msg('Comprobando versión '+(entries.length+1)+' de '+index.items.length+'…');
+    const blob=await getBlob(item);guard(blob.size===item.size&&await hash(blob)===item.sha);
+    const reg=await parseChapter(blob);
+    // Compare canonical .luz bytes, including the original save date.
+    guard(await hash(capBlob(reg))===item.sha);
+    // Detach imported files from the external file provider before the IndexedDB transaction.
+    for(const k of ['audio','efecto'])if(reg[k])reg[k]=await archivoFijo(reg[k]);
+    entries.push({reg,sha:item.sha});
+    stories.set(reg.historia,(stories.get(reg.historia)||0)+1)
+  }
+  prepared=entries;
+  $('vOrigin').textContent=from;
+  $('vSummary').replaceChildren(...Array.from(stories,([s,n])=>texto('p',s+' · '+version(n))));
+  $('vOptions').hidden=true;$('vPreview').hidden=false;
+  msg('Copia comprobada · '+new Date(index.date).toLocaleString('es-ES')+'\n'+version(entries.length)+' · '+entries.filter(x=>x.reg.audio).length+' con audio.')
+}
+$('vDismiss').onclick=refresh;
+async function merge(items){
+  const db=await base();guard(db,'Abre la aplicación con almacenamiento local disponible para restaurar.');
+  for(let attempt=0;attempt<3;attempt++){
+    const existing=await transaccion(),counts=new Map();
+    for(const reg of existing){const sha=await hash(capBlob(reg));counts.set(sha,(counts.get(sha)||0)+1)}
+    const add=[];
+    for(const {reg,sha} of items){if(counts.get(sha))counts.set(sha,counts.get(sha)-1);else add.push(reg)}
+    // The existing store is append-only. Check for concurrent writes under the same lock.
+    const committed=await new Promise((ok,err)=>{
+      const tx=db.transaction('versiones','readwrite'),store=tx.objectStore('versiones'),r=store.count();
+      let changed=false;
+      tx.oncomplete=()=>ok(!changed);tx.onabort=()=>err(tx.error);
+      r.onsuccess=()=>{
+        if(r.result!==existing.length){changed=true;return}
+        try{for(const reg of add)store.add(reg)}catch(e){tx.abort();err(e)}
+      }
+    });
+    if(committed)return add.length
+  }
+  fail('La biblioteca cambió durante la comprobación. Cierra las demás pestañas y prueba otra vez.')
+}
+action('vConfirm',async()=>{
+  if(!prepared)return;
+  msg('Comparando con tu biblioteca…');
+  const total=prepared.length,n=await merge(prepared);refresh();
+  await stats();msg(n?'Restauración completa. Nuevas: '+n+'. Ya guardadas: '+(total-n)+'.':'Todas las versiones ya estaban guardadas. No se han duplicado.')
+});
+$('vBack').onclick=()=>{refresh();biblioteca()};
+panel.addEventListener('close',()=>{if(!running)refresh()});
+action('vEnter',async()=>{
+  refresh();mostrar('vault','Copias de seguridad');$('close').hidden=true;
+  $('vHost').textContent=location.origin;$('vClient').value=clientID;$('vConfig').open=false;
+  if(token&&Date.now()>=expires)endSession();
+  renderAccount();await stats()
+});
+// Google Identity Services is loaded only after an explicit request.
+const KEY='voz-de-luz.oauth.web',SCOPE='https://www.googleapis.com/auth/drive.file';
+const validClient=s=>/^\d+[-a-zA-Z0-9]*\.apps\.googleusercontent\.com$/.test(s);
+let clientID='',token='',account='',expires=0,timer;
+try{const id=localStorage.getItem(KEY);if(validClient(id))clientID=id}catch{}
+function renderAccount(){
+  $('vSetup').hidden=!!token;$('vCloud').hidden=!token;
+  $('vConnect').hidden=!clientID;
+  $('vAccount').textContent=token?'Conectada con '+account:clientID?'ID configurado. Conecta tu cuenta para guardar o recuperar una copia.':'Sin conectar. La copia local funciona sin Internet.';
+}
+function endSession(){
+  clearTimeout(timer);token=account='';expires=0;$('vHistory').replaceChildren();renderAccount()
+}
+$('vLogout').onclick=()=>{endSession();msg('Sesión cerrada aquí. Para retirar el permiso, usa las conexiones de tu cuenta de Google.')};
+$('vSet').onclick=()=>{
+  const id=$('vClient').value.trim();
+  if(!validClient(id)){msg('Revisa el ID de cliente web. Debe terminar en .apps.googleusercontent.com.',true);return}
+  endSession();clientID=id;renderAccount();$('vConfig').open=false;
+  try{localStorage.setItem(KEY,id);msg('ID guardado en este dispositivo. Pulsa Conectar con Google.')}catch{msg('El ID solo se conservará durante esta sesión.')}
+};
+function loadIdentity(){
+  return new Promise((ok,err)=>{
+    const script=document.createElement('script');
+    const bad=()=>{clearTimeout(wait);script.remove();err(new Notice('No se pudo cargar Google. Comprueba Internet y vuelve a intentarlo.'))};
+    const wait=setTimeout(bad,20000);
+    script.onload=()=>{clearTimeout(wait);if(window.google?.accounts?.oauth2)ok();else bad()};
+    script.onerror=bad;script.src='https://accounts.google.com/gsi/client';document.head.appendChild(script)
+  })
+}
+function authorize(){
+  return new Promise((ok,err)=>{
+    const wait=setTimeout(()=>err(new Notice('La autorización ha caducado. Vuelve a conectar.')),120000);
+    const reject=()=>{clearTimeout(wait);err(new Notice('Sin autorización. Comprueba tu ID, el origen web y las ventanas emergentes. Puedes seguir usando la copia local.'))};
+    try{
+      const oauth=google.accounts.oauth2;
+      const client=oauth.initTokenClient({client_id:clientID,scope:SCOPE,include_granted_scopes:false,error_callback:reject,
+        callback:r=>{
+          clearTimeout(wait);
+          if(!r||r.error||!r.access_token||!oauth.hasGrantedAllScopes(r,SCOPE)||!(Number(r.expires_in)>60))return reject();
+          ok(r)
+        }});
+      client.requestAccessToken({prompt:'select_account'})
+    }catch{reject()}
+  })
+}
+action('vConnect',async()=>{
+  guard(navigator.onLine,'Conéctate a Internet para usar Drive.');
+  guard(location.protocol==='https:'||location.hostname==='localhost','Abre Voz de Luz desde su dirección segura.');
+  if(!window.google?.accounts?.oauth2){
+    msg('Abriendo la conexión con Google…');await loadIdentity();
+    if(!navigator.userActivation?.isActive){msg('Google está listo. Pulsa de nuevo Conectar con Google para elegir tu cuenta.');return}
+  }
+  msg('Elige tu cuenta en la ventana de Google.');
+  const r=await authorize();endSession();token=r.access_token;expires=Date.now()+(Number(r.expires_in)-45)*1000;
+  timer=setTimeout(()=>{endSession();if(actual==='vault')msg('Sesión caducada. Conecta de nuevo para usar Drive.')},expires-Date.now());
+  try{
+    const about=await json('about?fields=user(emailAddress)');
+    guard(about.user?.emailAddress,'No se pudo identificar la cuenta.');account=about.user.emailAddress;
+    renderAccount();msg('Comprueba tu cuenta. Solo se subirá la biblioteca cuando pulses Guardar biblioteca en Drive.')
+  }catch(e){endSession();throw e}
+});
+const API='https://www.googleapis.com/drive/v3/',UP='https://www.googleapis.com/upload/drive/v3/files';
+const cols='id,name,size,sha256Checksum,appProperties,shared,ownedByMe,parents,trashed,createdTime,mimeType';
+const folderMime='application/vnd.google-apps.folder';
+function checkAuth(){
+  if(!token||Date.now()>=expires){endSession();fail('Conecta de nuevo tu cuenta de Google.')}
+}
+async function request(url,params={}){
+  checkAuth();
+  const u=new URL(url);
+  guard(u.origin==='https://www.googleapis.com'&&(u.pathname.startsWith('/drive/v3/')||u.pathname.startsWith('/upload/drive/v3/')),'Google devolvió una dirección inesperada. Se detuvo la operación.');
+  const timeout=setTimeout(()=>ctrl?.abort(),480000);
+  let r;
+  try{r=await fetch(u,{...params,signal:ctrl.signal,credentials:'omit',cache:'no-store',redirect:'error',headers:{...params.headers,Authorization:'Bearer '+token}})}
+  catch{fail('Se interrumpió la conexión con Drive. Revisa las copias disponibles y vuelve a intentarlo.')}
+  finally{clearTimeout(timeout)}
+  if(r.status===401){endSession();fail('La sesión de Google ha caducado. Vuelve a conectar.')}
+  if(!r.ok){
+    if(r.status===403)fail('Google no permite la operación. Revisa si la API de Drive está habilitada, los permisos y el espacio disponible.');
+    if(r.status===404)fail('Falta un archivo de la copia en Drive. No se ha restaurado nada.');
+    fail('Drive no pudo completar la operación ('+r.status+'). Comprueba tus copias y vuelve a intentarlo.')
+  }
+  return r
+}
+async function json(path,init){return (await request(API+path,init)).json()}
+const post=data=>({method:'POST',headers:{'Content-Type':'application/json; charset=UTF-8'},body:JSON.stringify(data)});
+const tag=kind=>"appProperties has { key='vozLuz' and value='"+kind+"' }";
+const safeID=id=>typeof id==='string'&&/^[a-zA-Z0-9_-]{1,250}$/.test(id);
+function privateFile(f,parent){
+  guard(f&&safeID(f.id)&&f.shared===false&&f.ownedByMe===true&&!f.trashed&&(!parent||f.parents?.includes(parent)),
+  'La carpeta o algún archivo ya no es privado, ha cambiado de lugar o no está disponible. Revisa la carpeta en Drive.')
+}
+async function list(q){
+  const files=[];let pageToken='';
+  do{
+    const params=new URLSearchParams({q:'trashed = false and ('+q+')',spaces:'drive',fields:'nextPageToken,incompleteSearch,files('+cols+')',pageSize:'100',orderBy:'createdTime desc'});
+    if(pageToken)params.set('pageToken',pageToken);
+    const page=await json('files?'+params);guard(!page.incompleteSearch,'Drive devolvió una lista incompleta. Inténtalo otra vez.');
+    files.push(...(page.files||[]));pageToken=page.nextPageToken
+  }while(pageToken);
+  return files
+}
+async function folders(){
+  const roots=await list(tag('folder1')+" and mimeType = '"+folderMime+"'");
+  for(const f of roots)privateFile(f);
+  return roots
+}
+async function getFolder(){
+  const all=await folders();
+  const f=all[0]||await json('files?fields='+cols,post({name:'Voz de Luz · Copias',mimeType:folderMime,appProperties:{vozLuz:'folder1'}}));
+  privateFile(f);return f.id
+}
+async function upload(parent,name,blob,sha,kind){
+  const meta={name,parents:[parent],mimeType:'application/octet-stream',appProperties:{vozLuz:kind,sha}};
+  const init=post(meta);init.headers['X-Upload-Content-Type']=meta.mimeType;init.headers['X-Upload-Content-Length']=String(blob.size);
+  const started=await request(UP+'?uploadType=resumable&fields='+cols,init);
+  const locationHeader=started.headers.get('Location');
+  guard(locationHeader,'Drive no inició la transferencia. Prueba con la copia local.');
+  const done=await request(locationHeader,{method:'PUT',body:blob,headers:{'Content-Type':meta.mimeType}});
+  const file=await done.json();privateFile(file,parent);
+  guard(Number(file.size)===blob.size,'Drive recibió otro tamaño. Reintenta la copia.');
+  if(file.sha256Checksum)guard(file.sha256Checksum===sha);
+  else guard(await hash(await media(file.id,blob.size))===sha);
+  return file.id
+}
+async function media(id,size){
+  guard(safeID(id)&&Number.isSafeInteger(size)&&size>0&&size<=MAX);
+  const r=await request(API+'files/'+id+'?alt=media');
+  if(r.headers.has('Content-Length'))guard(Number(r.headers.get('Content-Length'))===size);
+  const blob=await r.blob();guard(blob.size===size);return blob
+}
+async function indexRead(f){
+  guard(Number(f.size)<5*MB&&f.appProperties?.vozLuz==='index1');
+  const body=await media(f.id,Number(f.size));
+  guard(await hash(body)===f.appProperties.sha);
+  return checkIndex(parseJson(await body.arrayBuffer()),true)
+}
+const inFolder=parent=>"'"+parent+"' in parents";
+action('vUpload',async()=>{
+  refresh();checkAuth();
+  const items=await scan();
+  msg('Revisando las versiones de Drive…');
+  const folder=await getFolder(),prev=await list(inFolder(folder)+' and ('+tag('item1')+' or '+tag('index1')+')');
+  const files=new Map();
+  for(const f of prev){
+    privateFile(f,folder);
+    if(f.appProperties.vozLuz==='item1'&&f.sha256Checksum===f.appProperties.sha&&!files.has(f.sha256Checksum))files.set(f.sha256Checksum,f)
+  }
+  let added=0;
+  for(let i=0;i<items.length;i++){
+    const t=items[i],seen=files.get(t.sha);
+    if(seen&&Number(seen.size)===t.size){t.id=seen.id;continue}
+    msg('Guardando versión '+(i+1)+' de '+items.length+' en Drive…');
+    t.id=await upload(folder,'Version_'+t.sha.slice(0,16)+'.luz',t.blob,t.sha,'item1');added++;
+    files.set(t.sha,{id:t.id,size:t.size})
+  }
+  const last=prev.find(f=>f.appProperties.vozLuz==='index1'&&f.appProperties.sha===f.sha256Checksum);
+  const index=indexData(items);
+  if(!added&&last){
+    const old=await indexRead(last);
+    if(JSON.stringify(old.items)===JSON.stringify(index.items)){msg('Tu copia de Drive ya está al día. No se ha duplicado.');return}
+  }
+  const blob=new Blob([JSON.stringify(index)],{type:'application/octet-stream'});
+  const meta=await json('files/'+folder+'?fields='+cols);privateFile(meta);
+  await upload(folder,'Biblioteca_'+nowName()+'.json',blob,await hash(blob),'index1');
+  msg('Copia guardada en Drive · '+version(items.length)+'. Archivos de capítulo nuevos: '+added+'. Conserva la carpeta completa.')
+});
+action('vBrowse',async()=>{
+  refresh();msg('Buscando copias en Drive…');
+  const copies=[];
+  for(const folder of await folders()){
+    const results=await list(inFolder(folder.id)+' and '+tag('index1'));
+    for(const f of results){privateFile(f,folder.id);copies.push({f,parent:folder.id})}
+  }
+  guard(copies.length,'No hay copias completas de esta aplicación en la cuenta elegida.');
+  const box=$('vHistory');box.hidden=false;
+  for(const {f,parent} of copies.sort((a,b)=>Date.parse(b.f.createdTime)-Date.parse(a.f.createdTime))){
+    const b=texto('button',new Date(f.createdTime).toLocaleString('es-ES'),'light wide');
+    b.onclick=()=>run(async()=>{
+      msg('Leyendo índice de Drive…');
+      const index=await indexRead(f),total=index.items.reduce((s,x)=>s+x.size,0);
+      if(!window.confirm('Se descargarán '+bytes(total)+' para comprobar '+version(index.items.length)+'. ¿Continuar?')){msg('Descarga cancelada.');return}
+      const refs=new Map((await list(inFolder(parent)+' and '+tag('item1'))).map(t=>[t.id,t]));
+      await preview(index,async t=>{
+        const file=refs.get(t.id);privateFile(file,parent);guard(file.appProperties.sha===t.sha&&Number(file.size)===t.size);
+        return media(t.id,t.size)
+      },'Google Drive')
+    });
+    box.append(b)
+  }
+  msg('Elige la fecha de la copia que quieres comprobar.');box.scrollIntoView({block:'nearest'})
+});
+})();
 
 </script>
 <script>if ('serviceWorker' in navigator && window.isSecureContext) { navigator.serviceWorker.register('./sw.js').catch(console.error); }</script>

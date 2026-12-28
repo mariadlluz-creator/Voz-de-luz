@@ -1,4 +1,14 @@
-const CACHE='voz-de-luz-pwa-04-1'; const ASSETS=['./','./index.html','./manifest.webmanifest','./icon-192.png','./icon-512.png'];
-self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(ASSETS))));
-self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith('voz-de-luz-pwa-')&&k!==CACHE).map(k=>caches.delete(k))))));
-self.addEventListener('fetch',e=>{if(e.request.method!=='GET'||new URL(e.request.url).origin!==self.location.origin)return; if(e.request.mode==='navigate'){e.respondWith(fetch(e.request).catch(()=>caches.match('./index.html')));return;} e.respondWith(caches.match(e.request).then(r=>r||fetch(e.request)));});
+const CACHE='voz-de-luz-pwa-05-01',base=self.registration.scope;
+const paths=['./index.html','./manifest.webmanifest','./icon-192.png','./icon-512.png'].map(p=>new URL(p,base).href);
+self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(paths.map(x=>new Request(x,{cache:'reload'}))))));
+self.addEventListener('activate',e=>e.waitUntil((async()=>{
+  for(const k of await caches.keys())if(k.startsWith('voz-de-luz-pwa-')&&k!==CACHE)await caches.delete(k);
+  await self.clients.claim();
+})()));
+self.addEventListener('fetch',e=>{
+  const r=e.request,u=new URL(r.url);
+  if(r.method!=='GET'||!r.url.startsWith(base))return;
+  u.search='';u.hash='';
+  const key=u.href===base?paths[0]:u.href;
+  if(paths.includes(key))e.respondWith((async()=> (await (await caches.open(CACHE)).match(key))||fetch(r))());
+});
